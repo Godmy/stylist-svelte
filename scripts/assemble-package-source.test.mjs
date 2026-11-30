@@ -19,6 +19,8 @@ test('physical modules validate and assemble one public package without private 
 			'modules/common/button/index.ts':
 				"import { CHAT } from '$stylist/chat/index.js'; export const BUTTON = CHAT;",
 			'modules/common/button/index.story.svelte': '<button />',
+			'modules/common/button/data/manifest/index.json': '{}',
+			'modules/common/button/data/manifest/index.full.json': '{"private":true}',
 			'modules/common/button/.git/config': 'private git metadata',
 			'modules/common/chat/index.ts': 'export const CHAT = 1;',
 			'modules/travel/booking/index.ts': 'export const PRIVATE = 1;'
@@ -41,11 +43,13 @@ test('physical modules validate and assemble one public package without private 
 			'booking',
 			'button/.git',
 			'button/index.story.svelte',
+			'button/data/manifest/index.full.json',
 			'index.full.ts',
 			'tsconfig.json'
 		]) {
 			await assert.rejects(stat(join(stage, name)), /ENOENT/);
 		}
+		await stat(join(stage, 'button/data/manifest/index.json'));
 		await writeFile(
 			join(root, 'modules/common/button/index.ts'),
 			"export { PRIVATE } from '$stylist/booking/index.js';"
@@ -75,6 +79,7 @@ test('the full package starts from index.full.ts and keeps private modules but n
 			'src/lib/index.full.ts':
 				"export { BUTTON } from '../../modules/common/button';\nexport { TRIP } from '../../modules/travel/travel';",
 			'modules/common/button/index.ts': 'export const BUTTON = 1;',
+			'modules/common/button/data/index.full.json': '{"private":true}',
 			'modules/travel/travel/index.ts': 'export const TRIP = 1;',
 			'modules/sandbox/server/index.ts': 'export const SERVER = 1;',
 			'modules/sandbox/tools/index.ts': 'export const TOOLS = 1;'
@@ -89,6 +94,7 @@ test('the full package starts from index.full.ts and keeps private modules but n
 			"export { BUTTON } from './button';\nexport { TRIP } from './travel';"
 		);
 		await stat(join(stage, 'travel/index.ts'));
+		await stat(join(stage, 'button/data/index.full.json'));
 		for (const name of ['server', 'tools', 'index.full.ts']) {
 			await assert.rejects(stat(join(stage, name)), /ENOENT/);
 		}

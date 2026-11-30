@@ -6,8 +6,7 @@
 	"author": "Godmy & AI-Team",
 	"license": "MIT",
 	"sideEffects": [
-		"**/*.css",
-		"./.svelte-kit/**"
+		"**/*.css"
 	],
 	"packageManager": "yarn@4.13.0",
 	"keywords": [
@@ -34,11 +33,8 @@
 	},
 	"scripts": {
 		"modules:prepare": "node scripts/prepare-module-sources.mjs",
-		"dev": "vite dev",
 		"build": "node scripts/package-modules.mjs && node scripts/publint-package.mjs",
-		"build:site": "node scripts/generate-lib-source-mirror.mjs && vite build && node scripts/write-cloudflare-assets-ignore.mjs",
 		"ci:pipeline": "yarn lint && yarn test:package-source && yarn test:unit && yarn build",
-		"preview": "vite preview",
 		"package": "node scripts/package-modules.mjs",
 		"check:package-source": "node scripts/check-package-source.mjs",
 		"package:watch": "node scripts/package-modules.mjs --watch",
@@ -49,8 +45,8 @@
 		"check:warnings:update": "node --disable-warning=ExperimentalWarning scripts/check-svelte-warnings.mjs --update",
 		"check:watch": "svelte-check --tsconfig ./tsconfig.json --diagnostic-sources js --watch",
 		"validate": "yarn lint && yarn tsc && yarn check",
-		"test": "vitest",
-		"test:unit": "vitest run",
+		"test": "vitest --config vitest.config.ts",
+		"test:unit": "vitest run --config vitest.config.ts",
 		"test:package-source": "node --test scripts/check-package-source.test.mjs scripts/prepare-module-sources.test.mjs scripts/assemble-package-source.test.mjs scripts/package-modules.test.mjs scripts/public-sandbox.test.mjs scripts/verify-public-build.test.mjs scripts/pre-push-hook.test.mjs scripts/check-public-boundary.test.mjs scripts/check-package-tarball.test.mjs scripts/check-svelte-warnings.test.mjs",
 		"hooks:install": "git config core.hooksPath .githooks",
 		"verify:public-build": "node scripts/verify-public-build.mjs",
@@ -60,8 +56,7 @@
 		"audit": "yarn audit",
 		"depcheck": "depcheck",
 		"gate": "node scripts/stylist-gate.mjs",
-		"check:package-tarball": "node scripts/check-package-tarball.mjs",
-		"previews:capture": "node scripts/capture-component-previews.mjs"
+		"check:package-tarball": "node scripts/check-package-tarball.mjs"
 	},
 	"exports": {
 		"./*": "./dist/*",
@@ -122,7 +117,8 @@
 		"!dist/**/story-*.svelte.d.ts",
 		"!dist/**/*.test.*",
 		"!dist/**/*.spec.*",
-		"!dist/server/**"
+		"!dist/server/**",
+		"!dist/**/index.full.*"
 	],
 	"peerDependencies": {
 		"maplibre-gl": "^6.13.0",
@@ -141,8 +137,6 @@
 		}
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-cloudflare": "^7.2.9",
-		"@sveltejs/kit": "^2.70.3",
 		"@sveltejs/package": "^2.3.10",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@testing-library/svelte": "^5.2.8",
@@ -166,8 +160,7 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.44.1",
 		"vite": "^8.0.16",
-		"vitest": "^5.0.0",
-		"wrangler": "^4.130.0"
+		"vitest": "^5.0.0"
 	},
 	"dependencies": {
 		"marked": "^17.0.0"

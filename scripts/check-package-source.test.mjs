@@ -114,3 +114,13 @@ test('public exports cannot depend on stories excluded from npm', async () => {
 		async (root) => assert.rejects(checkPackageSource(root), /excluded source: button/)
 	);
 });
+
+test('public exports cannot depend on nested full workspace manifests', async () => {
+	await fixture(
+		{
+			'index.ts': "export { default as data } from './data/index.full.json';",
+			'data/index.full.json': '{}'
+		},
+		async (root) => assert.rejects(checkPackageSource(root), /excluded source: data\/index.full/)
+	);
+});

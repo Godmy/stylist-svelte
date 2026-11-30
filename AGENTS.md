@@ -5,7 +5,7 @@
 ### ADR-001 - Policy for Organizing the Workspace and Using the stylist-svelte Library (Mandatory)
 
 - The stylist-svelte library is an umbrella repository with public and private spaces.
-- The project's standard package manager is Yarn 4; `packageManager` in `package.json` specifies the version. `yarn.lock` is the primary lockfile.
+- The project's standard package manager is Yarn 4; `packageManager` in `package.json` specifies the version. The parent `stylist/yarn.lock` is the active workspace lockfile. Standalone clones restore `standalone/yarn.lock` as their root `yarn.lock` before installation; do not create an inner lockfile while working in the parent workspace.
 - Use Yarn to install dependencies and run scripts. The specific commands are defined by the available `package.json`.
 - Domains registered as Git submodules in the owning repository's `.gitmodules` are treated as embedded repository boundaries.
 - All source code inside an embedded repository must follow the domain, cluster, joint, family, and assembly rules.

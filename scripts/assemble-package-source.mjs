@@ -52,7 +52,8 @@ export async function assemblePackageSource(packageRoot, output, { full = false 
 	const filter = (source) =>
 		!['.git', 'node_modules', 'dist', '.svelte-kit'].includes(basename(source)) &&
 		!/\.(story|test|spec)\./.test(source) &&
-		!/^story-.*\.svelte/.test(basename(source));
+		!/^story-.*\.svelte/.test(basename(source)) &&
+		(full || !/^index\.full\./.test(basename(source)));
 	for (const entry of await readdir(lib, { withFileTypes: true })) {
 		const isEntry = entry.name === 'index.ts' || entry.name.startsWith('index.full.');
 		if (excluded.has(entry.name) || domains[entry.name] || isEntry) continue;

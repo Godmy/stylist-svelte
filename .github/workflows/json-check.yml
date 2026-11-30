@@ -25,7 +25,9 @@ jobs:
         run: bash experiments/prepare-local-build.sh
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: |
+          cp standalone/yarn.lock yarn.lock
+          yarn install --immutable
 
       - name: Run pipeline + CI checks
         run: yarn ci:pipeline

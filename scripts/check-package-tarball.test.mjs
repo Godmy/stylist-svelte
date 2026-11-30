@@ -23,6 +23,7 @@ test('packed paths reject private domains, server, stories, tests and the full r
 		'dist/button/index.story.svelte',
 		'dist/button/x.test.js',
 		'dist/index.full.js',
+		'dist/button/data/index.full.json',
 		'dist/tsconfig.json'
 	];
 	assert.deepEqual(
@@ -34,6 +35,7 @@ test('packed paths reject private domains, server, stories, tests and the full r
 			'dist/button/index.story.svelte',
 			'dist/button/x.test.js',
 			'dist/index.full.js',
+			'dist/button/data/index.full.json',
 			'dist/tsconfig.json'
 		]
 	);
@@ -60,6 +62,33 @@ test('packed contents reject private imports and module paths but allow public o
 	);
 	assert.equal(
 		tarballContentViolations('a.js', "import 'stylist-svelte-travel';", names).length,
+		1
+	);
+});
+
+test('documentation may explain private module names while executable globs stay guarded', () => {
+	assert.deepEqual(
+		tarballContentViolations(
+			'a.svelte',
+			'<script>const docs = "stylist-svelte-travel in modules/geo";</script><p>modules/business</p>',
+			names
+		),
+		[]
+	);
+	assert.equal(
+		tarballContentViolations(
+			'a.js',
+			"const modules = import.meta.glob('/modules/geo/**/*.svelte');",
+			names
+		).length,
+		1
+	);
+	assert.equal(
+		tarballContentViolations(
+			'a.js',
+			"const load = () => import('stylist-svelte/chat/index.js');",
+			names
+		).length,
 		1
 	);
 });

@@ -1,0 +1,119 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { rebaseWorkspaceGlobs, workspaceSandbox } from './vite.mjs';
+import { libraryRoot, workspaceSources, workspaceRegistry } from './workspace.mjs';
+
+test('every registered domain export resolves to its actual owner', () => {
+	const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+	for (const [domain, owner] of Object.entries(workspaceSources())) {
+		const target = pkg.exports['./' + domain + '/*'];
+		assert.ok(target, domain);
+		assert.equal(path.resolve(libraryRoot, 'modules', target.replace(/\/\*$/, '')), owner);
+	}
+});
+
+test('globs keep canonical keys when the site has a different root', () => {
+	const code = rebaseWorkspaceGlobs(
+		"import.meta.glob(['/modules/*/component/*.ts', '!/modules/private/**'])",
+		'/workspace/library'
+	);
+	let patterns;
+	const result = Function(
+		'glob',
+		'return ' + code.replace('import.meta.glob', 'glob')
+	)((input) => {
+		patterns = input;
+		return { '/@fs//workspace/library/modules/core/component/button.ts': 'module' };
+	});
+	assert.deepEqual(patterns, [
+		'@stylist-workspace/modules/*/component/*.ts',
+		'!@stylist-workspace/modules/private/**'
+	]);
+	assert.deepEqual(result, { '/modules/core/component/button.ts': 'module' });
+});
+
+test('relative globs retain their importer context', () => {
+	const original = "import.meta.glob('../../../data/icon/*.svg', { eager: true, query: '?raw' })";
+	assert.equal(rebaseWorkspaceGlobs(original), original);
+});
+
+test('public compilation excludes private sources and filters the registry', () => {
+	const previous = process.env.STYLIST_MODULES;
+	process.env.STYLIST_MODULES = 'public';
+	try {
+		const plugin = workspaceSandbox();
+		const privateModule = Object.values(workspaceRegistry).find(
+			(module) => module.private && module.domains.length
+		);
+		assert.throws(
+			() => plugin.load(path.resolve(libraryRoot, privateModule.path, 'index.ts')),
+			/Hidden workspace module/
+		);
+		const rewritten = plugin.transform(
+			"const stories = import.meta.glob('/modules/*/*/component/**/index.story.ts')",
+			'/site/src/page.ts'
+		).code;
+		assert.ok(rewritten.includes('!@stylist-workspace/'));
+		const result = JSON.parse(
+			plugin.transform(JSON.stringify(workspaceRegistry), libraryRoot + '/modules.json').code
+		);
+		assert.ok(Object.values(result).every((module) => !module.private));
+	} finally {
+		if (previous === undefined) delete process.env.STYLIST_MODULES;
+		else process.env.STYLIST_MODULES = previous;
+	}
+});
+test('Vite resolves at least one real story across the workspace boundary', async () => {
+	const { createServer } = await import('vite');
+	const { mkdir, mkdtemp, writeFile, rm } = await import('node:fs/promises');
+	const site = path.resolve(libraryRoot, '../stylist-svelte.online');
+	const temporary = path.join(site, '.tmp');
+	await mkdir(temporary, { recursive: true });
+	const fixture = await mkdtemp(path.join(temporary, 'workspace-glob-'));
+	let server;
+	try {
+		await writeFile(
+			path.join(fixture, 'probe.ts'),
+			"export const stories = import.meta.glob('/modules/design-system/html/component/atom/button/index.story.ts')"
+		);
+		server = await createServer({
+			configFile: false,
+			root: fixture,
+			plugins: [workspaceSandbox()],
+			server: { middlewareMode: true },
+			logLevel: 'error'
+		});
+		const output = await server.transformRequest('/probe.ts');
+		assert.ok(output?.code.includes('html/component/atom/button/index.story.ts'), output?.code);
+		assert.ok(!output?.code.includes('Object.assign({})'), output?.code);
+	} finally {
+		await server?.close();
+		await rm(fixture, { recursive: true, force: true });
+	}
+});
+
+test('site consumes the source workspace and the library has no site toolchain', () => {
+	const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
+	const workspaceRoot = path.resolve(libraryRoot, '..');
+	const workspace = read(path.join(workspaceRoot, 'package.json'));
+	const site = read(path.join(workspaceRoot, 'stylist-svelte.online/package.json'));
+	const library = read(path.join(libraryRoot, 'package.json'));
+	for (const location of ['stylist-svelte', 'stylist-svelte/modules', 'stylist-svelte.online'])
+		assert.ok(workspace.workspaces.includes(location));
+	assert.equal(site.dependencies['@stylist/source'], 'workspace:*');
+	assert.equal(site.dependencies['stylist-svelte'], undefined);
+	for (const dependency of ['@sveltejs/kit', '@sveltejs/adapter-cloudflare', 'wrangler'])
+		assert.equal(library.devDependencies[dependency], undefined);
+	assert.throws(() => readFileSync(path.join(libraryRoot, 'yarn.lock')), /ENOENT/);
+	assert.throws(
+		() => readFileSync(path.join(workspaceRoot, 'stylist-svelte.online/yarn.lock')),
+		/ENOENT/
+	);
+	assert.ok(
+		readFileSync(path.join(libraryRoot, 'standalone/yarn.lock'), 'utf8').includes(
+			'stylist-svelte@workspace:.'
+		)
+	);
+});

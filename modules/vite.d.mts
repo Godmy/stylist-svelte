@@ -1,0 +1,3 @@
+import type { Plugin } from 'vite';
+export function rebaseWorkspaceGlobs(code: string, root?: string): string;
+export function workspaceSandbox(): Plugin;

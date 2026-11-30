@@ -25,6 +25,7 @@ jobs:
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       # Public owners only; private modules and the nested tools repository stay out.
       - run: bash experiments/prepare-local-build.sh
+      - run: cp standalone/yarn.lock yarn.lock
       - run: yarn install --immutable
       # package-modules.mjs rejects any public source that imports a private one.
       - run: yarn build
@@ -52,6 +53,7 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
           scope: '@godmy'
       - run: corepack enable
+      - run: cp standalone/yarn.lock yarn.lock
       - run: yarn install --immutable
       # index.full.ts is not committed: the manifest runs stylist-indexation over every module.
       - run: npm ci

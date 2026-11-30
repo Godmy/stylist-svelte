@@ -29,4 +29,4 @@ GIT_TERMINAL_PROMPT=0 git -c submodule.tools.update=none submodule update --init
 
 node scripts/prepare-module-sources.mjs --public
 
-echo "ready: run 'yarn dev' or 'yarn build:site'"
+echo "ready: run 'yarn build' for the npm library"
