@@ -65,6 +65,30 @@ test('public compilation excludes private sources and filters the registry', () 
 		else process.env.STYLIST_MODULES = previous;
 	}
 });
+
+test('the consumer default selects modules unless STYLIST_MODULES overrides it', () => {
+	const previous = process.env.STYLIST_MODULES;
+	const privateFile = () => {
+		const privateModule = Object.values(workspaceRegistry).find(
+			(module) => module.private && module.domains.length
+		);
+		return path.resolve(libraryRoot, privateModule.path, 'index.ts');
+	};
+	try {
+		delete process.env.STYLIST_MODULES;
+		assert.equal(workspaceSandbox({ modules: 'all' }).load(privateFile()), null);
+		assert.throws(() => workspaceSandbox().load(privateFile()), /Hidden workspace module/);
+		process.env.STYLIST_MODULES = 'public';
+		assert.throws(
+			() => workspaceSandbox({ modules: 'all' }).load(privateFile()),
+			/Hidden workspace module/
+		);
+	} finally {
+		if (previous === undefined) delete process.env.STYLIST_MODULES;
+		else process.env.STYLIST_MODULES = previous;
+	}
+});
+
 test('Vite resolves at least one real story across the workspace boundary', async () => {
 	const { createServer } = await import('vite');
 	const { mkdir, mkdtemp, writeFile, rm } = await import('node:fs/promises');

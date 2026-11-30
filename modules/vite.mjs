@@ -23,10 +23,13 @@ export function rebaseWorkspaceGlobs(code, root = libraryRoot) {
 	);
 }
 
-/** Workspace sources keep their physical owners; the site owns the SvelteKit root. */
-export function workspaceSandbox() {
+/** Workspace sources keep their physical owners; the site owns the SvelteKit root.
+ * `modules` ('all', 'public' or a comma list) is the consumer's default; STYLIST_MODULES wins.
+ * @param {{ modules?: string }} [options]
+ */
+export function workspaceSandbox({ modules = 'public' } = {}) {
 	const selection = {
-		modules: process.env.STYLIST_MODULES || 'public',
+		modules: process.env.STYLIST_MODULES || modules,
 		exclude: process.env.STYLIST_EXCLUDE_MODULES || ''
 	};
 	const hidden = sandboxExclusion(libraryRoot, selection);

@@ -75,6 +75,11 @@ entrypoint `src/lib/index.full.ts`. Version 2.0.0 removed the business domains
 from the package; projects that import them must stay on 1.0.1 (see the
 [changelog](CHANGELOG.md)).
 
+A release publishes this same tarball twice: as `stylist-svelte` on npm and as
+`@godmy/stylist-svelte` on GitHub Packages. Only the package name differs.
+A full package with private modules is never published; it is built locally
+with `node scripts/package-modules.mjs --full --out <dir>`.
+
 ## Architecture
 
 ### The SAMO address
@@ -214,7 +219,8 @@ node scripts/prepare-module-sources.mjs --exclude-modules=business
 STYLIST_MODULES=public STYLIST_EXCLUDE_MODULES=management yarn --cwd .. dev
 ```
 
-The shared site uses public modules by default; set `STYLIST_MODULES=all` for a full local build.
+The shared site uses every module by default (`workspaceSandbox({ modules: 'all' })`);
+set `STYLIST_MODULES=public` to check it with public modules only.
 
 ## Making changes
 

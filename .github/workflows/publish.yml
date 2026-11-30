@@ -1,6 +1,7 @@
-# Publishes a GitHub release of stylist-svelte twice:
-# - npm:             stylist-svelte, public domains only (trusted publishing, no stored npm token);
-# - GitHub Packages: @godmy/stylist-svelte, every module (private package, GITHUB_TOKEN).
+# Publishes a GitHub release of stylist-svelte as one public tarball, built once:
+# - npm:             stylist-svelte (trusted publishing, no stored npm token);
+# - GitHub Packages: @godmy/stylist-svelte, the same files under the scoped name GitHub requires.
+# Private modules never enter either package; the full build is local only.
 # The release tag must match package.json "version" (v2.1.0 -> 2.1.0).
 name: Publish release
 on:
@@ -9,17 +10,13 @@ on:
 permissions:
   contents: read
 jobs:
-  npm-public:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # trusted publishing (OIDC) and provenance
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
       - run: corepack enable
       - name: Check the tag against package.json
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
@@ -29,39 +26,55 @@ jobs:
       - run: yarn install --immutable
       # package-modules.mjs rejects any public source that imports a private one.
       - run: yarn build
+      - run: yarn check:package-tarball
+      - name: Pack the public tarball
+        run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: ${{ runner.temp }}/package/*.tgz
+          if-no-files-found: error
+
+  npm-public:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
       # Trusted publishing needs npm 11.5+.
       - run: npm install --global npm@11
-      - run: npm publish --access public
+      - run: npm publish ./*.tgz --access public
 
-  github-full:
+  github-packages:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write # GITHUB_TOKEN publishes to npm.pkg.github.com
     steps:
-      # Private submodules need a token that can read every Godmy/stylist-svelte-* repository.
-      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
         with:
-          token: ${{ secrets.STYLIST_MODULES_TOKEN }}
-      - name: Check the tag against package.json
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Check out every module, including private ones
-        run: git submodule update --init --recursive --checkout
+          name: package
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           registry-url: 'https://npm.pkg.github.com'
           scope: '@godmy'
-      - run: corepack enable
-      - run: cp standalone/yarn.lock yarn.lock
-      - run: yarn install --immutable
-      # index.full.ts is not committed: the manifest runs stylist-indexation over every module.
-      - run: npm ci
-        working-directory: modules/sandbox/tools
-      # The first run can stop on a component whose barrel the same run creates; the second passes.
-      - run: node modules/sandbox/tools/scripts/manifest.mjs || node modules/sandbox/tools/scripts/manifest.mjs
-      - run: node scripts/package-modules.mjs --full --out "$RUNNER_TEMP/stylist-svelte-full" --name @godmy/stylist-svelte
-      - run: npm publish
-        working-directory: ${{ runner.temp }}/stylist-svelte-full
+      - name: Rename the same files to @godmy/stylist-svelte
+        run: |
+          tar -xzf ./*.tgz
+          cd package
+          npm pkg set name=@godmy/stylist-svelte
+      # The tarball is already built; prepublishOnly must not rebuild it here.
+      - run: npm publish --ignore-scripts
+        working-directory: package
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
