@@ -7,13 +7,23 @@ import {
 	sandboxExclusion
 } from '../scripts/public-sandbox.mjs';
 
-/** Rebase the sandbox's root globs without changing its canonical /modules and /src/lib keys. */
-export function rebaseWorkspaceGlobs(code, root = libraryRoot, importer) {
+/** Rebase the sandbox's root globs without changing its canonical /modules and /src/lib keys.
+ * Vite keys a file outside its root as `/@fs/<absolute>`, relative to the importer or,
+ * for wildcard globs under Vite 8, relative to the Vite root; every form maps back.
+ */
+export function rebaseWorkspaceGlobs(code, root = libraryRoot, importer, viteRoot) {
 	const prefix = root.replaceAll('\\', '/').replace(/\/$/, '');
-	// Vite emits importer-relative keys for exact paths, but /@fs keys for wildcards.
-	const relative = importer
-		? path.relative(path.dirname(importer), root).replaceAll('\\', '/') || '.'
-		: null;
+	const relativeTo = (from) => (path.relative(from, root).replaceAll('\\', '/') || '.') + '/';
+	const relatives = [
+		...new Set([
+			...(importer ? [relativeTo(path.dirname(importer))] : []),
+			...(viteRoot ? [relativeTo(viteRoot)] : [])
+		])
+	];
+	const absolute = `key.replace(/^\\/@fs\\//, '').replace(${JSON.stringify(prefix)}, '')`;
+	const canonical = relatives.length
+		? `((key) => { for (const relative of ${JSON.stringify(relatives)}) if (key.startsWith(relative)) return '/' + key.slice(relative.length); return ${absolute}; })(key)`
+		: absolute;
 	return code.replace(
 		/import\.meta\.glob(\s*<[^()]*?>)?\s*\(([\s\S]*?)\)/g,
 		(call, generic = '', args) => {
@@ -22,7 +32,7 @@ export function rebaseWorkspaceGlobs(code, root = libraryRoot, importer) {
 				/(['"`])(!?)(\/(?:modules(?:\/|\.json)|src\/lib\/)[^'"`]*?)\1/g,
 				(_, quote, negative, pattern) => quote + negative + '@stylist-workspace' + pattern + quote
 			);
-			return `Object.fromEntries(Object.entries(import.meta.glob${generic}(${rewritten})).map(([key, value]) => [${relative === null ? '' : `key.startsWith(${JSON.stringify(relative + '/')}) ? '/' + key.slice(${relative.length + 1}) : `}key.replace(/^\\/@fs\\//, '').replace(${JSON.stringify(prefix)}, ''), value]))`;
+			return `Object.fromEntries(Object.entries(import.meta.glob${generic}(${rewritten})).map(([key, value]) => [${canonical}, value]))`;
 		}
 	);
 }
@@ -44,9 +54,13 @@ export function workspaceSandbox({ modules = 'public' } = {}) {
 		...hidden.paths.map((item) => '!/' + item + '/**'),
 		...[...hidden.domains].map((domain) => '!/src/lib/' + domain + '/**')
 	];
+	let viteRoot;
 	return {
 		name: 'stylist-workspace-sources',
 		enforce: 'pre',
+		configResolved(config) {
+			viteRoot = config.root;
+		},
 		config() {
 			return {
 				resolve: {
@@ -82,7 +96,12 @@ export function workspaceSandbox({ modules = 'public' } = {}) {
 						);
 				return { code: JSON.stringify(data), map: null };
 			}
-			const rewritten = rebaseWorkspaceGlobs(excludeFromGlobs(code, negatives), libraryRoot, file);
+			const rewritten = rebaseWorkspaceGlobs(
+				excludeFromGlobs(code, negatives),
+				libraryRoot,
+				file,
+				viteRoot
+			);
 			return rewritten === code ? null : { code: rewritten, map: null };
 		}
 	};

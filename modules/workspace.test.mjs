@@ -34,6 +34,28 @@ test('globs keep canonical keys when the site has a different root', () => {
 	assert.deepEqual(result, { '/modules/core/component/button.ts': 'module' });
 });
 
+test('globs map importer- and root-relative keys back to canonical keys', () => {
+	const code = rebaseWorkspaceGlobs(
+		"import.meta.glob('/modules/*/component/*.ts')",
+		'/workspace/library',
+		'/workspace/library/modules/sandbox/explorer/state.ts',
+		'/workspace/site'
+	);
+	const result = Function(
+		'glob',
+		'return ' + code.replace('import.meta.glob', 'glob')
+	)(() => ({
+		'../../../modules/core/component/a.ts': 'importer',
+		'../library/modules/core/component/b.ts': 'root',
+		'/@fs//workspace/library/modules/core/component/c.ts': 'absolute'
+	}));
+	assert.deepEqual(result, {
+		'/modules/core/component/a.ts': 'importer',
+		'/modules/core/component/b.ts': 'root',
+		'/modules/core/component/c.ts': 'absolute'
+	});
+});
+
 test('relative globs retain their importer context', () => {
 	const original = "import.meta.glob('../../../data/icon/*.svg', { eager: true, query: '?raw' })";
 	assert.equal(rebaseWorkspaceGlobs(original), original);
@@ -104,6 +126,12 @@ test('Vite resolves stories and the sidebar registry across the workspace bounda
 				"export const registries = import.meta.glob('/modules.json', { eager: true, import: 'default' });\n" +
 				"export { resolveModuleGroup } from '$stylist/domain/function/resolve/module-group';"
 		);
+		// A wildcard glob from a nested importer, like the sandbox explorer's story registry.
+		await mkdir(path.join(fixture, 'nested', 'deeper'), { recursive: true });
+		await writeFile(
+			path.join(fixture, 'nested', 'deeper', 'wildcard.ts'),
+			"export const stories = import.meta.glob('/modules/*/html/component/atom/*/index.story.ts');"
+		);
 		server = await createServer({
 			configFile: false,
 			root: fixture,
@@ -125,6 +153,13 @@ test('Vite resolves stories and the sidebar registry across the workspace bounda
 			{ name: 'interaction', domains: ['button'] },
 			{ name: 'information', domains: ['chart'] }
 		]);
+		const { stories } = await server.ssrLoadModule('/nested/deeper/wildcard.ts');
+		assert.ok(
+			Object.keys(stories).includes(
+				'/modules/design-system/html/component/atom/button/index.story.ts'
+			),
+			JSON.stringify(Object.keys(stories).slice(0, 3))
+		);
 	} finally {
 		await server?.close();
 		await rm(fixture, { recursive: true, force: true });
