@@ -123,6 +123,7 @@
 	],
 	"peerDependencies": {
 		"maplibre-gl": "^6.13.0",
+		"marked": "^17.0.0",
 		"svelte": "^5.0.0",
 		"three": "^0.180.0"
 	},
@@ -130,10 +131,10 @@
 		"maplibre-gl": {
 			"optional": true
 		},
-		"three": {
+		"marked": {
 			"optional": true
 		},
-		"zod": {
+		"three": {
 			"optional": true
 		}
 	},
@@ -144,13 +145,11 @@
 		"@types/geojson": "7946.0.16",
 		"@types/node": "^26.5.0",
 		"@types/three": "0.180.0",
-		"@vitest/coverage-v8": "^5.0.3",
-		"autoprefixer": "^10.4.21",
-		"baseline-browser-mapping": "^2.9.19",
 		"eslint": "^9.36.0",
 		"eslint-plugin-svelte": "^3.12.4",
 		"jsdom": "^29.1.1",
 		"maplibre-gl": "6.13.0",
+		"marked": "^17.0.0",
 		"postcss": "^8.4.49",
 		"prettier": "^3.9.6",
 		"prettier-plugin-svelte": "^4.1.1",
@@ -162,9 +161,6 @@
 		"typescript-eslint": "^8.44.1",
 		"vite": "^8.0.16",
 		"vitest": "^5.0.0"
-	},
-	"dependencies": {
-		"marked": "^17.0.0"
 	},
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts"

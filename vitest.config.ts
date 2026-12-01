@@ -24,17 +24,6 @@ export default defineConfig({
 		exclude: ['**/node_modules/**', 'modules/sandbox/tools/**'],
 		globals: true,
 		environment: 'jsdom',
-		setupFiles: ['./src/test/setup.ts'],
-		coverage: {
-			provider: 'v8',
-			reporter: ['text', 'json', 'html', 'lcov'],
-			exclude: [
-				'**/node_modules/**',
-				'**/dist/**',
-				'**/coverage/**',
-				'**/*.test.ts',
-				'**/*.spec.ts'
-			]
-		}
+		setupFiles: ['./src/test/setup.ts']
 	}
 });

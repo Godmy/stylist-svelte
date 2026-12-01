@@ -43,7 +43,9 @@ npm install stylist-svelte svelte
 npm install stylist-svelte
 ```
 
-Svelte `^5.0.0` is the required peer dependency. Import components by subpath —
+Svelte `^5.0.0` is the required peer dependency. `marked` `^17` is an optional
+peer: install it only if you use `domain/component/organism/markdown-renderer`
+(or `domain-file-preview`, which renders `.md` files with it). Import components by subpath —
 the path is the component's SAMO address:
 
 ```svelte
