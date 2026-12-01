@@ -2542,7 +2542,6 @@ __metadata:
     jsdom: "npm:^29.1.1"
     maplibre-gl: "npm:6.13.0"
     marked: "npm:^17.0.0"
-    postcss: "npm:^8.4.49"
     prettier: "npm:^3.9.6"
     prettier-plugin-svelte: "npm:^4.1.1"
     publint: "npm:^0.3.15"
