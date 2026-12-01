@@ -89,7 +89,7 @@ test('the consumer default selects modules unless STYLIST_MODULES overrides it',
 	}
 });
 
-test('Vite resolves at least one real story across the workspace boundary', async () => {
+test('Vite resolves stories and the sidebar registry across the workspace boundary', async () => {
 	const { createServer } = await import('vite');
 	const { mkdir, mkdtemp, writeFile, rm } = await import('node:fs/promises');
 	const site = path.resolve(libraryRoot, '../stylist-svelte.online');
@@ -100,7 +100,9 @@ test('Vite resolves at least one real story across the workspace boundary', asyn
 	try {
 		await writeFile(
 			path.join(fixture, 'probe.ts'),
-			"export const stories = import.meta.glob('/modules/design-system/html/component/atom/button/index.story.ts')"
+			"export const stories = import.meta.glob('/modules/design-system/html/component/atom/button/index.story.ts');\n" +
+				"export const registries = import.meta.glob('/modules.json', { eager: true, import: 'default' });\n" +
+				"export { resolveModuleGroup } from '$stylist/domain/function/resolve/module-group';"
 		);
 		server = await createServer({
 			configFile: false,
@@ -112,6 +114,17 @@ test('Vite resolves at least one real story across the workspace boundary', asyn
 		const output = await server.transformRequest('/probe.ts');
 		assert.ok(output?.code.includes('html/component/atom/button/index.story.ts'), output?.code);
 		assert.ok(!output?.code.includes('Object.assign({})'), output?.code);
+		const { registries, resolveModuleGroup } = await server.ssrLoadModule('/probe.ts');
+		assert.ok(
+			registries['/modules.json']?.['design-system']?.domains.includes('html'),
+			JSON.stringify(Object.keys(registries))
+		);
+		const groups = resolveModuleGroup(registries['/modules.json'], ['html', 'button', 'chart']);
+		assert.deepEqual(groups, [
+			{ name: 'design-system', domains: ['html'] },
+			{ name: 'interaction', domains: ['button'] },
+			{ name: 'information', domains: ['chart'] }
+		]);
 	} finally {
 		await server?.close();
 		await rm(fixture, { recursive: true, force: true });

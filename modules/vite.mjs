@@ -8,8 +8,12 @@ import {
 } from '../scripts/public-sandbox.mjs';
 
 /** Rebase the sandbox's root globs without changing its canonical /modules and /src/lib keys. */
-export function rebaseWorkspaceGlobs(code, root = libraryRoot) {
+export function rebaseWorkspaceGlobs(code, root = libraryRoot, importer) {
 	const prefix = root.replaceAll('\\', '/').replace(/\/$/, '');
+	// Vite emits importer-relative keys for exact paths, but /@fs keys for wildcards.
+	const relative = importer
+		? path.relative(path.dirname(importer), root).replaceAll('\\', '/') || '.'
+		: null;
 	return code.replace(
 		/import\.meta\.glob(\s*<[^()]*?>)?\s*\(([\s\S]*?)\)/g,
 		(call, generic = '', args) => {
@@ -18,7 +22,7 @@ export function rebaseWorkspaceGlobs(code, root = libraryRoot) {
 				/(['"`])(!?)(\/(?:modules(?:\/|\.json)|src\/lib\/)[^'"`]*?)\1/g,
 				(_, quote, negative, pattern) => quote + negative + '@stylist-workspace' + pattern + quote
 			);
-			return `Object.fromEntries(Object.entries(import.meta.glob${generic}(${rewritten})).map(([key, value]) => [key.replace(/^\\/@fs\\//, '').replace(${JSON.stringify(prefix)}, ''), value]))`;
+			return `Object.fromEntries(Object.entries(import.meta.glob${generic}(${rewritten})).map(([key, value]) => [${relative === null ? '' : `key.startsWith(${JSON.stringify(relative + '/')}) ? '/' + key.slice(${relative.length + 1}) : `}key.replace(/^\\/@fs\\//, '').replace(${JSON.stringify(prefix)}, ''), value]))`;
 		}
 	);
 }
@@ -78,7 +82,7 @@ export function workspaceSandbox({ modules = 'public' } = {}) {
 						);
 				return { code: JSON.stringify(data), map: null };
 			}
-			const rewritten = rebaseWorkspaceGlobs(excludeFromGlobs(code, negatives));
+			const rewritten = rebaseWorkspaceGlobs(excludeFromGlobs(code, negatives), libraryRoot, file);
 			return rewritten === code ? null : { code: rewritten, map: null };
 		}
 	};
