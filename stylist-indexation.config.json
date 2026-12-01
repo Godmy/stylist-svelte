@@ -4,6 +4,7 @@
 		{ "name": "stylist-svelte-travel", "path": "modules/business/travel" },
 		{ "name": "stylist-svelte-booking", "path": "modules/business/booking" },
 		{ "name": "stylist-svelte-admin", "path": "modules/business/admin" },
+		{ "name": "stylist-svelte-stuff", "path": "modules/business/stuff" },
 		{
 			"name": "stylist-svelte-sakartvelo",
 			"path": "modules/business/sakartvelo"
@@ -39,6 +40,7 @@
 				"server",
 				"tools",
 				"social",
+				"stuff",
 				"travel",
 				"travel-admin",
 				"travel-commerce",

@@ -44,7 +44,12 @@ export function tarballContentViolations(file, content, names) {
 		? localImports(file, content, { includeGlobs: true })
 		: [content];
 	for (const reference of references) {
-		for (const name of ['stylist-svelte-travel', 'stylist-svelte-booking', 'stylist-svelte-admin'])
+		for (const name of [
+			'stylist-svelte-travel',
+			'stylist-svelte-booking',
+			'stylist-svelte-admin',
+			'stylist-svelte-stuff'
+		])
 			if (reference.includes(name)) violations.push(`${file}: mentions ${name}`);
 		for (const path of names.paths)
 			if (reference.includes(`${path}/`) || reference.includes(`'${path}'`))

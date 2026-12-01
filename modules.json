@@ -223,5 +223,12 @@
 		"private": true,
 		"domains": ["admin"],
 		"packageName": "stylist-svelte-admin"
+	},
+	"stuff": {
+		"path": "modules/business/stuff",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["stuff"],
+		"packageName": "stylist-svelte-stuff"
 	}
 }
