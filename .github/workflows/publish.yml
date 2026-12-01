@@ -27,8 +27,11 @@ jobs:
       # package-modules.mjs rejects any public source that imports a private one.
       - run: yarn build
       - run: yarn check:package-tarball
+      # npm pack does not create --pack-destination.
       - name: Pack the public tarball
-        run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/package"
       - uses: actions/upload-artifact@v4
         with:
           name: package
