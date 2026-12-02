@@ -2540,6 +2540,7 @@ __metadata:
     eslint: "npm:^9.36.0"
     eslint-plugin-svelte: "npm:^3.12.4"
     jsdom: "npm:^29.1.1"
+    lightningcss: "npm:^1.33.0"
     maplibre-gl: "npm:6.13.0"
     marked: "npm:^17.0.0"
     prettier: "npm:^3.9.6"
