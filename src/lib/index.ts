@@ -471,6 +471,7 @@ export {
 	LocaleProvider,
 	LocaleSwitcher,
 	ManagerLocaleContext,
+	TOKEN_TEXT_ROLE,
 	TOKEN_TRANSLATION,
 	TOKEN_TRANSLATION_EDITOR_ICON,
 	TranslationEditor,
@@ -1400,6 +1401,7 @@ export type {
 	PluralCategory,
 	PluralMessage,
 	TextDirection,
+	TokenTextRole,
 	TokenTranslation,
 	TranslatableText,
 	TranslationLocale
