@@ -66,7 +66,9 @@ export {
 	SchemaText,
 	SchemaTool,
 	SchemaView,
+	bundleSchemaDependencyRouteSteps,
 	bundleSchemaDependencyRoutes,
+	createSchemaDependencyRouteSteps,
 	createSchemaDependencyRoutes,
 	mergeSchemaDocuments,
 	orderDomainsByConnectionStrength,
@@ -1406,11 +1408,7 @@ export type {
 	TranslatableText,
 	TranslationLocale
 } from '../../modules/design-system/localization';
-export type {
-	MathmlElementNode,
-	MathmlFence,
-	MathmlTag
-} from '../../modules/design-system/mathml';
+export type { MathmlElementNode, MathmlFence, MathmlTag } from '../../modules/design-system/mathml';
 export type {
 	SvgPlaybackSnapshot,
 	SvgTimelineTrack,
@@ -1445,10 +1443,7 @@ export type {
 	ArticleEditorSection,
 	ArticleLink
 } from '../../modules/information/content';
-export type {
-	CreditedImage,
-	ImageAttribution
-} from '../../modules/information/image';
+export type { CreditedImage, ImageAttribution } from '../../modules/information/image';
 export type { ListItemMarkerType } from '../../modules/information/list';
 export type {
 	INotificationSettingsPreference,
@@ -1485,10 +1480,7 @@ export type {
 	TokenLoading,
 	TokenTransition
 } from '../../modules/interaction/animation';
-export type {
-	ButtonPropsRecord,
-	SplitButtonItem
-} from '../../modules/interaction/button';
+export type { ButtonPropsRecord, SplitButtonItem } from '../../modules/interaction/button';
 export type {
 	DatePickerValue,
 	TimetableCell,
@@ -1522,14 +1514,8 @@ export type {
 	UploadStatus,
 	ViewMode
 } from '../../modules/interaction/file';
-export type {
-	ContactFormFeedback,
-	ContactFormMessages
-} from '../../modules/interaction/form';
-export type {
-	SiteMenuGroup,
-	SiteMenuItem
-} from '../../modules/interaction/menu';
+export type { ContactFormFeedback, ContactFormMessages } from '../../modules/interaction/form';
+export type { SiteMenuGroup, SiteMenuItem } from '../../modules/interaction/menu';
 export type {
 	AutoCompleteOption,
 	SearchResultItem,
@@ -2105,10 +2091,7 @@ export type {
 	RecipeTreeNodeItem,
 	RecipeTreeViewer
 } from '../../modules/information/tree';
-export type {
-	RecipeVideoPlayer,
-	RecipeVideoScene
-} from '../../modules/information/video';
+export type { RecipeVideoPlayer, RecipeVideoScene } from '../../modules/information/video';
 export type {
 	BehaviorAnimate,
 	BehaviorCarousel,
