@@ -64,7 +64,7 @@ const inside = (path, parent) => {
  */
 export function privateTarget(specifier, filename, scope) {
 	const clean = specifier.split('?')[0];
-	if (/^stylist-svelte-(?:travel|booking|admin)(?:\/|$)/.test(clean))
+	if (/^stylist-svelte-(?:travel|booking|admin|stuff)(?:\/|$)/.test(clean))
 		return `private package ${clean.split('/')[0]}`;
 	for (const prefix of ['$stylist/', 'stylist-svelte/']) {
 		if (

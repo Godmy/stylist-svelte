@@ -20,7 +20,7 @@ async function resolveSource(target) {
 	throw new Error(`Package dependency is missing: ${target}`);
 }
 
-export function localImports(filename, content) {
+export function localImports(filename, content, { includeGlobs = false } = {}) {
 	const scripts = filename.endsWith('.svelte')
 		? [...content.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1])
 		: [content];
@@ -41,6 +41,19 @@ export function localImports(filename, content) {
 				ts.isStringLiteral(node.arguments[0])
 			) {
 				imports.push(node.arguments[0].text);
+			}
+			if (
+				includeGlobs &&
+				ts.isCallExpression(node) &&
+				node.expression.getText(source) === 'import.meta.glob'
+			) {
+				const addPattern = (value) => {
+					if (!value) return;
+					if (ts.isStringLiteral(value) || ts.isNoSubstitutionTemplateLiteral(value))
+						imports.push(value.text);
+					else if (ts.isArrayLiteralExpression(value)) value.elements.forEach(addPattern);
+				};
+				addPattern(node.arguments[0]);
 			}
 			ts.forEachChild(node, visit);
 		}
@@ -84,7 +97,7 @@ export async function checkPackageSource(packageRoot) {
 		if (
 			path.startsWith('../') ||
 			excluded.has(path.split('/')[0]) ||
-			/^index\.full\./.test(path) ||
+			/(^|\/)index\.full\./.test(path) ||
 			/\.(story|test|spec)\./.test(path) ||
 			/(^|\/)story-[^/]+\.svelte/.test(path)
 		) {
@@ -94,7 +107,7 @@ export async function checkPackageSource(packageRoot) {
 		const content = await readFile(filename, 'utf8');
 		for (const specifier of localImports(filename, content)) {
 			const clean = specifier.split('?')[0];
-			if (/^stylist-svelte-(?:travel|booking|admin|sakartvelo)(?:\/|$)/.test(clean)) {
+			if (/^stylist-svelte-(?:travel|booking|admin|sakartvelo|stuff)(?:\/|$)/.test(clean)) {
 				throw new Error(
 					`Public package depends on private package ${clean.split('/')[0]}: ${path}`
 				);

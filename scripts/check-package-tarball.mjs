@@ -3,11 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readModules, SERVER_DOMAINS } from './prepare-module-sources.mjs';
+import { localImports } from './check-package-source.mjs';
 
 const FORBIDDEN = [
 	[/\.(story|test|spec)\./, 'story/test file'],
 	[/(^|\/)story-[^/]+\.svelte/, 'story helper'],
-	[/^dist\/index\.full\./, 'all-modules root'],
+	[/(^|\/)index\.full\./, 'workspace-only metadata'],
 	[/(^|\/)\.git(\/|$)/, 'git metadata'],
 	[/^dist\/tsconfig\.json$/, 'build tsconfig']
 ];
@@ -38,13 +39,25 @@ export function tarballPathViolations(files, names) {
  * @param {string} file @param {string} content @param {ReturnType<typeof privateNames>} names */
 export function tarballContentViolations(file, content, names) {
 	const violations = [];
-	for (const name of ['stylist-svelte-travel', 'stylist-svelte-booking', 'stylist-svelte-admin'])
-		if (content.includes(name)) violations.push(`${file}: mentions ${name}`);
-	for (const path of names.paths)
-		if (content.includes(`${path}/`) || content.includes(`'${path}'`))
-			violations.push(`${file}: mentions ${path}`);
-	for (const match of content.matchAll(/['"](?:\$stylist|stylist-svelte)\/([\w-]+)/g)) {
-		if (names.domains.has(match[1])) violations.push(`${file}: imports private domain ${match[1]}`);
+	// Documentation may name private modules. Actual imports/globs must never reference them.
+	const references = /\.(?:[cm]?js|ts|svelte)$/.test(file)
+		? localImports(file, content, { includeGlobs: true })
+		: [content];
+	for (const reference of references) {
+		for (const name of [
+			'stylist-svelte-travel',
+			'stylist-svelte-booking',
+			'stylist-svelte-admin',
+			'stylist-svelte-stuff'
+		])
+			if (reference.includes(name)) violations.push(`${file}: mentions ${name}`);
+		for (const path of names.paths)
+			if (reference.includes(`${path}/`) || reference.includes(`'${path}'`))
+				violations.push(`${file}: mentions ${path}`);
+		for (const match of reference.matchAll(/(?:^|['"])(?:\$stylist|stylist-svelte)\/([\w-]+)/g)) {
+			if (names.domains.has(match[1]))
+				violations.push(`${file}: imports private domain ${match[1]}`);
+		}
 	}
 	return violations;
 }

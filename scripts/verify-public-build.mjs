@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mirrorExcludedDomains, sandboxExclusion, sandboxSelection } from './public-sandbox.mjs';
 
-/** Files the Worker keeps private (never served as static assets). */
+/** Legacy asset metadata kept out of the public scan (never served as static assets). */
 const DEFAULT_IGNORED = ['_worker.js', '_routes.json', '_headers'];
 const TEXT_FILE = /\.(?:js|mjs|cjs|json|html|css|ts|svelte|map|txt|svg)$/i;
 const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -33,7 +33,7 @@ async function walk(directory, prefix = '') {
 	return nested.flat();
 }
 
-/** Scans a Cloudflare build output for hidden modules; returns human-readable violations.
+/** Scans a site client build output for hidden modules; returns human-readable violations.
  * @param {string} packageRoot
  * @param {string} outputDirectory
  * @param {{ modules?: string, exclude?: string }} selection
@@ -78,7 +78,10 @@ export async function verifyPublicBuild(packageRoot, outputDirectory, selection)
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const packageRoot = fileURLToPath(new URL('../', import.meta.url));
-	const output = path.resolve(packageRoot, process.argv[2] ?? '.svelte-kit/cloudflare');
+	const output = path.resolve(
+		packageRoot,
+		process.argv[2] ?? '../stylist-svelte.online/build/client'
+	);
 	const selection = sandboxSelection('build');
 	const { hidden, files, violations } = await verifyPublicBuild(packageRoot, output, selection);
 	if (violations.length) {

@@ -4,6 +4,13 @@ This file records package and documentation changes. Source-history details are
 in [src/changelog.md](src/changelog.md). Unreleased entries do not establish npm
 publication or a successful site deployment.
 
+## Unreleased
+
+- `marked` moved from `dependencies` to an optional peer dependency. Install
+  `marked@^17` yourself if you use `markdown-renderer` or `domain-file-preview`.
+- Removed unused dev tooling: `autoprefixer`, `baseline-browser-mapping`,
+  `@vitest/coverage-v8` and the empty `postcss.config.cjs`.
+
 ## 2.0.0 — 2026-10-09
 
 > **Breaking:** the npm package no longer contains business domains (auth, user, chat,

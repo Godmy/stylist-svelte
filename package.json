@@ -1,13 +1,12 @@
 {
 	"name": "stylist-svelte",
-	"version": "2.0.0",
+	"version": "2.1.0",
 	"description": "A comprehensive Svelte 5 UI component library",
 	"type": "module",
 	"author": "Godmy & AI-Team",
 	"license": "MIT",
 	"sideEffects": [
-		"**/*.css",
-		"./.svelte-kit/**"
+		"**/*.css"
 	],
 	"packageManager": "yarn@4.13.0",
 	"keywords": [
@@ -34,11 +33,8 @@
 	},
 	"scripts": {
 		"modules:prepare": "node scripts/prepare-module-sources.mjs",
-		"dev": "vite dev",
 		"build": "node scripts/package-modules.mjs && node scripts/publint-package.mjs",
-		"build:site": "node scripts/generate-lib-source-mirror.mjs && vite build && node scripts/write-cloudflare-assets-ignore.mjs",
 		"ci:pipeline": "yarn lint && yarn test:package-source && yarn test:unit && yarn build",
-		"preview": "vite preview",
 		"package": "node scripts/package-modules.mjs",
 		"check:package-source": "node scripts/check-package-source.mjs",
 		"package:watch": "node scripts/package-modules.mjs --watch",
@@ -49,9 +45,9 @@
 		"check:warnings:update": "node --disable-warning=ExperimentalWarning scripts/check-svelte-warnings.mjs --update",
 		"check:watch": "svelte-check --tsconfig ./tsconfig.json --diagnostic-sources js --watch",
 		"validate": "yarn lint && yarn tsc && yarn check",
-		"test": "vitest",
-		"test:unit": "vitest run",
-		"test:package-source": "node --test scripts/check-package-source.test.mjs scripts/prepare-module-sources.test.mjs scripts/assemble-package-source.test.mjs scripts/package-modules.test.mjs scripts/public-sandbox.test.mjs scripts/verify-public-build.test.mjs scripts/pre-push-hook.test.mjs scripts/check-public-boundary.test.mjs scripts/check-package-tarball.test.mjs scripts/check-svelte-warnings.test.mjs",
+		"test": "vitest --config vitest.config.ts",
+		"test:unit": "vitest run --config vitest.config.ts",
+		"test:package-source": "node --test scripts/check-package-source.test.mjs scripts/prepare-module-sources.test.mjs scripts/assemble-package-source.test.mjs scripts/package-modules.test.mjs scripts/public-sandbox.test.mjs scripts/verify-public-build.test.mjs scripts/pre-push-hook.test.mjs scripts/check-public-boundary.test.mjs scripts/check-package-tarball.test.mjs scripts/check-svelte-warnings.test.mjs scripts/locale-seed.test.mjs",
 		"hooks:install": "git config core.hooksPath .githooks",
 		"verify:public-build": "node scripts/verify-public-build.mjs",
 		"lint": "node scripts/prettier-run.mjs --check . && eslint .",
@@ -61,7 +57,10 @@
 		"depcheck": "depcheck",
 		"gate": "node scripts/stylist-gate.mjs",
 		"check:package-tarball": "node scripts/check-package-tarball.mjs",
-		"previews:capture": "node scripts/capture-component-previews.mjs"
+		"locale:seed": "node --disable-warning=ExperimentalWarning scripts/locale-seed.mjs",
+		"locale:db": "node --disable-warning=ExperimentalWarning scripts/locale-db.mjs build",
+		"locale:dump": "node --disable-warning=ExperimentalWarning scripts/locale-db.mjs dump",
+		"locale:sql": "node --disable-warning=ExperimentalWarning scripts/locale-db.mjs sql"
 	},
 	"exports": {
 		"./*": "./dist/*",
@@ -77,6 +76,8 @@
 		"!scripts/**",
 		"!dist/**/.git",
 		"!dist/geo/**",
+		"!dist/maplibre/**",
+		"!dist/weather/**",
 		"!dist/wbd/**",
 		"!dist/sakartvelo/**",
 		"!dist/booking/**",
@@ -84,6 +85,7 @@
 		"!dist/travel/**",
 		"!dist/travel-commerce/**",
 		"!dist/travel-admin/**",
+		"!dist/stuff/**",
 		"!dist/auth/**",
 		"!dist/user/**",
 		"!dist/chat/**",
@@ -93,6 +95,9 @@
 		"!dist/commerce/**",
 		"!dist/product/**",
 		"!dist/management/**",
+		"!dist/task-processor/**",
+		"!dist/object-registry/**",
+		"!dist/access-control/**",
 		"!dist/marketing/**",
 		"!dist/landing/**",
 		"!dist/portfolio/**",
@@ -100,11 +105,14 @@
 		"!dist/spanish/**",
 		"!dist/farm/**",
 		"!dist/yoga/**",
+		"!dist/school/**",
 		"!dist/presentation/**",
 		"!dist/scratch/**",
+		"!dist/motion/**",
+		"!dist/blender/**",
 		"!dist/treejs/**",
+		"!dist/tools/**",
 		"!dist/demo/**",
-		"!dist/prototype-school/**",
 		"!dist/prototype-shop/**",
 		"!dist/index.full.*",
 		"!dist/**/*.story.*",
@@ -115,51 +123,48 @@
 		"!dist/**/*.test.*",
 		"!dist/**/*.spec.*",
 		"!dist/server/**",
-		"!dist/tools/**"
+		"!dist/**/index.full.*"
 	],
 	"peerDependencies": {
-		"svelte": "^5.0.0"
+		"maplibre-gl": "^6.13.0",
+		"marked": "^17.0.0",
+		"svelte": "^5.0.0",
+		"three": "^0.180.0"
 	},
 	"peerDependenciesMeta": {
-		"zod": {
+		"maplibre-gl": {
+			"optional": true
+		},
+		"marked": {
+			"optional": true
+		},
+		"three": {
 			"optional": true
 		}
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-auto": "^7.0.0",
-		"@sveltejs/adapter-cloudflare": "^7.2.9",
-		"@sveltejs/kit": "^2.70.3",
 		"@sveltejs/package": "^2.3.10",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@testing-library/svelte": "^5.2.8",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "^26.5.0",
 		"@types/three": "0.180.0",
-		"@vitest/coverage-v8": "^5.0.3",
-		"autoprefixer": "^10.4.21",
-		"baseline-browser-mapping": "^2.9.19",
-		"depcheck": "^1.4.7",
 		"eslint": "^9.36.0",
-		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.12.4",
 		"jsdom": "^29.1.1",
+		"lightningcss": "^1.33.0",
 		"maplibre-gl": "6.13.0",
-		"postcss": "^8.4.49",
+		"marked": "^17.0.0",
 		"prettier": "^3.9.6",
 		"prettier-plugin-svelte": "^4.1.1",
 		"publint": "^0.3.15",
 		"svelte": "^5.56.1",
 		"svelte-check": "^4.6.0",
 		"three": "0.180.0",
-		"tsx": "^4.21.0",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.44.1",
 		"vite": "^8.0.16",
-		"vitest": "^5.0.0",
-		"wrangler": "^4.130.0"
-	},
-	"dependencies": {
-		"marked": "^17.0.0"
+		"vitest": "^5.0.0"
 	},
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts"

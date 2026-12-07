@@ -9,7 +9,7 @@
 [Website](https://stylist-svelte.online/) · [npm](https://www.npmjs.com/package/stylist-svelte) · [Source](https://github.com/Godmy/stylist-svelte)
 
 `stylist-svelte` is a Svelte 5 component library with TypeScript types, a theme
-system and a SvelteKit sandbox. It is organised by the **SAMO** methodology
+system. Its SvelteKit site lives in the sibling `stylist-svelte.online` repository. It is organised by the **SAMO** methodology
 (SOLID · Atomic Design · Morphological box · Orchestration): every entity has a
 strict address, so people and AI agents can tell what a file is and where its
 dependencies may flow just by reading its path.
@@ -22,6 +22,17 @@ one owner.
 - npm: [`stylist-svelte`](https://www.npmjs.com/package/stylist-svelte) — `2.0.0` is the current `latest`
 - Sandbox: [stylist-svelte.online](https://stylist-svelte.online) — built from public modules only
 
+## Development workspace
+
+Standalone clones restore `standalone/yarn.lock` as `yarn.lock` before installation; CI does this automatically. The parent workspace uses only its root lockfile.
+
+The library builds and publishes independently using `yarn build` / `yarn package`.
+It does not depend on SvelteKit, a deployment adapter or Wrangler.
+Within the parent `stylist` workspace, run `yarn dev` for the separate site,
+`yarn build:site` for its Node server, and `yarn build` for this npm library.
+The site consumes the private source workspace `@stylist/source` in `modules/`;
+it does not consume the built npm package. No source files are copied for the site.
+
 ## Installation and usage
 
 ```sh
@@ -32,7 +43,9 @@ npm install stylist-svelte svelte
 npm install stylist-svelte
 ```
 
-Svelte `^5.0.0` is the required peer dependency. Import components by subpath —
+Svelte `^5.0.0` is the required peer dependency. `marked` `^17` is an optional
+peer: install it only if you use `domain/component/organism/markdown-renderer`
+(or `domain-file-preview`, which renders `.md` files with it). Import components by subpath —
 the path is the component's SAMO address:
 
 ```svelte
@@ -63,6 +76,11 @@ children — travel, wbd, spanish, sakartvelo, farm — and geo), the sandbox
 entrypoint `src/lib/index.full.ts`. Version 2.0.0 removed the business domains
 from the package; projects that import them must stay on 1.0.1 (see the
 [changelog](CHANGELOG.md)).
+
+A release publishes this same tarball twice: as `stylist-svelte` on npm and as
+`@godmy/stylist-svelte` on GitHub Packages. Only the package name differs.
+A full package with private modules is never published; it is built locally
+with `node scripts/package-modules.mjs --full --out <dir>`.
 
 ## Architecture
 
@@ -136,16 +154,16 @@ npm).
 
 ## Repository map
 
-| Location                            | Responsibility                                         |
-| ----------------------------------- | ------------------------------------------------------ |
-| [modules/](modules/readme.md)       | Domain implementations in their owning repositories    |
-| [modules.json](modules.json)        | Domain → owner registry, public/private visibility     |
-| [src/lib/](src/lib/readme.md)       | Generated public and full workspace entrypoints        |
-| [src/routes/](src/routes/readme.md) | Sandbox page and API routes                            |
-| [scripts/](scripts)                 | Module preparation, package assembly, gates and checks |
-| [src/test/](src/test)               | Theme integration tests and harnesses                  |
-| [static/](static)                   | Site assets, logos and generated source mirror         |
-| [adr/](adr)                         | Architecture decision records (submodule)              |
+| Location                               | Responsibility                                         |
+| -------------------------------------- | ------------------------------------------------------ |
+| [modules/](modules/readme.md)          | Domain implementations in their owning repositories    |
+| [modules.json](modules.json)           | Domain → owner registry, public/private visibility     |
+| [src/lib/](src/lib/readme.md)          | Generated public and full workspace entrypoints        |
+| `../stylist-svelte.online/src/routes/` | Site pages and API routes                              |
+| [scripts/](scripts)                    | Module preparation, package assembly, gates and checks |
+| [src/test/](src/test)                  | Theme integration tests and harnesses                  |
+| `../stylist-svelte.online/static/`     | Site assets, logos and component previews              |
+| [adr/](adr)                            | Architecture decision records (submodule)              |
 
 ## Local development
 
@@ -161,9 +179,10 @@ git submodule update --init --recursive \
   modules/design-system modules/interaction modules/information \
   modules/architecture modules/sandbox
 node scripts/prepare-module-sources.mjs --public   # validate physical domains
+cp standalone/yarn.lock yarn.lock                  # only in a standalone clone
 yarn install --immutable
 npm ci --prefix modules/sandbox/tools              # generation tools
-yarn dev                                           # sandbox on http://localhost:5174
+yarn build                                         # standalone npm library
 ```
 
 Private modules and ADR use `update = none` in `.gitmodules`, so automatic
@@ -171,80 +190,23 @@ recursive checkout can prepare the public sandbox without requesting private
 repositories. Developers with access can explicitly initialize them with
 `git submodule update --init --recursive --checkout -- adr modules/business
 modules/customer modules/management modules/global modules/prototype`, then
-run `prepare-module-sources.mjs` without `--public`. The sandbox
-port is fixed: **5174** with `strictPort: true`.
+run `prepare-module-sources.mjs` without `--public`. The separate site runs on **5183**.
 
-### Use the library in your site from source
+### Work on the shared site
 
-Keep the site next to the library as a sibling folder and link it with a Yarn
-portal. The site then compiles Stylist from source and hot-reloads edits made in
-any module.
+Clone the parent `stylist` workspace with its submodules and run commands from its root:
 
-```json
-{
-	"dependencies": {
-		"stylist-svelte": "portal:../stylist-svelte"
-	}
-}
+```sh
+yarn install
+yarn dev          # sibling stylist-svelte.online, localhost:5183
+yarn build:site   # adapter-node server
 ```
 
-```ts
-// vite.config.ts
-import { moduleAliases } from '../stylist-svelte/scripts/prepare-module-sources.mjs';
-
-const stylist = fileURLToPath(new URL('../stylist-svelte', import.meta.url));
-
-export default defineConfig({
-	plugins: [sveltekit()],
-	resolve: {
-		preserveSymlinks: true,
-		alias: { ...moduleAliases(stylist), 'stylist-svelte': `${stylist}/src/lib` },
-		dedupe: ['svelte'] // one Svelte runtime for both projects
-	},
-	optimizeDeps: { exclude: ['stylist-svelte'] }, // no stale pre-bundle
-	ssr: { noExternal: ['stylist-svelte'] }, // compile it, do not require it
-	server: {
-		fs: { allow: ['.', '../stylist-svelte'] },
-		watch: { ignored: [/[\\/]stylist-svelte[\\/](?:dist|\.svelte-kit)(?:[\\/]|$)/] }
-	}
-});
-```
-
-```js
-// svelte.config.js — kit.alias
-alias: {
-	...moduleAliases(path.resolve(__dirname, '../stylist-svelte')),
-	'stylist-svelte/*': path.resolve(__dirname, '../stylist-svelte/src/lib'),
-	// the library's own internal $stylist imports must resolve in the site too
-	$stylist: path.resolve(__dirname, '../stylist-svelte/src/lib')
-}
-```
-
-Install from the site root: every site stays its own Yarn project with its own
-lockfile. **Do not build or package the library** (`yarn build`, `yarn package`,
-`svelte-package`) while a site hot-reloads from it — regenerating `dist`
-desynchronises the dev server.
-
-### Connect a private package
-
-Private packages such as `stylist-svelte-travel` get their own portal and alias;
-take the path from `modules.json` instead of hard-coding it:
-
-```json
-"stylist-svelte-travel": "portal:../stylist-svelte/modules/business/travel"
-```
-
-```ts
-import { moduleAliases, readModules } from '../stylist-svelte/scripts/prepare-module-sources.mjs';
-const travel = path.resolve(stylist, readModules(stylist).travel.path);
-// alias: { ..., 'stylist-svelte-travel': travel }
-// optimizeDeps.exclude and ssr.noExternal: add 'stylist-svelte-travel'
-```
-
-The dependency is one-way: a private package imports common entities by
-`stylist-svelte/<domain>/…` subpath and uses relative imports internally; the
-public library never imports a private package. After a module moves, refresh
-the site's Yarn installation so the portal follows the new path.
+The site depends on `@stylist/source` through `workspace:*`. That private package
+exports the physical source owners under `modules/`, including their stories.
+The source plugin resolves logical imports and globs; no library build or source
+mirror is required. Private modules are checked out explicitly and selected with
+`STYLIST_MODULES`; they never enter the public npm library.
 
 ### Choose modules
 
@@ -256,11 +218,11 @@ registry keys.
 node scripts/prepare-module-sources.mjs --public
 node scripts/prepare-module-sources.mjs --modules=design-system,interaction
 node scripts/prepare-module-sources.mjs --exclude-modules=business
-STYLIST_MODULES=public STYLIST_EXCLUDE_MODULES=management yarn dev
+STYLIST_MODULES=public STYLIST_EXCLUDE_MODULES=management yarn --cwd .. dev
 ```
 
-The sandbox dev server uses all modules; production builds of the sandbox use
-`public` unless `STYLIST_MODULES` says otherwise.
+The shared site uses every module by default (`workspaceSandbox({ modules: 'all' })`);
+set `STYLIST_MODULES=public` to check it with public modules only.
 
 ## Making changes
 
@@ -300,7 +262,7 @@ in the [changelog](CHANGELOG.md).
 
 ## Sandbox
 
-`yarn dev` starts the SvelteKit sandbox. The floating menu switches between:
+`yarn dev` from the parent workspace starts the separate SvelteKit site. The floating menu switches between:
 
 - **Landing** — the library and the SAMO methodology: address decoder, SOLID,
   assembly direction, nested methodologies, the morphological box, governance
@@ -312,9 +274,7 @@ in the [changelog](CHANGELOG.md).
   the umbrella and its modules, local development, the platform, risks and adoption;
 - **Settings** and the theme mode toggle.
 
-The public site [stylist-svelte.online](https://stylist-svelte.online) is a
-Cloudflare Workers deployment built from public modules only
-(`scripts/public-sandbox.mjs`, verified by `yarn verify:public-build`).
+The site [stylist-svelte.online](https://stylist-svelte.online) has its own Node server configuration in the sibling repository. The library neither builds nor deploys that server.
 
 ## Documentation
 

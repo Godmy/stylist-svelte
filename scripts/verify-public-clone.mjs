@@ -79,7 +79,14 @@ let failed = false;
 try {
 	step('clone', 'git', ['clone', '--quiet', source, target], { cwd: undefined });
 	if (workingTree)
-		overlay(source, target, (file) => /^(?:scripts|\.githooks|docs)\//.test(file), 'umbrella');
+		overlay(
+			source,
+			target,
+			(file) =>
+				/^(?:scripts|\.githooks|docs|standalone)\//.test(file) ||
+				['vitest.config.ts', 'src/test/app-paths.ts'].includes(file),
+			'umbrella'
+		);
 	const registry = readModules(target);
 	const hidden = sandboxExclusion(target, selection);
 	const publicModules = Object.entries(registry).filter(([name]) => !hidden.modules.has(name));
@@ -168,14 +175,15 @@ try {
 			}
 		}
 	}
-	if (!args.includes('--skip-install')) step('install', 'yarn', ['install', '--immutable']);
+	if (!args.includes('--skip-install')) {
+		copyFileSync(path.join(target, 'standalone/yarn.lock'), path.join(target, 'yarn.lock'));
+		step('install', 'yarn', ['install', '--immutable']);
+	}
 	if (existsSync(path.join(target, 'scripts', 'stylist-gate.mjs')))
 		step('gate', 'node', ['scripts/stylist-gate.mjs']);
 	else timings.push(['gate', 0, 'skipped (scripts/stylist-gate.mjs not present)']);
-	step('mirror', 'node', ['scripts/generate-lib-source-mirror.mjs']);
-	step('vite build', 'npx', ['vite', 'build']);
-	step('assets ignore', 'node', ['scripts/write-cloudflare-assets-ignore.mjs']);
-	step('verify build', 'node', ['scripts/verify-public-build.mjs']);
+	step('library build', 'yarn', ['build']);
+	step('verify tarball', 'node', ['scripts/check-package-tarball.mjs']);
 } catch (error) {
 	if (!timings.some(([, , status]) => status.startsWith('FAILED')))
 		timings.push(['harness', 0, `FAILED (${error.message})`]);
