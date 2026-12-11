@@ -224,6 +224,24 @@
 		"domains": ["admin"],
 		"packageName": "stylist-svelte-admin"
 	},
+	"network": {
+		"path": "modules/network",
+		"private": true,
+		"domains": [],
+		"sourceRoot": "."
+	},
+	"social-network": {
+		"path": "modules/network/social-network",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["social-network"]
+	},
+	"content-factory": {
+		"path": "modules/network/content-factory",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["content-factory"]
+	},
 	"stuff": {
 		"path": "modules/business/stuff",
 		"domainRoot": true,

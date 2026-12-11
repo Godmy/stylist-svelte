@@ -332,7 +332,15 @@
 			"stylist-svelte/admin/*": ["./modules/business/admin/*"],
 			"stylist-svelte-admin": ["./modules/business/admin/index.ts"],
 			"stylist-svelte-admin/*": ["./modules/business/admin/*"],
-			"$app/paths": ["./src/test/app-paths.ts"]
+			"$app/paths": ["./src/test/app-paths.ts"],
+			"$stylist/social-network": ["./modules/network/social-network/index.ts"],
+			"$stylist/social-network/*": ["./modules/network/social-network/*"],
+			"stylist-svelte/social-network": ["./modules/network/social-network/index.ts"],
+			"stylist-svelte/social-network/*": ["./modules/network/social-network/*"],
+			"$stylist/content-factory": ["./modules/network/content-factory/index.ts"],
+			"$stylist/content-factory/*": ["./modules/network/content-factory/*"],
+			"stylist-svelte/content-factory": ["./modules/network/content-factory/index.ts"],
+			"stylist-svelte/content-factory/*": ["./modules/network/content-factory/*"]
 		},
 		"noEmit": true,
 		"allowImportingTsExtensions": true
@@ -457,7 +465,9 @@
 		"modules/sandbox/tools/src/lib/**/*",
 		"modules/management/task-processor/**/*",
 		"modules/management/object-registry/**/*",
-		"modules/management/access-control/**/*"
+		"modules/management/access-control/**/*",
+		"modules/network/social-network/**/*",
+		"modules/network/content-factory/**/*"
 	],
 	"exclude": [
 		"node_modules/**",

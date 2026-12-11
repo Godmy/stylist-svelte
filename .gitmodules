@@ -46,3 +46,7 @@ update = none
 	path = modules/prototype
 	url = https://github.com/Godmy/stylist-svelte-prototype.git
 	update = none
+[submodule "modules/network"]
+	path = modules/network
+	url = https://github.com/Godmy/stylist-svelte-network.git
+	update = none

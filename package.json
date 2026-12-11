@@ -92,6 +92,8 @@
 		"!dist/ai/**",
 		"!dist/tea-commerce/**",
 		"!dist/social/**",
+		"!dist/social-network/**",
+		"!dist/content-factory/**",
 		"!dist/commerce/**",
 		"!dist/product/**",
 		"!dist/management/**",
