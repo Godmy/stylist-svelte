@@ -5,6 +5,7 @@
 		{ "name": "stylist-svelte-booking", "path": "modules/business/booking" },
 		{ "name": "stylist-svelte-admin", "path": "modules/business/admin" },
 		{ "name": "stylist-svelte-stuff", "path": "modules/business/stuff" },
+		{ "name": "stylist-svelte-cool-air", "path": "modules/business/cool-air" },
 		{
 			"name": "stylist-svelte-sakartvelo",
 			"path": "modules/business/sakartvelo"
@@ -42,6 +43,7 @@
 				"social",
 				"social-network",
 				"content-factory",
+				"cool-air",
 				"stuff",
 				"travel",
 				"travel-admin",

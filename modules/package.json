@@ -62,6 +62,7 @@
 		"./tools/*": "./sandbox/tools/src/lib/*",
 		"./travel/*": "./business/travel/*",
 		"./stuff/*": "./business/stuff/*",
+		"./cool-air/*": "./business/cool-air/*",
 		"./sakartvelo/*": "./business/sakartvelo/*",
 		"./geo/*": "./global/geo/*",
 		"./maplibre/*": "./global/maplibre/*",

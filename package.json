@@ -86,6 +86,7 @@
 		"!dist/travel-commerce/**",
 		"!dist/travel-admin/**",
 		"!dist/stuff/**",
+		"!dist/cool-air/**",
 		"!dist/auth/**",
 		"!dist/user/**",
 		"!dist/chat/**",

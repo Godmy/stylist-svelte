@@ -242,6 +242,13 @@
 		"private": true,
 		"domains": ["content-factory"]
 	},
+	"cool-air": {
+		"path": "modules/business/cool-air",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["cool-air"],
+		"packageName": "stylist-svelte-cool-air"
+	},
 	"stuff": {
 		"path": "modules/business/stuff",
 		"domainRoot": true,
