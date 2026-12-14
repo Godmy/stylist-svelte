@@ -50,3 +50,6 @@ update = none
 	path = modules/network
 	url = https://github.com/Godmy/stylist-svelte-network.git
 	update = none
+[submodule "modules/science"]
+	path = modules/science
+	url = https://github.com/Godmy/stylist-svelte-science.git

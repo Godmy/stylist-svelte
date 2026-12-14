@@ -11,6 +11,7 @@
 | customer (private)   | `modules/customer`               | chat, ai, user, social, landing (+ nested auth)                                           |
 | auth (private)       | `modules/customer/auth`          | auth                                                                                      |
 | architecture         | `modules/architecture`           | graph, erd, idef-zero, workspace, canvas, webgl                                           |
+| science              | `modules/science`                | chemistry, marketing                                                                      |
 | sandbox              | `modules/sandbox`                | domain, token, server, development                                                        |
 | tools (private)      | `modules/sandbox/tools/src/lib`  | tools                                                                                     |
 | travel (private)     | `modules/business/travel`        | booking, travel-commerce, travel-admin                                                    |
@@ -20,7 +21,7 @@
 | spanish (private)    | `modules/business/spanish`       | spanish                                                                                   |
 | farm (private)       | `modules/business/farm`          | farm                                                                                      |
 | yoga (private)       | `modules/business/yoga`          | yoga                                                                                      |
-| management (private) | `modules/management`             | management, marketing, portfolio, science                                                 |
+| management (private) | `modules/management`             | management, portfolio                                                                     |
 | global (private)     | `modules/global`                 | commerce, product                                                                         |
 | prototype (private)  | `modules/prototype`              | Nested repository container                                                               |
 | prezi (private)      | `modules/prototype/presentation` | presentation                                                                              |
@@ -33,7 +34,8 @@ Nested repositories retain their own registry keys. Module selection uses these 
 Customer owns chat/ai/user/social/landing and embeds the `auth` repository
 (`stylist-svelte-auth`), registered in customer's `.gitmodules`. Auth has its
 own registry key with `domainRoot: true` and remains private in module selection.
-Management owns management/marketing/portfolio/science. These and global remain private, as do all business children.
+Management owns management/portfolio. These and global remain private, as do all business children.
+Science (repository stylist-svelte-science) is public and groups the chemistry and marketing domains; it took over the former private `management/science` (renamed `chemistry`) and `management/marketing`.
 
 Grouped domains are direct children of their owner (`sourceRoot: "."`). Single-domain repositories use `domainRoot: true`. The existing domain/cluster/joint/family structure and logical `$stylist/<domain>` imports are unchanged.
 

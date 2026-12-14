@@ -406,6 +406,8 @@ export {
 	Border,
 	CENTERED_LAYOUT_AXIS,
 	CONTAINER_QUERY_TYPE,
+	CanvasLayout,
+	CardsLayout,
 	CardsSection,
 	CenteredLayout,
 	ClassNamesManager,
@@ -415,7 +417,10 @@ export {
 	DefinitionSection,
 	Divider,
 	FeatureItems,
+	FlowLayout,
+	FrameworkBlock,
 	GRID_MOLECULE_JUSTIFY,
+	GraphLayout,
 	Grid,
 	GridManager,
 	HeroBanner,
@@ -425,14 +430,18 @@ export {
 	ITEM_LAYOUT_SHAPE,
 	Landing,
 	LandingTemplate,
+	MatrixLayout,
 	NavBar,
 	ObjectManagerBackground,
 	ObjectManagerGesture,
 	OverlayLayout,
 	PageShell,
+	PyramidLayout,
+	RadialLayout,
 	ResultSection,
 	SIDEBAR_COLLAPSED_WIDTH,
 	SPLIT_LAYOUT_GAP,
+	ScaleLayout,
 	SectionHeading,
 	SiteNavigationDrawer,
 	SplitLayout,
@@ -447,6 +456,7 @@ export {
 	TOKEN_COLUMN,
 	TOKEN_CURSOR,
 	TOKEN_DENSITY,
+	TOKEN_FRAMEWORK_TONE,
 	TOKEN_IMAGE_FILTER,
 	TOKEN_JUSTIFICATION,
 	TOKEN_ORIENTATION,
@@ -454,7 +464,15 @@ export {
 	TOKEN_SKELETON,
 	TOKEN_STACK_DIRECTION,
 	TOKEN_TIER_CONTENT,
-	TOKEN_TRIGGER
+	TOKEN_TRIGGER,
+	TimelineLayout,
+	countScaleLayoutSummary,
+	resolveGraphLayoutLevels,
+	resolveRadialLayoutPoints,
+	resolveTimelineLayoutSpan,
+	serializeCanvasLayoutAreas,
+	serializeRadialLayoutPolygon,
+	transformMatrixLayoutRows
 } from '../../modules/design-system/layout';
 export {
 	CountryFlag,
@@ -911,7 +929,8 @@ export {
 	pointerPosition,
 	prefersReducedMotion,
 	tiltRotation,
-	tiltSample
+	tiltSample,
+	transformBeachWaterVertical
 } from '../../modules/interaction/animation';
 export {
 	AnimatedButton,
@@ -1124,6 +1143,7 @@ export {
 export {
 	CharactersCount,
 	CheckboxGroup,
+	INPUT_STRUCTURED_TEXT_EDITOR_MESSAGE,
 	InputAddon,
 	InputDouble,
 	InputEmail,
@@ -1142,8 +1162,10 @@ export {
 	RadioGroup,
 	RichTextEditor,
 	RichTextFormatToolbar,
+	StructuredTextEditor,
 	TagInput,
 	TextArea,
+	checkStructuredTextBlock,
 	createCharacterCountState,
 	createFieldClassState,
 	createFieldPresetState,
@@ -1167,6 +1189,10 @@ export {
 	MegaMenuPanel,
 	MegaMenuTrigger,
 	MenuItem,
+	MobileMenu,
+	MobileMenuContent,
+	MobileMenuFooter,
+	MobileMenuHeader,
 	PresetDropdownMenu,
 	PresetMegaMenu,
 	SITE_MENU_SAMPLE,
@@ -1274,6 +1300,101 @@ export {
 	TokenText,
 	getTokenIconKind
 } from '../../modules/sandbox/token';
+export {
+	AbsorptionSpectrumBand,
+	CHEMISTRY_ABSORPTION_SPECTRUM_BAND_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_ABSORPTION_SPECTRUM_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_DETAIL_CARD_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_LEGEND_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_LIGHT_INTERACTION_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_TABLE_MESSAGE,
+	CHEMISTRY_PERIODIC_ELEMENT_TYPE_MESSAGE,
+	CHEMISTRY_SPECTRAL_ABSORPTION_LINE_MESSAGE,
+	ChemicalProperty,
+	ELEMENT_ABSORPTION_SPECTRAL_LINES,
+	PERIODIC_ELEMENTS,
+	PERIODIC_ELEMENT_CATEGORY_ACCENT,
+	PERIODIC_ELEMENT_DETAIL,
+	PERIODIC_ELEMENT_LIGHT_INTERACTION,
+	PeriodicElement,
+	PeriodicElementAbsorptionSpectrum,
+	PeriodicElementDetailCard,
+	PeriodicElementLegend,
+	PeriodicElementLightInteraction,
+	PeriodicElementPropertyGrid,
+	PeriodicElementSummary,
+	PeriodicElementTable,
+	PeriodicElementType,
+	SpectralAbsorptionLine
+} from '../../modules/science/chemistry';
+export {
+	AbtestConfigurator,
+	AnnouncementBanner,
+	AnsoffMatrix,
+	BcgMatrix,
+	BusinessModelCanvas,
+	BuyerPersona,
+	ConversionFunnel,
+	CtaBanner,
+	FrameworkPanel,
+	Hero,
+	JobsToBeDone,
+	LeanCanvas,
+	MARKETING_ABTEST_CONFIGURATOR_MESSAGE,
+	MARKETING_ANSOFF_MATRIX_MESSAGE,
+	MARKETING_BCG_MATRIX_MESSAGE,
+	MARKETING_BUSINESS_MODEL_CANVAS_MESSAGE,
+	MARKETING_BUYER_PERSONA_MESSAGE,
+	MARKETING_CONVERSION_FUNNEL_MESSAGE,
+	MARKETING_JOBS_TO_BE_DONE_MESSAGE,
+	MARKETING_LEAN_CANVAS_MESSAGE,
+	MARKETING_MARKETING_MIX_4P_MESSAGE,
+	MARKETING_MARKETING_MIX_7P_MESSAGE,
+	MARKETING_PESTLE_ANALYSIS_MESSAGE,
+	MARKETING_PORTER_FIVE_FORCES_MESSAGE,
+	MARKETING_PROMO_BANNER_MESSAGE,
+	MARKETING_STP_SEGMENTATION_MESSAGE,
+	MARKETING_SWOT_ANALYSIS_MESSAGE,
+	MARKETING_TEST_RESULTS_VIEWER_MESSAGE,
+	MARKETING_TRAFFIC_ANALYTICS_MESSAGE,
+	MARKETING_USER_BEHAVIOR_METRICS_MESSAGE,
+	MARKETING_VALUE_PROPOSITION_CANVAS_MESSAGE,
+	MarketingManager,
+	MarketingMix4p,
+	MarketingMix7p,
+	PestleAnalysis,
+	PorterFiveForces,
+	PromoBanner,
+	StpSegmentation,
+	SwotAnalysis,
+	TOKEN_MARKETING_ANSOFF_ZONE,
+	TOKEN_MARKETING_BCG_ZONE,
+	TOKEN_MARKETING_BUSINESS_MODEL_AREA,
+	TOKEN_MARKETING_BUSINESS_MODEL_ZONE,
+	TOKEN_MARKETING_LEAN_CANVAS_AREA,
+	TOKEN_MARKETING_LEAN_CANVAS_ZONE,
+	TOKEN_MARKETING_MIX_4P_ZONE,
+	TOKEN_MARKETING_MIX_7P_ZONE,
+	TOKEN_MARKETING_PESTLE_ZONE,
+	TOKEN_MARKETING_PORTER_ZONE,
+	TOKEN_MARKETING_SETTING,
+	TOKEN_MARKETING_STP_ZONE,
+	TOKEN_MARKETING_SWOT_ZONE,
+	TOKEN_MARKETING_VALUE_PROPOSITION_AREA,
+	TOKEN_MARKETING_VALUE_PROPOSITION_ZONE,
+	TOKEN_TEST,
+	TestResultsViewer,
+	TrafficAnalytics,
+	UserBehaviorMetrics,
+	ValuePropositionCanvas,
+	createBuyerPersonaCards,
+	createJobStoryCards,
+	createMarketingFrameworkBlocks,
+	createPorterForceScores,
+	mergeBcgEntries,
+	resolveBcgQuadrant
+} from '../../modules/science/marketing';
 export type {
 	CanvasBoardRole,
 	CanvasBoardStyle,
@@ -1377,9 +1498,15 @@ export type {
 	LandingNav,
 	LandingSection,
 	LandingStep,
+	LayoutFrameworkBlock,
+	LayoutFrameworkCard,
+	LayoutFrameworkLink,
+	LayoutFrameworkScore,
+	LayoutFrameworkTone,
 	LayoutGravity,
 	LayoutLevel,
 	LayoutShape,
+	LayoutTimelineItem,
 	NavBarLink,
 	OverlayLayoutAlign,
 	Preset,
@@ -1415,7 +1542,11 @@ export type {
 	TranslatableText,
 	TranslationLocale
 } from '../../modules/design-system/localization';
-export type { MathmlElementNode, MathmlFence, MathmlTag } from '../../modules/design-system/mathml';
+export type {
+	MathmlElementNode,
+	MathmlFence,
+	MathmlTag
+} from '../../modules/design-system/mathml';
 export type {
 	SvgPlaybackSnapshot,
 	SvgTimelineTrack,
@@ -1450,7 +1581,10 @@ export type {
 	ArticleEditorSection,
 	ArticleLink
 } from '../../modules/information/content';
-export type { CreditedImage, ImageAttribution } from '../../modules/information/image';
+export type {
+	CreditedImage,
+	ImageAttribution
+} from '../../modules/information/image';
 export type { ListItemMarkerType } from '../../modules/information/list';
 export type {
 	INotificationSettingsPreference,
@@ -1487,7 +1621,10 @@ export type {
 	TokenLoading,
 	TokenTransition
 } from '../../modules/interaction/animation';
-export type { ButtonPropsRecord, SplitButtonItem } from '../../modules/interaction/button';
+export type {
+	ButtonPropsRecord,
+	SplitButtonItem
+} from '../../modules/interaction/button';
 export type {
 	DatePickerValue,
 	TimetableCell,
@@ -1521,8 +1658,15 @@ export type {
 	UploadStatus,
 	ViewMode
 } from '../../modules/interaction/file';
-export type { ContactFormFeedback, ContactFormMessages } from '../../modules/interaction/form';
-export type { SiteMenuGroup, SiteMenuItem } from '../../modules/interaction/menu';
+export type {
+	ContactFormFeedback,
+	ContactFormMessages
+} from '../../modules/interaction/form';
+export type { InputStructuredTextBlock } from '../../modules/interaction/input';
+export type {
+	SiteMenuGroup,
+	SiteMenuItem
+} from '../../modules/interaction/menu';
 export type {
 	AutoCompleteOption,
 	SearchResultItem,
@@ -1540,6 +1684,12 @@ export type {
 	TokenTextControlDefinition,
 	TokenTextStateProps
 } from '../../modules/sandbox/token';
+export type {
+	MarketingBcgProduct,
+	MarketingBuyerPersona,
+	MarketingJobStory,
+	TokenTest
+} from '../../modules/science/marketing';
 export type {
 	ObjectPoint2DPath,
 	Point2D,
@@ -1829,6 +1979,8 @@ export type {
 	RecipeAspectRatio,
 	RecipeBackground,
 	RecipeBorder,
+	RecipeCanvasLayout,
+	RecipeCardsLayout,
 	RecipeCardsSection,
 	RecipeCenteredLayout,
 	RecipeComparisonSection,
@@ -1837,21 +1989,29 @@ export type {
 	RecipeDefinitionSection,
 	RecipeDivider,
 	RecipeFeatureItems,
+	RecipeFlowLayout,
+	RecipeFrameworkBlock,
+	RecipeGraphLayout,
 	RecipeGrid,
 	RecipeHeroBanner,
 	RecipeHeroSection,
 	RecipeLanding,
 	RecipeLandingTemplate,
+	RecipeMatrixLayout,
 	RecipeNavBar,
 	RecipeOverlayLayout,
 	RecipePageShell,
+	RecipePyramidLayout,
+	RecipeRadialLayout,
 	RecipeResultSection,
+	RecipeScaleLayout,
 	RecipeSectionHeading,
 	RecipeSiteNavigationDrawer,
 	RecipeSplitLayout,
 	RecipeStack,
 	RecipeStepList,
 	RecipeStepsSection,
+	RecipeTimelineLayout,
 	SlotBadge,
 	SlotComposite,
 	SlotDimensionable
@@ -2103,7 +2263,10 @@ export type {
 	SlotTreeContent,
 	SlotTreeNode
 } from '../../modules/information/tree';
-export type { RecipeVideoPlayer, RecipeVideoScene } from '../../modules/information/video';
+export type {
+	RecipeVideoPlayer,
+	RecipeVideoScene
+} from '../../modules/information/video';
 export type {
 	BehaviorAnimate,
 	BehaviorCarousel,
@@ -2345,6 +2508,7 @@ export type {
 	RecipeRadioGroup,
 	RecipeRichTextEditor,
 	RecipeRichTextFormatToolbar,
+	RecipeStructuredTextEditor,
 	RecipeTagInput,
 	RecipeTextArea,
 	SlotInputBase,
@@ -2367,6 +2531,10 @@ export type {
 	RecipeMegaMenuPanel,
 	RecipeMegaMenuTrigger,
 	RecipeMenuItem,
+	RecipeMobileMenu,
+	RecipeMobileMenuContent,
+	RecipeMobileMenuFooter,
+	RecipeMobileMenuHeader,
 	RecipeSiteMenu,
 	SlotMegaMenuColumn,
 	SlotMegaMenuFeature,
@@ -2437,3 +2605,49 @@ export type {
 	RecipeTokenSettings,
 	RecipeTokenText
 } from '../../modules/sandbox/token';
+export type {
+	RecipeAbsorptionSpectrumBand,
+	RecipeChemicalProperty,
+	RecipePeriodicElement,
+	RecipePeriodicElementAbsorptionSpectrum,
+	RecipePeriodicElementDetailCard,
+	RecipePeriodicElementLegend,
+	RecipePeriodicElementLightInteraction,
+	RecipePeriodicElementPropertyGrid,
+	RecipePeriodicElementSummary,
+	RecipePeriodicElementTable,
+	RecipePeriodicElementType,
+	RecipeSpectralAbsorptionLine
+} from '../../modules/science/chemistry';
+export type {
+	RecipeAbtestConfigurator,
+	RecipeAnnouncementBanner,
+	RecipeAnsoffMatrix,
+	RecipeBcgMatrix,
+	RecipeBusinessModelCanvas,
+	RecipeBuyerPersona,
+	RecipeConversionFunnel,
+	RecipeCtaBanner,
+	RecipeFrameworkPanel,
+	RecipeHero,
+	RecipeJobsToBeDone,
+	RecipeLeanCanvas,
+	RecipeMarketingMix4p,
+	RecipeMarketingMix7p,
+	RecipePestleAnalysis,
+	RecipePorterFiveForces,
+	RecipePromoBanner,
+	RecipeStpSegmentation,
+	RecipeSwotAnalysis,
+	RecipeTestResultsViewer,
+	RecipeTrafficAnalytics,
+	RecipeUserBehaviorMetrics,
+	RecipeValuePropositionCanvas,
+	SlotABTest,
+	SlotABTestConfigurator,
+	SlotABTestVariant,
+	SlotFrameworkEntries,
+	SlotFunnelStep,
+	SlotHeroCta,
+	SlotTestResult
+} from '../../modules/science/marketing';

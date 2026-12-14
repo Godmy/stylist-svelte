@@ -69,6 +69,11 @@
 		"domains": ["graph", "erd", "idef-zero", "workspace", "canvas", "webgl"],
 		"sourceRoot": "."
 	},
+	"science": {
+		"path": "modules/science",
+		"domains": ["chemistry", "marketing"],
+		"sourceRoot": "."
+	},
 	"sandbox": {
 		"path": "modules/sandbox",
 		"domains": ["domain", "token", "server", "development"],
@@ -153,7 +158,7 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["management", "marketing", "portfolio", "science"],
+		"domains": ["management", "portfolio"],
 		"sourceRoot": "."
 	},
 	"task-processor": {
