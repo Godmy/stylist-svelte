@@ -837,13 +837,20 @@ export {
 	FlatTree,
 	TREE_CATALOG_MESSAGE,
 	TREE_TREE_NODE_ITEM_MESSAGE,
+	TreeComponent,
+	TreeComposite,
 	TreeNodeItem,
 	TreeViewer,
 	buildCatalogTree,
 	createTreeExpansionState,
+	createTreeNodeState,
+	createTreeState,
 	filterCatalogTree,
+	handleTreeKeydown,
+	isTreeInteraction,
 	normalizeTreeViewerNode,
-	prettyJson
+	prettyJson,
+	resolveTreeViewerNode
 } from '../../modules/information/tree';
 export {
 	VIDEO_VIDEO_PLAYER_MESSAGE,
@@ -2086,10 +2093,15 @@ export type {
 	SlotFilterPills
 } from '../../modules/information/table';
 export type {
+	BehaviorTreeNode,
+	ContractTreeController,
 	RecipeCatalog,
 	RecipeTree,
+	RecipeTreeComponent,
 	RecipeTreeNodeItem,
-	RecipeTreeViewer
+	RecipeTreeViewer,
+	SlotTreeContent,
+	SlotTreeNode
 } from '../../modules/information/tree';
 export type { RecipeVideoPlayer, RecipeVideoScene } from '../../modules/information/video';
 export type {
