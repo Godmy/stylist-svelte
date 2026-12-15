@@ -176,7 +176,7 @@
 - Only one `index.ts` file is allowed in each directory.
 - A `README.md` file is allowed in any directory to document its purpose, entities by joint, and data flows.
 - Diagrams must be placed directly in these README files as `mermaid` blocks, not in separate `.mmd` files.
-- In addition to the regular structure, `.git` and `LICENSE` files are allowed at the root of each domain.
+- In addition to the regular structure, `.git` and `LICENSE` files are allowed at the root of each domain. The metadata file `module.json` is also allowed at the root of an embedded repository.
 - `const/value` contains a single primitive or `Symbol`.
 - `const/map` contains a flat `key: value` object, not nested structures or a single literal.
 - `const/record` contains entities using `Record<...>`.
