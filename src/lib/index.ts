@@ -1301,6 +1301,56 @@ export {
 	getTokenIconKind
 } from '../../modules/sandbox/token';
 export {
+	ANALYTICS_AARRR_METRICS_MESSAGE,
+	ANALYTICS_AB_TEST_PLAN_MESSAGE,
+	ANALYTICS_AB_TEST_PLAN_METRIC,
+	ANALYTICS_METRIC_CALCULATOR_MESSAGE,
+	ANALYTICS_NORTH_STAR_METRIC_MESSAGE,
+	ANALYTICS_UNIT_ECONOMICS_MESSAGE,
+	ANALYTICS_UNIT_ECONOMICS_METRIC,
+	AarrrMetrics,
+	AbTestPlan,
+	MetricCalculator,
+	NorthStarMetric,
+	TOKEN_ANALYTICS_AARRR_METRICS_ZONE,
+	TOKEN_ANALYTICS_NORTH_STAR_METRIC_ZONE,
+	UnitEconomics,
+	countAbTestPlan,
+	countUnitEconomics,
+	createMetricFields,
+	createMetricResults
+} from '../../modules/science/analytics';
+export {
+	BRAND_MANAGEMENT_BRANDBOOK_MESSAGE,
+	BRAND_MANAGEMENT_BRAND_ARCHETYPES_MESSAGE,
+	BRAND_MANAGEMENT_BRAND_PLATFORM_MESSAGE,
+	BRAND_MANAGEMENT_BRAND_PLATFORM_RULE,
+	BRAND_MANAGEMENT_BRAND_WHEEL_MESSAGE,
+	BRAND_MANAGEMENT_GAD_4D_BRANDING_MESSAGE,
+	BRAND_MANAGEMENT_GAD_BRAND_CODE_MESSAGE,
+	BRAND_MANAGEMENT_KAPFERER_IDENTITY_PRISM_MESSAGE,
+	BRAND_MANAGEMENT_KELLER_BRAND_PYRAMID_MESSAGE,
+	BRAND_MANAGEMENT_TONE_OF_VOICE_MESSAGE,
+	BrandArchetypes,
+	BrandPlatform,
+	BrandWheel,
+	Brandbook,
+	Gad4dBranding,
+	GadBrandCode,
+	KapfererIdentityPrism,
+	KellerBrandPyramid,
+	TOKEN_BRAND_MANAGEMENT_BRANDBOOK_ZONE,
+	TOKEN_BRAND_MANAGEMENT_BRAND_ARCHETYPES_ZONE,
+	TOKEN_BRAND_MANAGEMENT_BRAND_PLATFORM_ZONE,
+	TOKEN_BRAND_MANAGEMENT_BRAND_WHEEL_ZONE,
+	TOKEN_BRAND_MANAGEMENT_GAD_4D_BRANDING_ZONE,
+	TOKEN_BRAND_MANAGEMENT_GAD_BRAND_CODE_ZONE,
+	TOKEN_BRAND_MANAGEMENT_KAPFERER_IDENTITY_PRISM_ZONE,
+	TOKEN_BRAND_MANAGEMENT_KELLER_BRAND_PYRAMID_ZONE,
+	TOKEN_BRAND_MANAGEMENT_TONE_OF_VOICE_ZONE,
+	ToneOfVoice
+} from '../../modules/science/brand-management';
+export {
 	AbsorptionSpectrumBand,
 	CHEMISTRY_ABSORPTION_SPECTRUM_BAND_MESSAGE,
 	CHEMISTRY_PERIODIC_ELEMENT_ABSORPTION_SPECTRUM_MESSAGE,
@@ -1328,6 +1378,108 @@ export {
 	PeriodicElementType,
 	SpectralAbsorptionLine
 } from '../../modules/science/chemistry';
+export {
+	CONTENT_MANAGEMENT_CONTENT_AUDIT_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_CALENDAR_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_MATRIX_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_MODEL_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_PLAN_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_RUBRICATOR_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_STRATEGY_QUAD_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_TAXONOMY_MESSAGE,
+	CONTENT_MANAGEMENT_CONTENT_WORKFLOW_MESSAGE,
+	CONTENT_MANAGEMENT_EDITORIAL_POLICY_MESSAGE,
+	CONTENT_MANAGEMENT_EDITORIAL_POLICY_RULE,
+	CONTENT_MANAGEMENT_HERO_HUB_HELP_MESSAGE,
+	ContentAudit,
+	ContentCalendar,
+	ContentMatrix,
+	ContentModel,
+	ContentPlan,
+	ContentRubricator,
+	ContentStrategyQuad,
+	ContentTaxonomy,
+	ContentWorkflow,
+	EditorialPolicy,
+	HeroHubHelp,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_AUDIT_ZONE,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_MATRIX_ZONE,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_MODEL_FIELD,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_RUBRICATOR_FIELD,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_STRATEGY_QUAD_ZONE,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_TAXONOMY_FIELD,
+	TOKEN_CONTENT_MANAGEMENT_CONTENT_WORKFLOW_ZONE,
+	TOKEN_CONTENT_MANAGEMENT_EDITORIAL_POLICY_ZONE,
+	TOKEN_CONTENT_MANAGEMENT_HERO_HUB_HELP_ZONE
+} from '../../modules/science/content-management';
+export {
+	AidaFormula,
+	BabFormula,
+	COPYWRITING_AIDA_FORMULA_MESSAGE,
+	COPYWRITING_AIDA_FORMULA_RULE,
+	COPYWRITING_BAB_FORMULA_MESSAGE,
+	COPYWRITING_BAB_FORMULA_RULE,
+	COPYWRITING_COPYWRITING_BRIEF_MESSAGE,
+	COPYWRITING_COPYWRITING_BRIEF_RULE,
+	COPYWRITING_FAB_FORMULA_MESSAGE,
+	COPYWRITING_FAB_FORMULA_RULE,
+	COPYWRITING_HEADLINE_4U_MESSAGE,
+	COPYWRITING_INFO_STYLE_CHECKER_MESSAGE,
+	COPYWRITING_INFO_STYLE_CHECKER_RULE,
+	COPYWRITING_LEAD_TYPES_MESSAGE,
+	COPYWRITING_ODC_FORMULA_MESSAGE,
+	COPYWRITING_ODC_FORMULA_RULE,
+	COPYWRITING_OFFER_BUILDER_MESSAGE,
+	COPYWRITING_PAS_FORMULA_MESSAGE,
+	COPYWRITING_PAS_FORMULA_RULE,
+	COPYWRITING_SALES_PAGE_STRUCTURE_MESSAGE,
+	COPYWRITING_SCHWARTZ_AWARENESS_LEVELS_MESSAGE,
+	COPYWRITING_UNIQUE_SELLING_PROPOSITION_MESSAGE,
+	COPYWRITING_UNIQUE_SELLING_PROPOSITION_RULE,
+	CopywritingBrief,
+	FabFormula,
+	Headline4u,
+	InfoStyleChecker,
+	LeadTypes,
+	OdcFormula,
+	OfferBuilder,
+	PasFormula,
+	SalesPageStructure,
+	SchwartzAwarenessLevels,
+	TOKEN_COPYWRITING_AIDA_FORMULA_ZONE,
+	TOKEN_COPYWRITING_BAB_FORMULA_ZONE,
+	TOKEN_COPYWRITING_COPYWRITING_BRIEF_ZONE,
+	TOKEN_COPYWRITING_FAB_FORMULA_ZONE,
+	TOKEN_COPYWRITING_HEADLINE_4U_ZONE,
+	TOKEN_COPYWRITING_INFO_STYLE_CHECKER_ZONE,
+	TOKEN_COPYWRITING_LEAD_TYPES_ZONE,
+	TOKEN_COPYWRITING_ODC_FORMULA_ZONE,
+	TOKEN_COPYWRITING_OFFER_BUILDER_ZONE,
+	TOKEN_COPYWRITING_PAS_FORMULA_ZONE,
+	TOKEN_COPYWRITING_SALES_PAGE_STRUCTURE_ZONE,
+	TOKEN_COPYWRITING_SCHWARTZ_AWARENESS_LEVELS_ZONE,
+	TOKEN_COPYWRITING_UNIQUE_SELLING_PROPOSITION_ZONE,
+	UniqueSellingProposition
+} from '../../modules/science/copywriting';
+export {
+	AddieModel,
+	BloomTaxonomy,
+	CompetencyMap,
+	EDUCATION_ADDIE_MODEL_MESSAGE,
+	EDUCATION_BLOOM_TAXONOMY_MESSAGE,
+	EDUCATION_COMPETENCY_MAP_MESSAGE,
+	EDUCATION_GAGNE_NINE_EVENTS_MESSAGE,
+	EDUCATION_KIRKPATRICK_MODEL_MESSAGE,
+	EDUCATION_SAM_MODEL_MESSAGE,
+	GagneNineEvents,
+	KirkpatrickModel,
+	SamModel,
+	TOKEN_EDUCATION_ADDIE_MODEL_ZONE,
+	TOKEN_EDUCATION_BLOOM_TAXONOMY_ZONE,
+	TOKEN_EDUCATION_GAGNE_NINE_EVENTS_ZONE,
+	TOKEN_EDUCATION_KIRKPATRICK_MODEL_ZONE,
+	TOKEN_EDUCATION_SAM_MODEL_ZONE
+} from '../../modules/science/education';
 export {
 	AbtestConfigurator,
 	AnnouncementBanner,
@@ -1389,12 +1541,120 @@ export {
 	UserBehaviorMetrics,
 	ValuePropositionCanvas,
 	createBuyerPersonaCards,
+	createFrameworkCards,
+	createFrameworkLabels,
+	createFrameworkScores,
+	createFrameworkTextBlocks,
 	createJobStoryCards,
 	createMarketingFrameworkBlocks,
 	createPorterForceScores,
+	createSelectionTones,
 	mergeBcgEntries,
+	mergeFrameworkBlockValues,
 	resolveBcgQuadrant
 } from '../../modules/science/marketing';
+export {
+	CostMetricsCalculator,
+	MEDIA_PLANNING_COST_METRICS_CALCULATOR_MESSAGE,
+	MEDIA_PLANNING_COST_METRICS_CALCULATOR_METRIC,
+	MEDIA_PLANNING_MEDIA_BRIEF_MESSAGE,
+	MEDIA_PLANNING_MEDIA_BRIEF_RULE,
+	MEDIA_PLANNING_MEDIA_FLOWCHART_MESSAGE,
+	MEDIA_PLANNING_MEDIA_MIX_MESSAGE,
+	MEDIA_PLANNING_PESO_MODEL_MESSAGE,
+	MEDIA_PLANNING_POST_CAMPAIGN_ANALYSIS_MESSAGE,
+	MEDIA_PLANNING_RATINGS_CALCULATOR_MESSAGE,
+	MEDIA_PLANNING_RATINGS_CALCULATOR_METRIC,
+	MEDIA_PLANNING_REACH_FREQUENCY_CALCULATOR_MESSAGE,
+	MEDIA_PLANNING_REACH_FREQUENCY_CALCULATOR_METRIC,
+	MEDIA_PLANNING_SCHEDULING_STRATEGY_MESSAGE,
+	MEDIA_PLANNING_SHARE_OF_VOICE_MESSAGE,
+	MEDIA_PLANNING_SHARE_OF_VOICE_METRIC,
+	MediaBrief,
+	MediaFlowchart,
+	MediaMix,
+	PesoModel,
+	PostCampaignAnalysis,
+	RatingsCalculator,
+	ReachFrequencyCalculator,
+	SchedulingStrategy,
+	ShareOfVoice,
+	TOKEN_MEDIA_PLANNING_MEDIA_BRIEF_ZONE,
+	TOKEN_MEDIA_PLANNING_PESO_MODEL_ZONE,
+	TOKEN_MEDIA_PLANNING_SCHEDULING_STRATEGY_ZONE,
+	countCostMetrics,
+	countRatings,
+	countReachFrequency,
+	countShareOfVoice
+} from '../../modules/science/media-planning';
+export {
+	ChatbotScenario,
+	EmailSequence,
+	FunnelMap,
+	FunnelUnitEconomics,
+	MessengerSequence,
+	ProductLadder,
+	ProductLaunchFormula,
+	SALES_FUNNELS_CHATBOT_SCENARIO_MESSAGE,
+	SALES_FUNNELS_EMAIL_SEQUENCE_MESSAGE,
+	SALES_FUNNELS_FUNNEL_MAP_MESSAGE,
+	SALES_FUNNELS_FUNNEL_UNIT_ECONOMICS_MESSAGE,
+	SALES_FUNNELS_FUNNEL_UNIT_ECONOMICS_METRIC,
+	SALES_FUNNELS_MESSENGER_SEQUENCE_MESSAGE,
+	SALES_FUNNELS_PRODUCT_LADDER_MESSAGE,
+	SALES_FUNNELS_PRODUCT_LAUNCH_FORMULA_MESSAGE,
+	SALES_FUNNELS_VALUE_LADDER_MESSAGE,
+	SALES_FUNNELS_WARM_UP_SCENARIO_MESSAGE,
+	TOKEN_SALES_FUNNELS_FUNNEL_MAP_ZONE,
+	TOKEN_SALES_FUNNELS_PRODUCT_LADDER_ZONE,
+	TOKEN_SALES_FUNNELS_PRODUCT_LAUNCH_FORMULA_ZONE,
+	TOKEN_SALES_FUNNELS_VALUE_LADDER_ZONE,
+	ValueLadder,
+	WarmUpScenario,
+	countFunnelUnitEconomics
+} from '../../modules/science/sales-funnels';
+export {
+	GreimasSemioticSquare,
+	PeirceSignAnalysis,
+	SEMIOTICS_GREIMAS_SEMIOTIC_SQUARE_MESSAGE,
+	SEMIOTICS_PEIRCE_SIGN_ANALYSIS_MESSAGE,
+	TOKEN_SEMIOTICS_GREIMAS_SEMIOTIC_SQUARE_ZONE,
+	TOKEN_SEMIOTICS_PEIRCE_SIGN_ANALYSIS_ZONE
+} from '../../modules/science/semiotics';
+export {
+	ArgumentMap,
+	HerosJourney,
+	STORYTELLING_ARGUMENT_MAP_MESSAGE,
+	STORYTELLING_HEROS_JOURNEY_MESSAGE,
+	STORYTELLING_STORY_BRAND_MESSAGE,
+	StoryBrand,
+	TOKEN_STORYTELLING_HEROS_JOURNEY_ZONE,
+	TOKEN_STORYTELLING_STORY_BRAND_ZONE
+} from '../../modules/science/storytelling';
+export {
+	NielsenHeuristicsAudit,
+	TOKEN_UX_NIELSEN_HEURISTICS_AUDIT_ZONE,
+	TOKEN_UX_WCAG_ACCESSIBILITY_AUDIT_ZONE,
+	UX_NIELSEN_HEURISTICS_AUDIT_MESSAGE,
+	UX_WCAG_ACCESSIBILITY_AUDIT_MESSAGE,
+	WcagAccessibilityAudit
+} from '../../modules/science/ux';
+export {
+	LayoutGrid,
+	Moodboard,
+	TOKEN_VISUAL_DESIGN_MOODBOARD_ZONE,
+	TOKEN_VISUAL_DESIGN_VISUAL_HIERARCHY_AUDIT_ZONE,
+	TypeScale,
+	VISUAL_DESIGN_LAYOUT_GRID_MESSAGE,
+	VISUAL_DESIGN_LAYOUT_GRID_METRIC,
+	VISUAL_DESIGN_MOODBOARD_MESSAGE,
+	VISUAL_DESIGN_TYPE_SCALE_MESSAGE,
+	VISUAL_DESIGN_TYPE_SCALE_METRIC,
+	VISUAL_DESIGN_VISUAL_HIERARCHY_AUDIT_MESSAGE,
+	VisualHierarchyAudit,
+	countLayoutGrid,
+	countTypeScale
+} from '../../modules/science/visual-design';
 export type {
 	CanvasBoardRole,
 	CanvasBoardStyle,
@@ -1684,6 +1944,16 @@ export type {
 	TokenTextControlDefinition,
 	TokenTextStateProps
 } from '../../modules/sandbox/token';
+export type {
+	AnalyticsMetricField,
+	AnalyticsMetricPreset,
+	AnalyticsMetricResult
+} from '../../modules/science/analytics';
+export type {
+	ContentManagementContentModelItem,
+	ContentManagementContentRubricatorItem,
+	ContentManagementContentTaxonomyItem
+} from '../../modules/science/content-management';
 export type {
 	MarketingBcgProduct,
 	MarketingBuyerPersona,
@@ -2606,6 +2876,24 @@ export type {
 	RecipeTokenText
 } from '../../modules/sandbox/token';
 export type {
+	RecipeAarrrMetrics,
+	RecipeAbTestPlan,
+	RecipeMetricCalculator,
+	RecipeNorthStarMetric,
+	RecipeUnitEconomics
+} from '../../modules/science/analytics';
+export type {
+	RecipeBrandArchetypes,
+	RecipeBrandPlatform,
+	RecipeBrandWheel,
+	RecipeBrandbook,
+	RecipeGad4dBranding,
+	RecipeGadBrandCode,
+	RecipeKapfererIdentityPrism,
+	RecipeKellerBrandPyramid,
+	RecipeToneOfVoice
+} from '../../modules/science/brand-management';
+export type {
 	RecipeAbsorptionSpectrumBand,
 	RecipeChemicalProperty,
 	RecipePeriodicElement,
@@ -2619,6 +2907,42 @@ export type {
 	RecipePeriodicElementType,
 	RecipeSpectralAbsorptionLine
 } from '../../modules/science/chemistry';
+export type {
+	RecipeContentAudit,
+	RecipeContentCalendar,
+	RecipeContentMatrix,
+	RecipeContentModel,
+	RecipeContentPlan,
+	RecipeContentRubricator,
+	RecipeContentStrategyQuad,
+	RecipeContentTaxonomy,
+	RecipeContentWorkflow,
+	RecipeEditorialPolicy,
+	RecipeHeroHubHelp
+} from '../../modules/science/content-management';
+export type {
+	RecipeAidaFormula,
+	RecipeBabFormula,
+	RecipeCopywritingBrief,
+	RecipeFabFormula,
+	RecipeHeadline4u,
+	RecipeInfoStyleChecker,
+	RecipeLeadTypes,
+	RecipeOdcFormula,
+	RecipeOfferBuilder,
+	RecipePasFormula,
+	RecipeSalesPageStructure,
+	RecipeSchwartzAwarenessLevels,
+	RecipeUniqueSellingProposition
+} from '../../modules/science/copywriting';
+export type {
+	RecipeAddieModel,
+	RecipeBloomTaxonomy,
+	RecipeCompetencyMap,
+	RecipeGagneNineEvents,
+	RecipeKirkpatrickModel,
+	RecipeSamModel
+} from '../../modules/science/education';
 export type {
 	RecipeAbtestConfigurator,
 	RecipeAnnouncementBanner,
@@ -2647,7 +2971,51 @@ export type {
 	SlotABTestConfigurator,
 	SlotABTestVariant,
 	SlotFrameworkEntries,
+	SlotFrameworkScores,
+	SlotFrameworkText,
 	SlotFunnelStep,
 	SlotHeroCta,
 	SlotTestResult
 } from '../../modules/science/marketing';
+export type {
+	RecipeCostMetricsCalculator,
+	RecipeMediaBrief,
+	RecipeMediaFlowchart,
+	RecipeMediaMix,
+	RecipePesoModel,
+	RecipePostCampaignAnalysis,
+	RecipeRatingsCalculator,
+	RecipeReachFrequencyCalculator,
+	RecipeSchedulingStrategy,
+	RecipeShareOfVoice
+} from '../../modules/science/media-planning';
+export type {
+	RecipeChatbotScenario,
+	RecipeEmailSequence,
+	RecipeFunnelMap,
+	RecipeFunnelUnitEconomics,
+	RecipeMessengerSequence,
+	RecipeProductLadder,
+	RecipeProductLaunchFormula,
+	RecipeValueLadder,
+	RecipeWarmUpScenario
+} from '../../modules/science/sales-funnels';
+export type {
+	RecipeGreimasSemioticSquare,
+	RecipePeirceSignAnalysis
+} from '../../modules/science/semiotics';
+export type {
+	RecipeArgumentMap,
+	RecipeHerosJourney,
+	RecipeStoryBrand
+} from '../../modules/science/storytelling';
+export type {
+	RecipeNielsenHeuristicsAudit,
+	RecipeWcagAccessibilityAudit
+} from '../../modules/science/ux';
+export type {
+	RecipeLayoutGrid,
+	RecipeMoodboard,
+	RecipeTypeScale,
+	RecipeVisualHierarchyAudit
+} from '../../modules/science/visual-design';

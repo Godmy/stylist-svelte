@@ -71,7 +71,21 @@
 	},
 	"science": {
 		"path": "modules/science",
-		"domains": ["chemistry", "marketing"],
+		"domains": [
+			"chemistry",
+			"marketing",
+			"brand-management",
+			"copywriting",
+			"storytelling",
+			"content-management",
+			"sales-funnels",
+			"media-planning",
+			"semiotics",
+			"visual-design",
+			"ux",
+			"education",
+			"analytics"
+		],
 		"sourceRoot": "."
 	},
 	"sandbox": {

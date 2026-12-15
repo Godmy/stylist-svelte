@@ -2,30 +2,30 @@
 
 `../modules.json` maps logical domain imports to physical repository owners. All checkouts preserve separate Git histories.
 
-| Owner                | Physical path                    | Domains                                                                                   |
-| -------------------- | -------------------------------- | ----------------------------------------------------------------------------------------- |
-| design-system        | `modules/design-system`          | theme, typography, layout, localization, svg                                              |
-| interaction          | `modules/interaction`            | animation, button, control, input, form, calendar, file, search, menu, navigation, dialog |
-| information          | `modules/information`            | list, tree, table, chart, image, audio, video, notification                               |
-| business (private)   | `modules/business`               | Nested repository container                                                               |
-| customer (private)   | `modules/customer`               | chat, ai, user, social, landing (+ nested auth)                                           |
-| auth (private)       | `modules/customer/auth`          | auth                                                                                      |
-| architecture         | `modules/architecture`           | graph, erd, idef-zero, workspace, canvas, webgl                                           |
-| science              | `modules/science`                | chemistry, marketing                                                                      |
-| sandbox              | `modules/sandbox`                | domain, token, server, development                                                        |
-| tools (private)      | `modules/sandbox/tools/src/lib`  | tools                                                                                     |
-| travel (private)     | `modules/business/travel`        | booking, travel-commerce, travel-admin                                                    |
-| sakartvelo (private) | `modules/business/sakartvelo`    | tea-commerce                                                                              |
-| geo (private)        | `modules/global/geo`             | geo                                                                                       |
-| wbd (private)        | `modules/business/wbd`           | wbd                                                                                       |
-| spanish (private)    | `modules/business/spanish`       | spanish                                                                                   |
-| farm (private)       | `modules/business/farm`          | farm                                                                                      |
-| yoga (private)       | `modules/business/yoga`          | yoga                                                                                      |
-| management (private) | `modules/management`             | management, portfolio                                                                     |
-| global (private)     | `modules/global`                 | commerce, product                                                                         |
-| prototype (private)  | `modules/prototype`              | Nested repository container                                                               |
-| prezi (private)      | `modules/prototype/presentation` | presentation                                                                              |
-| scratch (private)    | `modules/prototype/scratch`      | scratch                                                                                   |
+| Owner                | Physical path                    | Domains                                                                                                                                                                  |
+| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| design-system        | `modules/design-system`          | theme, typography, layout, localization, svg                                                                                                                             |
+| interaction          | `modules/interaction`            | animation, button, control, input, form, calendar, file, search, menu, navigation, dialog                                                                                |
+| information          | `modules/information`            | list, tree, table, chart, image, audio, video, notification                                                                                                              |
+| business (private)   | `modules/business`               | Nested repository container                                                                                                                                              |
+| customer (private)   | `modules/customer`               | chat, ai, user, social, landing (+ nested auth)                                                                                                                          |
+| auth (private)       | `modules/customer/auth`          | auth                                                                                                                                                                     |
+| architecture         | `modules/architecture`           | graph, erd, idef-zero, workspace, canvas, webgl                                                                                                                          |
+| science              | `modules/science`                | chemistry, marketing, brand-management, copywriting, storytelling, content-management, sales-funnels, media-planning, semiotics, visual-design, ux, education, analytics |
+| sandbox              | `modules/sandbox`                | domain, token, server, development                                                                                                                                       |
+| tools (private)      | `modules/sandbox/tools/src/lib`  | tools                                                                                                                                                                    |
+| travel (private)     | `modules/business/travel`        | booking, travel-commerce, travel-admin                                                                                                                                   |
+| sakartvelo (private) | `modules/business/sakartvelo`    | tea-commerce                                                                                                                                                             |
+| geo (private)        | `modules/global/geo`             | geo                                                                                                                                                                      |
+| wbd (private)        | `modules/business/wbd`           | wbd                                                                                                                                                                      |
+| spanish (private)    | `modules/business/spanish`       | spanish                                                                                                                                                                  |
+| farm (private)       | `modules/business/farm`          | farm                                                                                                                                                                     |
+| yoga (private)       | `modules/business/yoga`          | yoga                                                                                                                                                                     |
+| management (private) | `modules/management`             | management, portfolio                                                                                                                                                    |
+| global (private)     | `modules/global`                 | commerce, product                                                                                                                                                        |
+| prototype (private)  | `modules/prototype`              | Nested repository container                                                                                                                                              |
+| prezi (private)      | `modules/prototype/presentation` | presentation                                                                                                                                                             |
+| scratch (private)    | `modules/prototype/scratch`      | scratch                                                                                                                                                                  |
 
 Business groups nested Git submodules `wbd`, `travel`, `booking`, `admin`, `spanish`, `sakartvelo`, `farm`, and `yoga`; global groups the nested `geo` submodule alongside its direct `commerce` and `product` domains. Prototype groups the nested `presentation` (repository stylist-svelte-prezi, registry key `prezi`) and `scratch` submodules; the container and both nested modules are private and has no direct domains. Their registrations are in the owning business/global/prototype `.gitmodules`, not the umbrella `.gitmodules`.
 
@@ -35,7 +35,7 @@ Customer owns chat/ai/user/social/landing and embeds the `auth` repository
 (`stylist-svelte-auth`), registered in customer's `.gitmodules`. Auth has its
 own registry key with `domainRoot: true` and remains private in module selection.
 Management owns management/portfolio. These and global remain private, as do all business children.
-Science (repository stylist-svelte-science) is public and groups the chemistry and marketing domains; it took over the former private `management/science` (renamed `chemistry`) and `management/marketing`.
+Science (repository stylist-svelte-science) is public and groups chemistry, marketing and the framework domains (brand-management, copywriting, storytelling, content-management, sales-funnels, media-planning, semiotics, visual-design, ux, education, analytics); it took over the former private `management/science` (renamed `chemistry`) and `management/marketing`.
 
 Grouped domains are direct children of their owner (`sourceRoot: "."`). Single-domain repositories use `domainRoot: true`. The existing domain/cluster/joint/family structure and logical `$stylist/<domain>` imports are unchanged.
 
