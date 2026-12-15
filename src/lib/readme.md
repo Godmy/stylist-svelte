@@ -67,8 +67,8 @@ business/travel/geo/wbd, доступные в этом окружении. Не
 `component/<joint>/<family>/index.svelte`, «story» — `index.story.svelte`.
 Наличие story не подтверждает её успешный запуск.
 
-Строки домена `chemistry`, `marketing` и 11 доменов фреймворков модуля `science`
-(brand-management … analytics) пересчитаны 2026-12-15; для них «story» — семейство с
+Строки домена `chemistry`, `marketing` и 12 доменов фреймворков модуля `science`
+(brand-management … audience) пересчитаны 2026-12-15; для них «story» — семейство с
 контрактом `index.story.ts` или `index.story.svelte`, потому что контракты историй теперь
 лежат в `index.story.ts`. «Файлы» этих строк включают файлы контента методов
 (`data/json/*-content`, `data/md/*-content-<язык>`). Наполненность новых доменов не оценивалась.
@@ -161,6 +161,7 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | `ux`                 | аудиты по эвристикам Нильсена и WCAG                                    |    29 |      2 | 0/0/2/0/0   |       2 | не оценивалась (новый) |
 | `education`          | Блум, ADDIE, SAM, Ганье, Киркпатрик, карта компетенций                  |    64 |      6 | 0/0/6/0/0   |       6 | не оценивалась (новый) |
 | `analytics`          | MetricCalculator, AARRR, North Star, юнит-экономика, план A/B           |    68 |      5 | 0/0/5/0/0   |       5 | не оценивалась (новый) |
+| `audience`           | аватар клиента, карта эмпатии, 5W, сегменты×продукты, CJM, RFM, Кано    |   128 |     11 | 0/0/11/0/0  |      11 | не оценивалась (новый) |
 
 ### 2.6 Продуктовые/брендовые домены
 
