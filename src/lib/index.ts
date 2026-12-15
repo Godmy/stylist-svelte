@@ -854,11 +854,9 @@ export {
 	Catalog,
 	FlatTree,
 	TREE_CATALOG_MESSAGE,
-	TREE_TREE_NODE_ITEM_MESSAGE,
+	TREE_TREE_COMPONENT_MESSAGE,
 	TreeComponent,
 	TreeComposite,
-	TreeNodeItem,
-	TreeViewer,
 	buildCatalogTree,
 	createTreeExpansionState,
 	createTreeNodeState,
@@ -866,9 +864,7 @@ export {
 	filterCatalogTree,
 	handleTreeKeydown,
 	isTreeInteraction,
-	normalizeTreeViewerNode,
-	prettyJson,
-	resolveTreeViewerNode
+	prettyJson
 } from '../../modules/information/tree';
 export {
 	VIDEO_VIDEO_PLAYER_MESSAGE,
@@ -1896,8 +1892,7 @@ export type {
 export type {
 	CatalogField,
 	CatalogTreeNode,
-	TreeNode,
-	TreeNodeItemNode
+	TreeNode
 } from '../../modules/information/tree';
 export type {
 	CarouselImage,
@@ -2567,8 +2562,6 @@ export type {
 	RecipeCatalog,
 	RecipeTree,
 	RecipeTreeComponent,
-	RecipeTreeNodeItem,
-	RecipeTreeViewer,
 	SlotTreeContent,
 	SlotTreeNode
 } from '../../modules/information/tree';
