@@ -155,7 +155,7 @@ test('production client bundle contains no feedback UI or writer URL', async () 
 			write: false,
 			minify: false,
 			lib: {
-				entry: join(root, 'modules/sandbox/domain/component/page/stylist-preview/index.svelte'),
+				entry: join(root, 'modules/sandbox/domain/component/page/stylist-components/index.svelte'),
 				formats: ['es'],
 				fileName: 'catalog'
 			},
