@@ -66,6 +66,7 @@ export {
 	SchemaText,
 	SchemaTool,
 	SchemaView,
+	StylistSchema,
 	bundleSchemaDependencyRouteSteps,
 	bundleSchemaDependencyRoutes,
 	createSchemaDependencyRouteSteps,
@@ -2135,7 +2136,9 @@ export type {
 	RecipeSchemaText,
 	RecipeSchemaTool,
 	RecipeSchemaView,
-	SlotErdSettings
+	RecipeStylistSchema,
+	SlotErdSettings,
+	SlotStylistSchema
 } from '../../modules/architecture/erd';
 export type {
 	ArchitectureScene,
