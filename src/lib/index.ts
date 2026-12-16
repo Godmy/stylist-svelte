@@ -826,8 +826,12 @@ export {
 	ColumnManager,
 	ComparisonCard,
 	ComparisonTable,
+	DATABASE_EXAMPLE,
+	DATABASE_EXPLORER_MESSAGE,
 	DataTable,
 	DataTableShell,
+	DatabaseExplorer,
+	DatabaseTables,
 	FilterBar,
 	FilterPills,
 	FilterText,
@@ -853,7 +857,7 @@ export {
 } from '../../modules/information/table';
 export {
 	Catalog,
-	FlatTree,
+	Concept,
 	TREE_CATALOG_MESSAGE,
 	TREE_TREE_COMPONENT_MESSAGE,
 	TreeComponent,
@@ -1960,6 +1964,7 @@ export type {
 	ComparisonCardItem,
 	ComparisonTableFeature,
 	ComparisonTableProduct,
+	DatabaseTable,
 	FilterSchema,
 	FilterType,
 	TableSchema,
@@ -1968,6 +1973,10 @@ export type {
 export type {
 	CatalogField,
 	CatalogTreeNode,
+	ConceptDefinition,
+	ConceptProperty,
+	ConceptRecord,
+	ConceptText,
 	TreeNode
 } from '../../modules/information/tree';
 export type {
@@ -2657,6 +2666,8 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
+	RecipeDatabaseExplorer,
+	RecipeDatabaseTables,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,
@@ -2673,6 +2684,7 @@ export type {
 	BehaviorTreeNode,
 	ContractTreeController,
 	RecipeCatalog,
+	RecipeConcept,
 	RecipeTree,
 	RecipeTreeComponent,
 	SlotTreeContent,
