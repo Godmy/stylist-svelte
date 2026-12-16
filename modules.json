@@ -174,7 +174,7 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["management", "portfolio"],
+		"domains": ["management", "portfolio", "scrum", "kanban"],
 		"sourceRoot": "."
 	},
 	"task-processor": {

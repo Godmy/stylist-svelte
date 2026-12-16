@@ -103,6 +103,8 @@
 		"!dist/access-control/**",
 		"!dist/landing/**",
 		"!dist/portfolio/**",
+		"!dist/scrum/**",
+		"!dist/kanban/**",
 		"!dist/spanish/**",
 		"!dist/farm/**",
 		"!dist/yoga/**",

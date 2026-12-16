@@ -398,7 +398,15 @@
 			"$stylist/content-factory": ["./modules/network/content-factory/index.ts"],
 			"$stylist/content-factory/*": ["./modules/network/content-factory/*"],
 			"stylist-svelte/content-factory": ["./modules/network/content-factory/index.ts"],
-			"stylist-svelte/content-factory/*": ["./modules/network/content-factory/*"]
+			"stylist-svelte/content-factory/*": ["./modules/network/content-factory/*"],
+			"$stylist/scrum": ["./modules/management/scrum/index.ts"],
+			"$stylist/scrum/*": ["./modules/management/scrum/*"],
+			"stylist-svelte/scrum": ["./modules/management/scrum/index.ts"],
+			"stylist-svelte/scrum/*": ["./modules/management/scrum/*"],
+			"$stylist/kanban": ["./modules/management/kanban/index.ts"],
+			"$stylist/kanban/*": ["./modules/management/kanban/*"],
+			"stylist-svelte/kanban": ["./modules/management/kanban/index.ts"],
+			"stylist-svelte/kanban/*": ["./modules/management/kanban/*"]
 		},
 		"noEmit": true,
 		"allowImportingTsExtensions": true
