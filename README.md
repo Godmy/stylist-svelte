@@ -123,7 +123,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | design-system | `modules/design-system` | public     | theme, typography, layout, localization, svg                                              |
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, menu, navigation, dialog |
 | information   | `modules/information`   | public     | list, tree, table, chart, image, audio, video, notification                               |
-| architecture  | `modules/architecture`  | public     | graph, erd, idef-zero, workspace, canvas, webgl                                           |
+| architecture  | `modules/architecture`  | public     | graph, erd, idef, workspace, canvas, webgl                                           |
 | sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                                        |
 | customer      | `modules/customer`      | private    | chat, ai, user, social, landing (+ nested `auth`)                                         |
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                 |

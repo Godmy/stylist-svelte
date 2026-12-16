@@ -113,15 +113,15 @@ export {
 	ZwickyScene
 } from '../../modules/architecture/graph';
 export {
-	Idef0BlackBox,
-	Idef0Connector,
-	Idef0Decomposition,
-	Idef0Diagram,
-	Idef0FunctionBox,
-	Idef0Inputs,
-	Idef0Outputs,
-	Idef0PortLabel
-} from '../../modules/architecture/idef-zero';
+	IdefBlackBox,
+	IdefConnector,
+	IdefDecomposition,
+	IdefDiagram,
+	IdefFunctionBox,
+	IdefInputs,
+	IdefOutputs,
+	IdefPortLabel
+} from '../../modules/architecture/idef';
 export {
 	ConcentricCirclesScene,
 	GlCanvas,
@@ -2181,17 +2181,17 @@ export type {
 	ZwickyText
 } from '../../modules/architecture/graph';
 export type {
-	Idef0Activity,
-	Idef0Arrow,
-	RecipeIdef0BlackBox,
-	RecipeIdef0Connector,
-	RecipeIdef0Decomposition,
-	RecipeIdef0Diagram,
-	RecipeIdef0FunctionBox,
-	RecipeIdef0Io,
-	RecipeIdef0PortLabel,
-	SlotIdef0
-} from '../../modules/architecture/idef-zero';
+	IdefActivity,
+	IdefArrow,
+	RecipeIdefBlackBox,
+	RecipeIdefConnector,
+	RecipeIdefDecomposition,
+	RecipeIdefDiagram,
+	RecipeIdefFunctionBox,
+	RecipeIdefIo,
+	RecipeIdefPortLabel,
+	SlotIdef
+} from '../../modules/architecture/idef';
 export type {
 	RecipeConcentricCirclesScene,
 	RecipeGlCanvas,
