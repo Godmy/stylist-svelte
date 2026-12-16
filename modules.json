@@ -249,4 +249,11 @@
 		"domains": ["stuff"],
 		"packageName": "stylist-svelte-stuff"
 	}
+,
+	"blog": {
+		"path": "modules/network/blog",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["blog"]
+	}
 }
