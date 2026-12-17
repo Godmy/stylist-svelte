@@ -4,6 +4,7 @@
 
 ### ADR-001 - Policy for Organizing the Workspace and Using the stylist-svelte Library (Mandatory)
 
+- The project is part of an ecosystem with a coordinator that is accessible via MCP: http://localhost:5183/#mcp
 - The stylist-svelte library is an umbrella repository with public and private spaces.
 - The project's standard package manager is Yarn 4; `packageManager` in `package.json` specifies the version. The parent `stylist/yarn.lock` is the active workspace lockfile. Standalone clones restore `standalone/yarn.lock` as their root `yarn.lock` before installation; do not create an inner lockfile while working in the parent workspace.
 - Use Yarn to install dependencies and run scripts. The specific commands are defined by the available `package.json`.
