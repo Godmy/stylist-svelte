@@ -26,9 +26,15 @@ test('private or scoped seed generation cannot overwrite the public seed', () =>
 test('a scoped catalog produces a portable seed and check mode detects a stale source', () => {
 	const directory = mkdtempSync(join(tmpdir(), 'stylist-admin-seed-'));
 	try {
-		const catalog = join(directory, 'const/record/example-message/index.ts');
+		const catalog = join(directory, 'const/record/example/index.ts');
 		const out = join(directory, 'seed.json');
 		mkdirSync(dirname(catalog), { recursive: true });
+		const unrelated = join(directory, 'const/record/unrelated/index.ts');
+		mkdirSync(dirname(unrelated), { recursive: true });
+		writeFileSync(
+			unrelated,
+			'throw new Error("Unrelated records must not be imported"); export const OTHER = {};'
+		);
 		writeFileSync(
 			catalog,
 			'export const MESSAGE = { id: "test/component/atom/example", role: { save: "action" }, text: { en: {save: "Save"}, ru: {save: "Сохранить"} } };'

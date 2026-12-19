@@ -1,10 +1,42 @@
-// Message catalogs of the code: every `<domain>/const/record/<family>-message/index.ts` of the
+// Message catalogs of the code: `<domain>/const/record/<family>/index.ts` of the
 // workspace as component and text nodes of the central translation catalog.
 import { createHash } from 'node:crypto';
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { boundary } from './check-public-boundary.mjs';
+import ts from 'typescript';
+
+/** Inspect object shape before importing: unrelated records may have runtime dependencies. */
+export function isMessageCatalogSource(source) {
+	const file = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
+	return file.statements.some((statement) => {
+		if (
+			!ts.isVariableStatement(statement) ||
+			!statement.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
+		)
+			return false;
+		return statement.declarationList.declarations.some((declaration) => {
+			let value = declaration.initializer;
+			while (
+				value &&
+				(ts.isAsExpression(value) ||
+					ts.isSatisfiesExpression(value) ||
+					ts.isParenthesizedExpression(value))
+			)
+				value = value.expression;
+			if (!value || !ts.isObjectLiteralExpression(value)) return false;
+			const keys = new Set(
+				value.properties.map((property) =>
+					property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))
+						? property.name.text
+						: undefined
+				)
+			);
+			return ['id', 'role', 'text'].every((key) => keys.has(key));
+		});
+	});
+}
 
 const placeholders = (value) =>
 	[
@@ -35,7 +67,10 @@ export async function readCatalogNodes(root = 'modules', { includePrivate = fals
 			const path = join(dir, name);
 			if (hidden.has(path)) continue;
 			if (statSync(path).isDirectory()) walk(path);
-			else if (/[\\/]const[\\/]record[\\/][^\\/]+-message[\\/]index\.ts$/.test(path))
+			else if (
+				/[\\/]const[\\/]record[\\/][^\\/]+[\\/]index\.ts$/.test(path) &&
+				isMessageCatalogSource(readFileSync(path, 'utf8'))
+			)
 				paths.push(path);
 		}
 	};
