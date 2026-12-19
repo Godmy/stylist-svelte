@@ -4,9 +4,9 @@ import { TOKEN_THEME_MODE_STORAGE } from '$stylist/theme/const/value/theme-mode-
 import { TOKEN_THEME_SCHEME_STORAGE } from '$stylist/theme/const/value/theme-scheme-storage';
 import { ManagerThemeResolver } from '$stylist/theme/class/manager/theme-resolver';
 import { ManagerThemeStorage } from '$stylist/theme/class/manager/theme-storage';
-import { applyThemeMode } from '$stylist/theme/function/script/dom/apply-theme-mode';
-import { applyThemeModeAndScheme } from '$stylist/theme/function/script/dom/apply-theme-mode-and-scheme';
-import { applyThemeToDOM } from '$stylist/theme/function/script/css/apply-theme-to-dom';
+import { applyThemeMode } from '$stylist/theme/function/dom/apply-theme-mode';
+import { applyThemeModeAndScheme } from '$stylist/theme/function/dom/apply-theme-mode-and-scheme';
+import { applyThemeToDOM } from '$stylist/theme/function/css/apply-theme-to-dom';
 
 describe('theme runtime helpers', () => {
 	afterEach(() => {

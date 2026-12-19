@@ -16,7 +16,12 @@ export function registerModuleSources(root = fileURLToPath(new URL('../', import
 			try {
 				return nextResolve(specifier, context);
 			} catch (error) {
-				if (!['ERR_MODULE_NOT_FOUND', 'ERR_UNSUPPORTED_DIR_IMPORT'].includes(error.code))
+				if (
+					!(error instanceof Error) ||
+					!('code' in error) ||
+					typeof error.code !== 'string' ||
+					!['ERR_MODULE_NOT_FOUND', 'ERR_UNSUPPORTED_DIR_IMPORT'].includes(error.code)
+				)
 					throw error;
 				const url = new URL(specifier, context.parentURL);
 				if (url.protocol !== 'file:') throw error;
