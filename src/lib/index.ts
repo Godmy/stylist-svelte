@@ -770,12 +770,16 @@ export {
 	ARTICLE_BLOCK_OPTIONS,
 	ArticleBlockEditor,
 	ArticleReader,
+	CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE,
+	CONTENT_ARTICLE_BLOCK_MESSAGE,
+	CONTENT_ARTICLE_READER_MESSAGE,
 	articleBlockLabel,
 	articleHtmlText,
 	checkArticleBlocks,
 	createArticleBlock,
 	enhanceArticleContents,
 	normalizeArticleHtml,
+	resolveArticleMessage,
 	splitArticleSections
 } from '../../modules/information/content';
 export {
@@ -870,6 +874,7 @@ export {
 	Catalog,
 	Concept,
 	TREE_CATALOG_MESSAGE,
+	TREE_CONCEPT_MESSAGE,
 	TREE_TREE_COMPONENT_MESSAGE,
 	TreeComponent,
 	TreeComposite,
