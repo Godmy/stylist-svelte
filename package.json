@@ -102,6 +102,7 @@
 		"!dist/task-processor/**",
 		"!dist/object-registry/**",
 		"!dist/access-control/**",
+		"!dist/coordinator/**",
 		"!dist/landing/**",
 		"!dist/portfolio/**",
 		"!dist/okr/**",

@@ -195,6 +195,12 @@
 		"private": true,
 		"domains": ["access-control"]
 	},
+	"coordinator": {
+		"path": "modules/management/coordinator",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["coordinator"]
+	},
 	"global": {
 		"path": "modules/global",
 		"private": true,
