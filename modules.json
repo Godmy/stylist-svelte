@@ -174,7 +174,7 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["management", "portfolio", "scrum", "kanban"],
+		"domains": ["management", "portfolio", "scrum", "kanban", "okr", "pattern", "skalar", "sputnik", "planning"],
 		"sourceRoot": "."
 	},
 	"task-processor": {
@@ -262,6 +262,12 @@
 		"domainRoot": true,
 		"private": true,
 		"domains": ["content-factory"]
+	},
+	"blog": {
+		"path": "modules/network/blog",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["blog"]
 	},
 	"cool-air": {
 		"path": "modules/business/cool-air",

@@ -429,6 +429,9 @@ export {
 	ITEM_LAYOUT_GRAVITY,
 	ITEM_LAYOUT_LEVEL,
 	ITEM_LAYOUT_SHAPE,
+	LAYOUT_HERO_BANNER_MESSAGE,
+	LAYOUT_NAV_BAR_MESSAGE,
+	LAYOUT_SITE_NAVIGATION_DRAWER_MESSAGE,
 	Landing,
 	LandingTemplate,
 	MatrixLayout,
@@ -507,6 +510,7 @@ export {
 	pickLocalized,
 	resolveMessage,
 	resolveTextDirection,
+	resolveTranslationPack,
 	useFormat,
 	useLocale,
 	useMessage
@@ -555,6 +559,8 @@ export {
 export {
 	Flag,
 	Icon,
+	SVG_FLAG_MESSAGE,
+	SVG_SVG_SHORTS_MESSAGE,
 	Svg,
 	SvgCircle,
 	SvgGroup,
@@ -611,6 +617,11 @@ export {
 	THEME_MODE_LIGHT,
 	THEME_SCHEMES,
 	THEME_STORAGE_CONTRACT,
+	THEME_STORY_MESSAGE,
+	THEME_THEME_MODE_TOGGLE_MESSAGE,
+	THEME_THEME_PALETTE_MESSAGE,
+	THEME_THEME_SETTINGS_MESSAGE,
+	THEME_THEME_SWITCHER_MESSAGE,
 	THEME_TYPOGRAPHY,
 	TOKEN_COLOR_TONE_ICON,
 	TOKEN_STORY_VIEWPORT,
@@ -869,7 +880,8 @@ export {
 	filterCatalogTree,
 	handleTreeKeydown,
 	isTreeInteraction,
-	prettyJson
+	prettyJson,
+	treeText
 } from '../../modules/information/tree';
 export {
 	VIDEO_VIDEO_PLAYER_MESSAGE,
@@ -1893,7 +1905,8 @@ export type {
 	TokenTextRole,
 	TokenTranslation,
 	TranslatableText,
-	TranslationLocale
+	TranslationLocale,
+	TranslationTables
 } from '../../modules/design-system/localization';
 export type {
 	MathmlElementNode,
