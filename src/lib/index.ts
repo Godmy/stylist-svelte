@@ -895,6 +895,7 @@ export {
 	VideoScene
 } from '../../modules/information/video';
 export {
+	ANIMATION_INTERFACE_MESSAGE,
 	ATOMIC_PRINCIPLES_TIER,
 	AnimatedBackground,
 	AnimatedDigit,
@@ -953,6 +954,7 @@ export {
 export {
 	AnimatedButton,
 	ArrowButton,
+	BUTTON_INTERFACE_MESSAGE,
 	Button,
 	ButtonComposed,
 	CONTROL_BUTTON_ICON,
@@ -977,6 +979,7 @@ export {
 	createFocusableState
 } from '../../modules/interaction/button';
 export {
+	CALENDAR_INTERFACE_MESSAGE,
 	Calendar,
 	CalendarDay,
 	CalendarFormat,
@@ -1010,6 +1013,7 @@ export {
 	fromInputDateTime,
 	generateCalendarDays,
 	generateCalendarGrid,
+	generateWeekdayLabels,
 	now,
 	timetableCell,
 	toDate,
@@ -1020,6 +1024,7 @@ export {
 	AccessibilityToolbar,
 	ActionSegmentedControl,
 	AutocompleteDropdown,
+	CONTROL_INTERFACE_MESSAGE,
 	Checkbox,
 	Chip,
 	Combobox,
@@ -1061,6 +1066,7 @@ export {
 	BreadcrumbsManager,
 	ComponentInfoCard,
 	ConfirmationDialog,
+	DIALOG_INTERFACE_MESSAGE,
 	Dialog,
 	DialogConfirm,
 	DialogConfirmManager,
@@ -1095,6 +1101,7 @@ export {
 	EXPORT_FORMAT,
 	ExportPanel,
 	FILE_EXPLORER_VIEW_MODE,
+	FILE_INTERFACE_MESSAGE,
 	FILE_ITEM_TYPE,
 	FILE_MANAGER_SAMPLE,
 	FileBrowser,
@@ -1129,6 +1136,7 @@ export {
 	AddressForm,
 	CONTACT_FORM_MESSAGES,
 	ContactForm,
+	FORM_INTERFACE_MESSAGE,
 	FeedbackScenario,
 	FormConsent,
 	FormFooter,
@@ -1150,6 +1158,7 @@ export {
 export {
 	CharactersCount,
 	CheckboxGroup,
+	INPUT_INTERFACE_MESSAGE,
 	INPUT_STRUCTURED_TEXT_EDITOR_MESSAGE,
 	InputAddon,
 	InputDouble,
@@ -1189,6 +1198,7 @@ export {
 	Drawer,
 	DrawerManager,
 	DropdownMenu,
+	MENU_INTERFACE_MESSAGE,
 	MegaMenu,
 	MegaMenuColumn,
 	MegaMenuFeature,
@@ -1217,6 +1227,7 @@ export {
 	BottomSheet,
 	FloatingActionButton,
 	Fragment,
+	NAVIGATION_INTERFACE_MESSAGE,
 	NavigationComposite,
 	NavigationDrawer,
 	NavigationGraph,
@@ -1235,6 +1246,7 @@ export {
 } from '../../modules/interaction/navigation';
 export {
 	Carousel,
+	PAGER_INTERFACE_MESSAGE,
 	PageButton,
 	PageEllipsis,
 	Pagination,
@@ -1248,6 +1260,7 @@ export {
 	AutoComplete,
 	ObjectManagerSearchBar,
 	SEARCH_ICON_NAME,
+	SEARCH_INTERFACE_MESSAGE,
 	SEARCH_SKIN_SCOPE,
 	SearchBar,
 	SearchField,
