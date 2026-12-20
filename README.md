@@ -136,7 +136,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 Some domains are Git repositories of their own, registered in the owning
 module's `.gitmodules`: `theme`, `svg`, `typography` and `layout` in
 design-system; `auth` in customer; `server` in sandbox; `geo` in global; `travel`, `wbd`, `spanish`,
-`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-prezi) and `scratch` in prototype. Sandbox also embeds `tools` (repository
+`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) and `scratch` in prototype. Sandbox also embeds `tools` (repository
 stylist-svelte-tools); its private domain root is `modules/sandbox/tools/src/lib`.
 It is excluded from browser root exports and the public npm package.
 `travel` and `sakartvelo` are also separate
