@@ -42,7 +42,8 @@
 			"audio",
 			"video",
 			"notification",
-			"content"
+			"content",
+			"dashboard"
 		],
 		"sourceRoot": "."
 	},
@@ -174,7 +175,7 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["management", "portfolio", "scrum", "kanban", "okr", "pattern", "skalar", "sputnik", "planning"],
+		"domains": ["portfolio", "scrum", "kanban", "okr", "pattern", "skalar", "sputnik", "planning"],
 		"sourceRoot": "."
 	},
 	"task-processor": {

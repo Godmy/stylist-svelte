@@ -388,6 +388,7 @@ export {
 	HtmlVideo,
 	HtmlWbr,
 	applyHtmlAttributes,
+	asyncGetJsonSource,
 	checkHtmlChild,
 	checkHtmlConstraints,
 	checkHtmlNode,
@@ -438,6 +439,7 @@ export {
 	ITEM_LAYOUT_SHAPE,
 	LAYOUT_HERO_BANNER_MESSAGE,
 	LAYOUT_NAV_BAR_MESSAGE,
+	LAYOUT_PAGE_HEADER_MESSAGE,
 	LAYOUT_SITE_NAVIGATION_DRAWER_MESSAGE,
 	Landing,
 	LandingTemplate,
@@ -446,6 +448,7 @@ export {
 	ObjectManagerBackground,
 	ObjectManagerGesture,
 	OverlayLayout,
+	PageHeader,
 	PageShell,
 	PyramidLayout,
 	RadialLayout,
@@ -739,6 +742,7 @@ export {
 	LINE_CHART_COLOR_SCHEME,
 	LegendBandDiagram,
 	LegendBarDiagram,
+	LegendItem,
 	LineChart,
 	ManagerAnalyticsChart,
 	ManagerBarChart,
@@ -789,6 +793,29 @@ export {
 	resolveArticleMessage,
 	splitArticleSections
 } from '../../modules/information/content';
+export {
+	DASHBOARD_DASHBOARD_LAYOUT_MESSAGE,
+	DASHBOARD_KPIINDICATOR_MESSAGE,
+	DASHBOARD_PERFORMANCE_DASHBOARD_MESSAGE,
+	DashboardLayout,
+	Kpiindicator,
+	ObjectManagerKPIIndicator,
+	PERFORMANCE_MONITOR_STATUS,
+	PERFORMANCE_MONITOR_STATUS_COLOR,
+	PRESET_LAYOUT_DASHBOARD,
+	PerformanceDashboard,
+	PerformanceMonitor,
+	STATS_CARD_TREND_CLASS,
+	STATS_CARD_TREND_ICON,
+	STATUS_DASHBOARD_PRESENTATION,
+	StatCard,
+	StatsCard,
+	StatusDashboard,
+	TOKEN_DASHBOARD_SETTING,
+	TOKEN_KPI,
+	TOKEN_PERFORMANCE_BARS,
+	TOKEN_TREND
+} from '../../modules/information/dashboard';
 export {
 	CanvasImageEditor,
 	Card,
@@ -1973,6 +2000,13 @@ export type {
 	ArticleLink
 } from '../../modules/information/content';
 export type {
+	PerformanceMonitorStatus,
+	StatsCardData,
+	StatusItem,
+	TokenKPI,
+	TokenTrend
+} from '../../modules/information/dashboard';
+export type {
 	CreditedImage,
 	ImageAttribution
 } from '../../modules/information/image';
@@ -2453,6 +2487,7 @@ export type {
 	RecipeMatrixLayout,
 	RecipeNavBar,
 	RecipeOverlayLayout,
+	RecipePageHeader,
 	RecipePageShell,
 	RecipePyramidLayout,
 	RecipeRadialLayout,
@@ -2628,6 +2663,7 @@ export type {
 	RecipeHeatmap,
 	RecipeLegendBandDiagram,
 	RecipeLegendBarDiagram,
+	RecipeLegendItem,
 	RecipeLineChart,
 	RecipeMetricBar,
 	RecipeMetricBarsCard,
@@ -2647,6 +2683,17 @@ export type {
 	RecipeArticleBlockEditor,
 	RecipeArticleReader
 } from '../../modules/information/content';
+export type {
+	BehaviorTrendable,
+	ContractDashboardLayout,
+	RecipeDashboardLayout,
+	RecipeKPIIndicator,
+	RecipePerformanceDashboard,
+	RecipePerformanceMonitor,
+	RecipeStatCard,
+	RecipeStatsCard,
+	RecipeStatusDashboard
+} from '../../modules/information/dashboard';
 export type {
 	RecipeCanvasImageEditor,
 	RecipeCard,
