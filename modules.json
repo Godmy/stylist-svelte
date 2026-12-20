@@ -213,7 +213,7 @@
 		"domains": ["demo", "prototype-shop"],
 		"sourceRoot": "."
 	},
-	"prezi": {
+	"presentation": {
 		"path": "modules/prototype/presentation",
 		"domainRoot": true,
 		"private": true,

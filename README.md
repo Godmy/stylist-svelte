@@ -129,7 +129,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                 |
 | global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                        |
 | business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                               |
-| prototype     | `modules/prototype`     | private    | container for nested presentation (prezi), scratch                                        |
+| prototype     | `modules/prototype`     | private    | container for nested presentation, scratch                                                |
 
 ¹ `server` is never published, whichever module owns it.
 
