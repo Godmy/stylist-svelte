@@ -14,7 +14,7 @@
 	"clustersOnly": true,
 	"modes": {
 		"full": {
-			"excludedRootDomains": ["server", "tools", "coordinator"],
+			"excludedRootDomains": ["server", "tools", "coordinator", "agent"],
 			"includedRootClusters": [
 				"class",
 				"component",
@@ -43,6 +43,7 @@
 				"content-factory",
 				"blog",
 				"coordinator",
+				"agent",
 				"cool-air",
 				"stuff",
 				"travel",

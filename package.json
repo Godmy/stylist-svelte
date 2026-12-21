@@ -103,6 +103,7 @@
 		"!dist/object-registry/**",
 		"!dist/access-control/**",
 		"!dist/coordinator/**",
+		"!dist/agent/**",
 		"!dist/landing/**",
 		"!dist/portfolio/**",
 		"!dist/okr/**",
