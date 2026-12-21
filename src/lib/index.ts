@@ -1337,10 +1337,12 @@ export {
 	TOKEN_GRAPH_SETTING,
 	TOKEN_ICON_PATHS,
 	TOKEN_INTERACTION_SETTING,
+	TOKEN_INTERFACE_MESSAGE,
 	TOKEN_LAYOUT_SETTING,
 	TOKEN_LOCALIZATION_SETTING,
 	TOKEN_NOTIFICATION_SETTING,
 	TOKEN_SETTING,
+	TOKEN_SETTING_MESSAGE,
 	TOKEN_SVG_SETTING,
 	TOKEN_THEME_SETTING,
 	TOKEN_TYPOGRAPHY_SETTING,
@@ -1354,7 +1356,9 @@ export {
 	TokenSetting,
 	TokenSettings,
 	TokenText,
-	getTokenIconKind
+	getTokenIconKind,
+	resolveTokenSettingLabel,
+	resolveTokenTranslationPack
 } from '../../modules/sandbox/token';
 export {
 	ANALYTICS_AARRR_METRICS_MESSAGE,
