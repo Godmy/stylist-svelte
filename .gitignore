@@ -62,3 +62,6 @@ src/test/_tmp-*/
 
 # Standalone clones restore their pinned snapshot; parent workspaces use the root lock.
 /yarn.lock
+
+# Separate local document folder, not part of the library.
+/.docs/ss/
