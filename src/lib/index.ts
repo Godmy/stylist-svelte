@@ -907,7 +907,9 @@ export {
 export {
 	Catalog,
 	Concept,
+	Conception,
 	TREE_CATALOG_MESSAGE,
+	TREE_CONCEPTION_MESSAGE,
 	TREE_CONCEPT_MESSAGE,
 	TREE_TREE_COMPONENT_MESSAGE,
 	TreeComponent,
@@ -1457,6 +1459,7 @@ export {
 	CHEMISTRY_PERIODIC_ELEMENT_MESSAGE,
 	CHEMISTRY_PERIODIC_ELEMENT_TABLE_MESSAGE,
 	CHEMISTRY_PERIODIC_ELEMENT_TYPE_MESSAGE,
+	CHEMISTRY_REFERENCE_MESSAGE,
 	CHEMISTRY_SPECTRAL_ABSORPTION_LINE_MESSAGE,
 	ChemicalProperty,
 	ELEMENT_ABSORPTION_SPECTRAL_LINES,
@@ -1473,7 +1476,11 @@ export {
 	PeriodicElementSummary,
 	PeriodicElementTable,
 	PeriodicElementType,
-	SpectralAbsorptionLine
+	SpectralAbsorptionLine,
+	resolveChemicalReference,
+	resolveElementDetail,
+	resolveElementLightInteraction,
+	resolveElementName
 } from '../../modules/science/chemistry';
 export {
 	CONTENT_MANAGEMENT_CONTENT,
@@ -1603,6 +1610,7 @@ export {
 	MARKETING_CONTENT,
 	MARKETING_CONVERSION_FUNNEL_MESSAGE,
 	MARKETING_FRAMEWORK_GUIDE_MESSAGE,
+	MARKETING_INTERFACE_MESSAGE,
 	MARKETING_JOBS_TO_BE_DONE_MESSAGE,
 	MARKETING_LEAN_CANVAS_MESSAGE,
 	MARKETING_MARKETING_MIX_4P_MESSAGE,
@@ -2038,6 +2046,7 @@ export type {
 	ConceptProperty,
 	ConceptRecord,
 	ConceptText,
+	ConceptionSource,
 	TreeNode
 } from '../../modules/information/tree';
 export type {
@@ -2759,6 +2768,7 @@ export type {
 	ContractTreeController,
 	RecipeCatalog,
 	RecipeConcept,
+	RecipeConception,
 	RecipeTree,
 	RecipeTreeComponent,
 	SlotTreeContent,
