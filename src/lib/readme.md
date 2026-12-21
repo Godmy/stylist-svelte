@@ -130,7 +130,7 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | `erd`             | ER-диаграмма схемы БД                                           |    72 |      9 | 3/1/5/0/0  |       8 | ●●●○○         |
 | `idef`       | IDEF0-диаграммы                                                 |    43 |      7 | 3/3/1/0/0  |       7 | ●●●○○         |
 | `workspace`       | нодовый редактор (порты, связи, minimap, палитра)               |   119 |     15 | 7/4/4/0/0  |      13 | ●●●○○         |
-| `presentation`    | Prezi-подобный движок (сцена, инспектор, рабочее место)         |    74 |      5 | 0/2/2/0/1  |       5 | ●●○○○         |
+| `presentation`    | Масштабируемый движок  (сцена, инспектор, рабочее место)         |    74 |      5 | 0/2/2/0/1  |       5 | ●●○○○         |
 | `geo` (приватный) | карты, пины; числа получены из доступного checkout              |    78 |      8 | 0/0/8/0/0  |       8 | ●●○○○         |
 
 ### 2.5 Прикладные (бизнес) домены
@@ -183,7 +183,7 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 ## 3. Предлагаемые недостающие компоненты
 
 Ориентир — Material Design 3 (issue прямо называет его образцом) плюс то, что нужно самой
-песочнице и Prezi/WebGL-направлению. Таблица и список восстановлены из аудита
+песочнице и направлению презентаций и WebGL. Таблица и список восстановлены из аудита
 `81bd28b90`. «Нет»/«есть» отражают его инвентаризацию, а не свежую проверку API.
 Перед реализацией нужно проверить текущего владельца, варианты и семантику;
 наличие имени не доказывает эквивалентность реализации. Предложения не являются
@@ -220,7 +220,7 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 - `video` — 2 компонента: нет `video-controls`, `captions`, `playlist`, `picture-in-picture`.
 - `audio` — `waveform`, `playlist`.
 - `presentation` — `slide`, `slide-thumbnail-strip`, `presenter-notes`, `transition-picker`,
-  `timeline` — без этого Prezi-движок пока только сцена + инспектор.
+  `timeline` — без этого движок пока только сцена + инспектор.
 - `user` — `user-menu`, `presence-indicator` (сейчас `chat/atom/status-indicator`).
 - `localization` — `formatted-date`, `formatted-number`, `rtl-provider`.
 - Доступность (нового домена нет, предлагается `a11y` или `layout`) — `visually-hidden`, `live-region`,
