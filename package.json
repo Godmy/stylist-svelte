@@ -107,7 +107,7 @@
 		"!dist/landing/**",
 		"!dist/portfolio/**",
 		"!dist/okr/**",
-		"!dist/pattern/**",
+		"!dist/relevance-tree/**",
 		"!dist/skalar/**",
 		"!dist/sputnik/**",
 		"!dist/planning/**",

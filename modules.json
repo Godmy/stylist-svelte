@@ -175,7 +175,7 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["portfolio", "scrum", "kanban", "okr", "pattern", "skalar", "sputnik", "planning"],
+		"domains": ["portfolio", "scrum", "kanban", "okr", "relevance-tree", "skalar", "sputnik", "planning"],
 		"sourceRoot": "."
 	},
 	"task-processor": {
