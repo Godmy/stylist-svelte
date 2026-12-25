@@ -4,13 +4,17 @@
 		"domains": [
 			"theme",
 			"typography",
-			"layout",
 			"localization",
 			"svg",
 			"mathml",
 			"html",
 			"design-token"
 		],
+		"sourceRoot": "."
+	},
+	"layout": {
+		"path": "modules/layout",
+		"domains": ["layout"],
 		"sourceRoot": "."
 	},
 	"interaction": {

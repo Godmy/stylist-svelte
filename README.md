@@ -120,10 +120,11 @@ the sandbox landing and its **How it works** page explain them with examples.
 
 | Module        | Path                    | Visibility | Domains                                                                                   |
 | ------------- | ----------------------- | ---------- | ----------------------------------------------------------------------------------------- |
-| design-system | `modules/design-system` | public     | theme, typography, layout, localization, svg                                              |
+| design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token                          |
+| layout        | `modules/layout`        | public     | layout                                                                                    |
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, menu, navigation, dialog |
 | information   | `modules/information`   | public     | list, tree, table, chart, image, audio, video, notification                               |
-| architecture  | `modules/architecture`  | public     | graph, erd, idef, workspace, canvas, webgl                                           |
+| architecture  | `modules/architecture`  | public     | graph, erd, idef, workspace, canvas, webgl                                                |
 | sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                                        |
 | customer      | `modules/customer`      | private    | chat, ai, user, social, landing (+ nested `auth`)                                         |
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                 |
@@ -134,7 +135,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 ¹ `server` is never published, whichever module owns it.
 
 Some domains are Git repositories of their own, registered in the owning
-module's `.gitmodules`: `theme`, `svg`, `typography` and `layout` in
+module's `.gitmodules`: `theme`, `svg`, `typography` and `mathml` in
 design-system; `auth` in customer; `server` in sandbox; `geo` in global; `travel`, `wbd`, `spanish`,
 `sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) and `scratch` in prototype. Sandbox also embeds `tools` (repository
 stylist-svelte-tools); its private domain root is `modules/sandbox/tools/src/lib`.
@@ -249,8 +250,8 @@ set `STYLIST_MODULES=public` to check it with public modules only.
    record its revision in the owning module, then in the umbrella:
 
    ```sh
-   cd modules/design-system/layout && git commit …   # nested repository
-   cd .. && git add layout && git commit …            # owner module
+   cd modules/design-system/theme && git commit …   # nested repository
+   cd .. && git add theme && git commit …             # owner module
    cd ../.. && git add modules/design-system && git commit …   # umbrella
    ```
 

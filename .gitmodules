@@ -7,6 +7,10 @@ update = none
 path = modules/design-system
 url = https://github.com/Godmy/stylist-svelte-design-system.git
 
+[submodule "modules/layout"]
+path = modules/layout
+url = https://github.com/Godmy/stylist-svelte-layout.git
+
 [submodule "modules/interaction"]
 path = modules/interaction
 url = https://github.com/Godmy/stylist-svelte-interaction.git
