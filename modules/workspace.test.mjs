@@ -14,6 +14,28 @@ test('every registered domain export resolves to its actual owner', () => {
 	}
 });
 
+test('Vite tracks the domain registry and resolves the interaction toolbar', async () => {
+	const { loadConfigFromFile } = await import('vite');
+	const site = path.resolve(libraryRoot, '../stylist-svelte.online');
+	const config = await loadConfigFromFile(
+		{ command: 'serve', mode: 'development' },
+		path.join(site, 'vite.config.ts'),
+		site
+	);
+	assert.ok(
+		config?.dependencies.some(
+			(file) => path.resolve(file) === path.join(libraryRoot, 'modules.json')
+		)
+	);
+	const aliases = workspaceSandbox({ modules: 'all' }).config().resolve.alias;
+	for (const domain of ['toolbar', 'settings']) {
+		assert.equal(
+			aliases['$stylist/' + domain],
+			path.join(libraryRoot, 'modules/interaction', domain)
+		);
+	}
+});
+
 test('globs keep canonical keys when the site has a different root', () => {
 	const code = rebaseWorkspaceGlobs(
 		"import.meta.glob(['/modules/*/component/*.ts', '!/modules/private/**'])",
