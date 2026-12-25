@@ -1187,28 +1187,6 @@ export {
 	siteMenuSearch
 } from '../../modules/interaction/menu';
 export {
-	Activity,
-	BottomSheet,
-	FloatingActionButton,
-	Fragment,
-	NAVIGATION_INTERFACE_MESSAGE,
-	NavigationComposite,
-	NavigationDrawer,
-	NavigationGraph,
-	NavigationItem,
-	NavigationPatterns,
-	SectionBar,
-	Sidebar,
-	TopAppBar,
-	WorkspaceMenu,
-	createActivityState,
-	createNavigationState,
-	createSidebarState,
-	resolveNavigationDestination,
-	resolveNavigationGraphLayout,
-	resolveNavigationHref
-} from '../../modules/interaction/navigation';
-export {
 	Carousel,
 	PAGER_INTERFACE_MESSAGE,
 	PageButton,
@@ -1312,6 +1290,28 @@ export {
 	serializeRadialLayoutPolygon,
 	transformMatrixLayoutRows
 } from '../../modules/layout/layout';
+export {
+	Activity,
+	BottomSheet,
+	FloatingActionButton,
+	Fragment,
+	NAVIGATION_INTERFACE_MESSAGE,
+	NavigationComposite,
+	NavigationDrawer,
+	NavigationGraph,
+	NavigationItem,
+	NavigationPatterns,
+	SectionBar,
+	Sidebar,
+	TopAppBar,
+	WorkspaceMenu,
+	createActivityState,
+	createNavigationState,
+	createSidebarState,
+	resolveNavigationDestination,
+	resolveNavigationGraphLayout,
+	resolveNavigationHref
+} from '../../modules/layout/navigation';
 export {
 	CardClose,
 	CardOpen,
@@ -3009,29 +3009,6 @@ export type {
 	SlotMegaMenuSection
 } from '../../modules/interaction/menu';
 export type {
-	BehaviorSectionSelect,
-	ContractNavigationAction,
-	ContractNavigationDestination,
-	ContractNavigationDrawerSection,
-	ContractNavigationEntry,
-	ContractNavigationGraph,
-	ContractNavigationGraphLayout,
-	ContractNavigator,
-	NavItem,
-	RecipeActivity,
-	RecipeBottomSheet,
-	RecipeFloatingActionButton,
-	RecipeFragment,
-	RecipeNavigationDrawer,
-	RecipeNavigationGraph,
-	RecipeNavigationItem,
-	RecipeNavigationPatterns,
-	RecipeSectionBar,
-	RecipeSidebar,
-	RecipeTopAppBar,
-	RecipeWorkspaceMenu
-} from '../../modules/interaction/navigation';
-export type {
 	RecipeCarousel,
 	RecipePageButton,
 	RecipePageEllipsis,
@@ -3126,6 +3103,29 @@ export type {
 	SlotComposite,
 	SlotDimensionable
 } from '../../modules/layout/layout';
+export type {
+	BehaviorSectionSelect,
+	ContractNavigationAction,
+	ContractNavigationDestination,
+	ContractNavigationDrawerSection,
+	ContractNavigationEntry,
+	ContractNavigationGraph,
+	ContractNavigationGraphLayout,
+	ContractNavigator,
+	NavItem,
+	RecipeActivity,
+	RecipeBottomSheet,
+	RecipeFloatingActionButton,
+	RecipeFragment,
+	RecipeNavigationDrawer,
+	RecipeNavigationGraph,
+	RecipeNavigationItem,
+	RecipeNavigationPatterns,
+	RecipeSectionBar,
+	RecipeSidebar,
+	RecipeTopAppBar,
+	RecipeWorkspaceMenu
+} from '../../modules/layout/navigation';
 export type {
 	RecipeCardClose,
 	RecipeCardOpen,

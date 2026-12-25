@@ -14,7 +14,7 @@
 	},
 	"layout": {
 		"path": "modules/layout",
-		"domains": ["layout"],
+		"domains": ["layout", "navigation"],
 		"sourceRoot": "."
 	},
 	"interaction": {
@@ -31,7 +31,6 @@
 			"file",
 			"search",
 			"menu",
-			"navigation",
 			"pager",
 			"tab",
 			"dialog"
