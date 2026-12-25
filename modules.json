@@ -59,6 +59,7 @@
 			"axis",
 			"scale",
 			"legend",
+			"plot",
 			"chart",
 			"graph",
 			"diagram",
@@ -66,6 +67,9 @@
 			"timeline",
 			"hierarchy",
 			"matrix",
+			"mind-map",
+			"flow",
+			"set",
 			"indicator"
 		],
 		"sourceRoot": "."

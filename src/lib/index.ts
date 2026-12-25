@@ -1739,38 +1739,24 @@ export {
 	CHART_BAR_CHART_MESSAGE,
 	CHART_CHART_CANVAS_MESSAGE,
 	CHART_CHART_MESSAGE,
-	CHART_EXCHANGE_ORACLE_FORECAST_MESSAGE,
 	CHART_EXPERT_AGREEMENT_RADAR_MESSAGE,
-	CHART_LINE_CHART_MESSAGE,
-	CHART_OUTLIER_CONSTELLATION_MESSAGE,
-	CHART_SCATTER_PLOT_MESSAGE,
 	CanvasChart,
 	Chart,
 	ChartCanvas,
 	DEFAULT_CANVAS_CHART_PADDING,
-	ExchangeOracleForecast,
 	ExpertAgreementRadar,
-	LINE_CHART_COLOR_SCHEME,
-	LineChart,
 	ManagerAnalyticsChart,
 	ManagerBarChart,
 	ManagerCanvasChart,
 	ManagerChart,
 	ManagerChartCanvas,
-	ManagerExchangeOracleForecast,
 	ManagerExpertAgreementRadar,
-	ManagerLineChart,
-	ManagerOutlierConstellation,
 	ManagerPieChart,
-	OutlierConstellation,
 	PRESET_CANVAS_CHART,
 	PieChart,
 	RangeBarsChart,
-	ScatterPlot,
 	TOKEN_CANVAS_CHART_TYPE,
 	TOKEN_CHART,
-	TOKEN_CHART_COLORS,
-	TOKEN_LINE_TYPE,
 	VerticalBarsChart
 } from '../../modules/visualization/chart';
 export {
@@ -1786,6 +1772,11 @@ export {
 	resolveRadialLayoutPoints,
 	serializeRadialLayoutPolygon
 } from '../../modules/visualization/diagram';
+export {
+	FLOW_SANKEY_MESSAGE,
+	Sankey,
+	resolveSankeyLayout
+} from '../../modules/visualization/flow';
 export {
 	Camera,
 	FieldHighlighter,
@@ -1844,25 +1835,44 @@ export {
 	ManagerLegendBar
 } from '../../modules/visualization/legend';
 export {
-	CHART_RISK_IMPACT_MAP_MESSAGE,
-	ManagerRiskImpactMap,
-	RiskImpactMap
-} from '../../modules/visualization/map';
-export {
 	CHART_EXPERT_SPREAD_MATRIX_MESSAGE,
 	CHART_HEATMAP_MESSAGE,
+	CHART_RISK_IMPACT_MAP_MESSAGE,
 	ExpertSpreadMatrix,
 	HEATMAP_GRADIENT_BY_SCHEME,
 	Heatmap,
 	ManagerExpertSpreadMatrix,
 	ManagerHeatmap,
+	ManagerRiskImpactMap,
 	MatrixLayout,
+	RiskImpactMap,
 	transformMatrixLayoutRows
 } from '../../modules/visualization/matrix';
 export {
+	MIND_MAP_MESSAGE,
+	MindMap,
+	resolveMindMapLayout
+} from '../../modules/visualization/mind-map';
+export {
+	CHART_EXCHANGE_ORACLE_FORECAST_MESSAGE,
+	CHART_LINE_CHART_MESSAGE,
+	CHART_OUTLIER_CONSTELLATION_MESSAGE,
+	CHART_SCATTER_PLOT_MESSAGE,
+	ExchangeOracleForecast,
+	LINE_CHART_COLOR_SCHEME,
+	LineChart,
+	ManagerExchangeOracleForecast,
+	ManagerLineChart,
+	ManagerOutlierConstellation,
+	OutlierConstellation,
+	ScatterPlot,
+	TOKEN_LINE_TYPE
+} from '../../modules/visualization/plot';
+export {
 	Caption,
 	PlotBackground,
-	Polyline
+	Polyline,
+	TOKEN_SERIES_COLORS
 } from '../../modules/visualization/primitive';
 export {
 	createLinearTicks,
@@ -1870,6 +1880,11 @@ export {
 	resolvePointExtent,
 	resolvePolarPoint
 } from '../../modules/visualization/scale';
+export {
+	SET_VENN_MESSAGE,
+	Venn,
+	resolveVennLayout
+} from '../../modules/visualization/set';
 export {
 	CHART_CRITICAL_PATH_TIMELINE_MESSAGE,
 	CriticalPathTimeline,
@@ -2233,8 +2248,7 @@ export type {
 } from '../../modules/science/publishing';
 export type {
 	TokenCanvasChartType,
-	TokenChart,
-	TokenLineType
+	TokenChart
 } from '../../modules/visualization/chart';
 export type {
 	GraphGridMode,
@@ -2247,6 +2261,7 @@ export type {
 	ZwickyLevel
 } from '../../modules/visualization/graph';
 export type { HeatmapAxisValue } from '../../modules/visualization/matrix';
+export type { TokenLineType } from '../../modules/visualization/plot';
 export type { LayoutTimelineItem } from '../../modules/visualization/timeline';
 export type {
 	ObjectPoint2DPath,
@@ -3268,15 +3283,10 @@ export type {
 export type {
 	AnalyticsChartBarPoint,
 	AnalyticsChartDataPoint,
-	BehaviorChartColorable,
-	BehaviorPointClickable,
-	BehaviorTooltipable,
 	CanvasChartPadding,
 	ChartSeries,
 	IChartDataPoint,
 	InformationPieChartSegment,
-	LineChartData,
-	LineChartPoint,
 	PieChartDataPoint,
 	RecipeAnalyticsChart,
 	RecipeAnalyticsChartCanvas,
@@ -3284,15 +3294,10 @@ export type {
 	RecipeCanvasChart,
 	RecipeChart,
 	RecipeChartCanvas,
-	RecipeExchangeOracleForecast,
 	RecipeExpertAgreementRadar,
-	RecipeLineChart,
-	RecipeOutlierConstellation,
 	RecipePieChart,
 	RecipeRangeBarsChart,
-	RecipeScatterPlot,
-	RecipeVerticalBarsChart,
-	ScatterPlotDataPoint
+	RecipeVerticalBarsChart
 } from '../../modules/visualization/chart';
 export type {
 	RecipeFlowLayout,
@@ -3301,6 +3306,11 @@ export type {
 	RecipeRadialLayout,
 	RecipeWidebandDelphiDiagram
 } from '../../modules/visualization/diagram';
+export type {
+	RecipeSankey,
+	SlotFlowLink,
+	SlotFlowNode
+} from '../../modules/visualization/flow';
 export type {
 	ArchitectureScene,
 	GraphBounds3D,
@@ -3360,19 +3370,40 @@ export type {
 	RecipeLegendItem,
 	SlotLegendItem
 } from '../../modules/visualization/legend';
-export type { RecipeRiskImpactMap } from '../../modules/visualization/map';
 export type {
 	IHeatmapCell,
 	RecipeExpertSpreadMatrix,
 	RecipeHeatmap,
-	RecipeMatrixLayout
+	RecipeMatrixLayout,
+	RecipeRiskImpactMap
 } from '../../modules/visualization/matrix';
 export type {
+	RecipeMindMap,
+	SlotMindMapBranch
+} from '../../modules/visualization/mind-map';
+export type {
+	LineChartData,
+	LineChartPoint,
+	RecipeExchangeOracleForecast,
+	RecipeLineChart,
+	RecipeOutlierConstellation,
+	RecipeScatterPlot,
+	ScatterPlotDataPoint
+} from '../../modules/visualization/plot';
+export type {
+	BehaviorColorable,
+	BehaviorPointClickable,
+	BehaviorTooltipable,
 	RecipeCaption,
 	RecipePlotBackground,
 	RecipePolyline,
 	SlotPoint
 } from '../../modules/visualization/primitive';
+export type {
+	RecipeVenn,
+	SlotSetItem,
+	SlotSetRegion
+} from '../../modules/visualization/set';
 export type {
 	RecipeCriticalPathTimeline,
 	RecipeTimelineLayout

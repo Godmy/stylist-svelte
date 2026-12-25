@@ -11,7 +11,7 @@
 | business (private)     | `modules/business`               | Nested repository container                                                                                                                                              |
 | customer (private)     | `modules/customer`               | chat, ai, user, social (+ nested auth)                                                                                                                                   |
 | auth (private)         | `modules/customer/auth`          | auth                                                                                                                                                                     |
-| visualization          | `modules/visualization`          | primitive, axis, scale, legend, chart, graph, diagram, map, timeline, hierarchy, matrix, indicator |
+| visualization          | `modules/visualization`          | primitive, axis, scale, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator |
 | architecture           | `modules/architecture`           | erd, idef, workspace, canvas, webgl                                                                                                                               |
 | science                | `modules/science`                | chemistry, marketing, brand-management, copywriting, storytelling, content-management, sales-funnels, media-planning, semiotics, visual-design, ux, education, analytics |
 | sandbox                | `modules/sandbox`                | domain, token, server, development                                                                                                                                       |
