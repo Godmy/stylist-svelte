@@ -111,7 +111,7 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | -------------- | ----------------------------------------------------------------- | ----: | -----: | --------- | ------: | ------------- |
 | `menu`         | burger, dropdown, mega-menu, drawer, app-header                   |    75 |     11 | 4/4/3/0/0 |      11 | ●●●○○         |
 | `navigation`   | pagination, sidebar, bottom-sheet                                 |    34 |      5 | 2/0/3/0/0 |       5 | ●●○○○         |
-| `dialog`       | modal, confirm, **а также** tabs, accordion, breadcrumbs, stepper |   140 |     23 | 9/9/5/0/0 |      23 | ●●●○○         |
+| `dialog`       | modal, confirm, **а также** accordion, breadcrumbs |   140 |     23 | 9/9/5/0/0 |      23 | ●●●○○         |
 | `notification` | alert, badge, toast-stack, центр уведомлений                      |    74 |     10 | 5/2/3/0/0 |      10 | ●●●○○         |
 | `list`         | маркер, drag-and-drop/сортируемый список                          |    37 |      4 | 1/2/1/0/0 |       4 | ●○○○○         |
 | `tree`         | flat-tree, tree-viewer                                            |    29 |      3 | 0/3/0/0/0 |       3 | ●●○○○         |
@@ -204,13 +204,13 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | Side sheet                                  | нет                                                                    | `dialog/component/organism/side-sheet`                                        |
 | Search view (полноэкранный)                 | `search/molecule/search-bar`                                           | `search/component/organism/search-view`                                       |
 | Carousel (MD3 hero/multi-browse)            | `animation/organism/media-slider`, `product/molecule/product-carousel` | `layout/component/organism/carousel` (общий)                                  |
-| Segmented button                            | `control/atom/action-segmented-control`                                | переименовать/выровнять API под MD3                                           |
+| Segmented button                            | `tab/atom/action-segmented-control`                                | переименовать/выровнять API под MD3                                           |
 | Divider с подписью / List item (1–3 строки) | `layout/atom/divider`, `list` почти пуст                               | `list/component/atom/list-item`, `list/component/molecule/list-item-two-line` |
 
 ### 3.2 Предложения по существующим доменам
 
 - `list` — нет базового `list-item`, `virtual-list`, `infinite-scroll`, `description-list`.
-- `navigation` — нет `tabs` (лежат в `dialog`), `breadcrumbs` (в `dialog`), `skip-link`, `stepper` (в `dialog`).
+- `navigation` — нет `tabs` (в `tab`), `breadcrumbs` (в `dialog`), `skip-link`, `stepper` (в `pager`).
 - `typography` — нет `code-block` с подсветкой, `prose`, `truncate`/`line-clamp`.
 - `feedback` (нового домена нет) — `empty-state`, `error-state`, `result`/`404`, `skeleton` (в `animation`).
 - `form` — нет `form-field` (label + control + helper + error как одна обёртка), `fieldset`,
@@ -244,10 +244,8 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | Где сейчас                                                                                                                                                 | Куда                                                  | Почему                                                                                                                             |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `dialog/component/atom/{breadcrumbs,breadcrumb-link,breadcrumb-dropdown,breadcrumb-separator}`, `dialog/component/molecule/breadcrumbs`                    | `navigation`                                          | навигация, а не диалог; к тому же дубль atom/molecule                                                                              |
-| `dialog/component/{atom/tab,tab-list,tab-panel,tab-panels; molecule/tabs,stylist-tab}`                                                                     | `navigation` (или `layout`)                           | вкладки — навигация по содержимому                                                                                                 |
 | `dialog/component/{atom/accordion-layout; molecule/accordion,accordion-group}`                                                                             | `layout` (disclosure)                                 | не модальное окно                                                                                                                  |
-| `dialog/component/molecule/stepper`                                                                                                                        | `navigation`                                          | дубль по смыслу с `control/atom/stepper` (числовой stepper) — нужно развести имена: `step-indicator` vs `number-stepper`           |
-| `dialog/component/molecule/general-toolbar`, `dialog/component/organism/component-info-card`                                                               | `domain`                                              | служебные компоненты песочницы                                                                                                     |
+| `dialog/component/organism/component-info-card`                                                               | `domain`                                              | служебные компоненты песочницы                                                                                                     |
 | `animation/component/atom/tooltip`                                                                                                                         | `dialog`                                              | всплывающая подсказка — overlay                                                                                                    |
 | `animation/component/atom/{progress-bar,spinner,skeleton}`, `animation/component/molecule/loading`                                                         | `notification` / новый `feedback`                     | индикаторы состояния, а не анимации                                                                                                |
 | `animation/component/atom/{beach-water,palm-sway,whale-spout,wave-surf,turtle-crawl,turtle-logo-mark}`                                                     | `travel-commerce` (или `wbd`)                         | брендовая графика тура/«черепахи»                                                                                                  |
@@ -303,5 +301,5 @@ animation — interaction, webgl — architecture; booking и travel-* — priva
 | `portfolio`                                                   | `project`        |
 | карточки из `commerce`, `image`, `list`, `management`         | новый `card`     |
 | индикаторы из `animation`, `notification` + empty/error-state | новый `feedback` |
-| `tabs`, `breadcrumbs`, `stepper` из `dialog`                  | `navigation`     |
+| `breadcrumbs` из `dialog`                  | `navigation`     |
 | `landing` + hero из `marketing`                               | `landing`        |

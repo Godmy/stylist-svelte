@@ -1057,7 +1057,6 @@ export {
 	withTime
 } from '../../modules/interaction/calendar';
 export {
-	ActionSegmentedControl,
 	AutocompleteDropdown,
 	CONTROL_INTERFACE_MESSAGE,
 	Checkbox,
@@ -1081,8 +1080,6 @@ export {
 	TOKEN_ZOOM,
 	Tag,
 	Tick,
-	ToggleGroupItem,
-	ToggleGroupRoot,
 	ZoomManager
 } from '../../modules/interaction/control';
 export {
@@ -1101,19 +1098,9 @@ export {
 	Dialog,
 	DialogConfirm,
 	DialogConfirmManager,
-	GeneralToolbar,
 	Modal,
 	Popover,
-	STYLIST_TAB_DEFAULT_ITEMS,
 	SimpleModal,
-	StylistTab,
-	TAB_CONTEXT,
-	TAB_PANEL_CONTEXT,
-	Tab,
-	TabList,
-	TabPanel,
-	TabPanels,
-	Tabs,
 	TextInputDialog
 } from '../../modules/interaction/dialog';
 export {
@@ -1304,7 +1291,22 @@ export {
 } from '../../modules/interaction/search';
 export { ShortcutsPanel } from '../../modules/interaction/settings';
 export {
+	ActionSegmentedControl,
+	STYLIST_TAB_DEFAULT_ITEMS,
+	StylistTab,
+	TAB_CONTEXT,
+	TAB_PANEL_CONTEXT,
+	Tab,
+	TabList,
+	TabPanel,
+	TabPanels,
+	Tabs,
+	ToggleGroupItem,
+	ToggleGroupRoot
+} from '../../modules/interaction/tab';
+export {
 	AccessibilityToolbar,
+	GeneralToolbar,
 	IconToolbar,
 	PresetAccessibilityToolbar,
 	ZoomControls
@@ -2100,7 +2102,6 @@ export type {
 } from '../../modules/interaction/calendar';
 export type {
 	SelectionMode,
-	ToggleGroupItemStateProps,
 	TokenSelectionType,
 	TokenSelectorKind,
 	Zoom,
@@ -2133,6 +2134,7 @@ export type {
 	SearchResultItem,
 	SearchSuggestionItem
 } from '../../modules/interaction/search';
+export type { ToggleGroupItemStateProps } from '../../modules/interaction/tab';
 export type {
 	TokenControlDefinition,
 	TokenControlDefinitionData,
@@ -2900,7 +2902,6 @@ export type {
 } from '../../modules/interaction/calendar';
 export type {
 	BehaviorSelectable,
-	RecipeActionSegmentedControl,
 	RecipeAutocompleteDropdown,
 	RecipeCheckbox,
 	RecipeChip,
@@ -2917,8 +2918,6 @@ export type {
 	RecipeSwitch,
 	RecipeTag,
 	RecipeTick,
-	RecipeToggleGroupItem,
-	RecipeToggleGroupRoot,
 	SlotAutocompleteDropdownOption,
 	SlotComboboxItem,
 	SlotComboboxStyleClasses,
@@ -2927,7 +2926,6 @@ export type {
 	SlotSelectStyleClasses,
 	SlotToggle,
 	SlotToggleBase,
-	SlotToggleGroupContext,
 	SlotToggleInput
 } from '../../modules/interaction/control';
 export type {
@@ -2945,20 +2943,10 @@ export type {
 	RecipeConfirmationDialog,
 	RecipeDialog,
 	RecipeDialogConfirm,
-	RecipeGeneralToolbar,
 	RecipeModal,
 	RecipePopover,
 	RecipeSimpleModal,
-	RecipeStylistTab,
-	RecipeTab,
-	RecipeTabList,
-	RecipeTabPanel,
-	RecipeTabPanels,
-	RecipeTabs,
-	RecipeTextInputDialog,
-	SlotTab,
-	SlotTabContainer,
-	StylistTabItem
+	RecipeTextInputDialog
 } from '../../modules/interaction/dialog';
 export type {
 	BehaviorFileManager,
@@ -3116,7 +3104,23 @@ export type {
 } from '../../modules/interaction/search';
 export type { RecipeShortcutsPanel } from '../../modules/interaction/settings';
 export type {
+	RecipeActionSegmentedControl,
+	RecipeStylistTab,
+	RecipeTab,
+	RecipeTabList,
+	RecipeTabPanel,
+	RecipeTabPanels,
+	RecipeTabs,
+	RecipeToggleGroupItem,
+	RecipeToggleGroupRoot,
+	SlotTab,
+	SlotTabContainer,
+	SlotToggleGroupContext,
+	StylistTabItem
+} from '../../modules/interaction/tab';
+export type {
 	RecipeAccessibilityToolbar,
+	RecipeGeneralToolbar,
 	RecipeIconToolbar,
 	RecipeZoomControls
 } from '../../modules/interaction/toolbar';
