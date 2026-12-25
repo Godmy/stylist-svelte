@@ -1157,36 +1157,6 @@ export {
 	resolveInputAttributes
 } from '../../modules/interaction/input';
 export {
-	AppHeader,
-	BurgerMenu,
-	Drawer,
-	DrawerManager,
-	DropdownMenu,
-	MENU_INTERFACE_MESSAGE,
-	MegaMenu,
-	MegaMenuColumn,
-	MegaMenuFeature,
-	MegaMenuLink,
-	MegaMenuPanel,
-	MegaMenuTrigger,
-	MenuItem,
-	MobileMenu,
-	MobileMenuContent,
-	MobileMenuFooter,
-	MobileMenuHeader,
-	PresetDropdownMenu,
-	PresetMegaMenu,
-	SITE_MENU_SAMPLE,
-	SiteMenu,
-	createBurgerMenuState,
-	createDrawerState,
-	createDropdownMenuState,
-	createMegaMenuState,
-	createMenuItemState,
-	siteMenuGroup,
-	siteMenuSearch
-} from '../../modules/interaction/menu';
-export {
 	Carousel,
 	PAGER_INTERFACE_MESSAGE,
 	PageButton,
@@ -1290,6 +1260,36 @@ export {
 	serializeRadialLayoutPolygon,
 	transformMatrixLayoutRows
 } from '../../modules/layout/layout';
+export {
+	AppHeader,
+	BurgerMenu,
+	Drawer,
+	DrawerManager,
+	DropdownMenu,
+	MENU_INTERFACE_MESSAGE,
+	MegaMenu,
+	MegaMenuColumn,
+	MegaMenuFeature,
+	MegaMenuLink,
+	MegaMenuPanel,
+	MegaMenuTrigger,
+	MenuItem,
+	MobileMenu,
+	MobileMenuContent,
+	MobileMenuFooter,
+	MobileMenuHeader,
+	PresetDropdownMenu,
+	PresetMegaMenu,
+	SITE_MENU_SAMPLE,
+	SiteMenu,
+	createBurgerMenuState,
+	createDrawerState,
+	createDropdownMenuState,
+	createMegaMenuState,
+	createMenuItemState,
+	siteMenuGroup,
+	siteMenuSearch
+} from '../../modules/layout/menu';
 export {
 	Activity,
 	BottomSheet,
@@ -2111,10 +2111,6 @@ export type {
 } from '../../modules/interaction/form';
 export type { InputStructuredTextBlock } from '../../modules/interaction/input';
 export type {
-	SiteMenuGroup,
-	SiteMenuItem
-} from '../../modules/interaction/menu';
-export type {
 	AutoCompleteOption,
 	SearchResultItem,
 	SearchSuggestionItem
@@ -2137,6 +2133,10 @@ export type {
 	Preset,
 	RecordSizeMap
 } from '../../modules/layout/layout';
+export type {
+	SiteMenuGroup,
+	SiteMenuItem
+} from '../../modules/layout/menu';
 export type {
 	TokenControlDefinition,
 	TokenControlDefinitionData,
@@ -2986,29 +2986,6 @@ export type {
 	SlotInputWithValidation
 } from '../../modules/interaction/input';
 export type {
-	BehaviorSiteMenu,
-	RecipeAppHeader,
-	RecipeBurgerMenu,
-	RecipeDrawer,
-	RecipeDropdownMenu,
-	RecipeMegaMenu,
-	RecipeMegaMenuColumn,
-	RecipeMegaMenuFeature,
-	RecipeMegaMenuLink,
-	RecipeMegaMenuPanel,
-	RecipeMegaMenuTrigger,
-	RecipeMenuItem,
-	RecipeMobileMenu,
-	RecipeMobileMenuContent,
-	RecipeMobileMenuFooter,
-	RecipeMobileMenuHeader,
-	RecipeSiteMenu,
-	SlotMegaMenuColumn,
-	SlotMegaMenuFeature,
-	SlotMegaMenuLink,
-	SlotMegaMenuSection
-} from '../../modules/interaction/menu';
-export type {
 	RecipeCarousel,
 	RecipePageButton,
 	RecipePageEllipsis,
@@ -3103,6 +3080,29 @@ export type {
 	SlotComposite,
 	SlotDimensionable
 } from '../../modules/layout/layout';
+export type {
+	BehaviorSiteMenu,
+	RecipeAppHeader,
+	RecipeBurgerMenu,
+	RecipeDrawer,
+	RecipeDropdownMenu,
+	RecipeMegaMenu,
+	RecipeMegaMenuColumn,
+	RecipeMegaMenuFeature,
+	RecipeMegaMenuLink,
+	RecipeMegaMenuPanel,
+	RecipeMegaMenuTrigger,
+	RecipeMenuItem,
+	RecipeMobileMenu,
+	RecipeMobileMenuContent,
+	RecipeMobileMenuFooter,
+	RecipeMobileMenuHeader,
+	RecipeSiteMenu,
+	SlotMegaMenuColumn,
+	SlotMegaMenuFeature,
+	SlotMegaMenuLink,
+	SlotMegaMenuSection
+} from '../../modules/layout/menu';
 export type {
 	BehaviorSectionSelect,
 	ContractNavigationAction,

@@ -14,7 +14,7 @@
 	},
 	"layout": {
 		"path": "modules/layout",
-		"domains": ["layout", "navigation"],
+		"domains": ["layout", "navigation", "menu"],
 		"sourceRoot": "."
 	},
 	"interaction": {
@@ -30,7 +30,6 @@
 			"calendar",
 			"file",
 			"search",
-			"menu",
 			"pager",
 			"tab",
 			"dialog"
