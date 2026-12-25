@@ -14,7 +14,7 @@
 	},
 	"layout": {
 		"path": "modules/layout",
-		"domains": ["layout", "navigation", "menu", "hero", "section", "landing"],
+		"domains": ["layout", "navigation", "menu", "hero", "section", "landing", "container", "header"],
 		"sourceRoot": "."
 	},
 	"interaction": {

@@ -788,7 +788,6 @@ export {
 } from '../../modules/information/list';
 export {
 	Alert,
-	CountBadge,
 	Counter,
 	ErrorMessage,
 	NOTIFICATION_ALERT_MESSAGE,
@@ -1206,6 +1205,25 @@ export {
 	ZoomControls
 } from '../../modules/interaction/toolbar';
 export {
+	AspectRatio,
+	CenteredLayout,
+	Container,
+	ContainerQuery,
+	Grid,
+	GridManager,
+	OverlayLayout,
+	SplitLayout,
+	Stack
+} from '../../modules/layout/container';
+export {
+	HEADER_NAV_BAR_MESSAGE,
+	HEADER_PAGE_HEADER_MESSAGE,
+	HEADER_SITE_NAVIGATION_DRAWER_MESSAGE,
+	NavBar,
+	PageHeader,
+	SiteNavigationDrawer
+} from '../../modules/layout/header';
+export {
 	HERO_BANNER_MESSAGE,
 	HeroBanner,
 	HeroSection
@@ -1215,38 +1233,23 @@ export {
 	Wbd
 } from '../../modules/layout/landing';
 export {
-	AspectRatio,
 	Background,
 	Border,
 	CanvasLayout,
 	CardsLayout,
-	CenteredLayout,
 	ClassNamesManager,
-	Container,
-	ContainerQuery,
 	Divider,
 	FlowLayout,
 	FrameworkBlock,
 	GraphLayout,
-	Grid,
-	GridManager,
-	LAYOUT_NAV_BAR_MESSAGE,
-	LAYOUT_PAGE_HEADER_MESSAGE,
-	LAYOUT_SITE_NAVIGATION_DRAWER_MESSAGE,
 	MatrixLayout,
-	NavBar,
 	ObjectManagerBackground,
 	ObjectManagerGesture,
-	OverlayLayout,
-	PageHeader,
 	PageShell,
 	PyramidLayout,
 	RadialLayout,
 	SIDEBAR_COLLAPSED_WIDTH,
 	ScaleLayout,
-	SiteNavigationDrawer,
-	SplitLayout,
-	Stack,
 	TimelineLayout,
 	countScaleLayoutSummary,
 	resolveGraphLayoutLevels,
@@ -2122,6 +2125,7 @@ export type {
 	SearchSuggestionItem
 } from '../../modules/interaction/search';
 export type { ToggleGroupItemStateProps } from '../../modules/interaction/tab';
+export type { NavBarLink } from '../../modules/layout/header';
 export type {
 	LandingNav,
 	LandingSection
@@ -2135,7 +2139,6 @@ export type {
 	LayoutFrameworkLink,
 	LayoutFrameworkScore,
 	LayoutTimelineItem,
-	NavBarLink,
 	Preset,
 	RecordSizeMap
 } from '../../modules/layout/layout';
@@ -2709,7 +2712,6 @@ export type {
 } from '../../modules/information/list';
 export type {
 	RecipeAlert,
-	RecipeCountBadge,
 	RecipeCounter,
 	RecipeErrorMessage,
 	RecipeNotificationBadge,
@@ -3036,6 +3038,21 @@ export type {
 	RecipeZoomControls
 } from '../../modules/interaction/toolbar';
 export type {
+	RecipeAspectRatio,
+	RecipeCenteredLayout,
+	RecipeContainer,
+	RecipeContainerQuery,
+	RecipeGrid,
+	RecipeOverlayLayout,
+	RecipeSplitLayout,
+	RecipeStack
+} from '../../modules/layout/container';
+export type {
+	RecipeNavBar,
+	RecipePageHeader,
+	RecipeSiteNavigationDrawer
+} from '../../modules/layout/header';
+export type {
 	RecipeHeroBanner,
 	RecipeHeroSection
 } from '../../modules/layout/hero';
@@ -3057,30 +3074,19 @@ export type {
 	DragContract,
 	GestureContract,
 	LayoutHTMLAttributes,
-	RecipeAspectRatio,
 	RecipeBackground,
 	RecipeBorder,
 	RecipeCanvasLayout,
 	RecipeCardsLayout,
-	RecipeCenteredLayout,
-	RecipeContainer,
-	RecipeContainerQuery,
 	RecipeDivider,
 	RecipeFlowLayout,
 	RecipeFrameworkBlock,
 	RecipeGraphLayout,
-	RecipeGrid,
 	RecipeMatrixLayout,
-	RecipeNavBar,
-	RecipeOverlayLayout,
-	RecipePageHeader,
 	RecipePageShell,
 	RecipePyramidLayout,
 	RecipeRadialLayout,
 	RecipeScaleLayout,
-	RecipeSiteNavigationDrawer,
-	RecipeSplitLayout,
-	RecipeStack,
 	RecipeTimelineLayout,
 	SlotBadge,
 	SlotComposite,

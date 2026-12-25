@@ -121,7 +121,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | Module        | Path                    | Visibility | Domains                                                                 |
 | ------------- | ----------------------- | ---------- | ----------------------------------------------------------------------- |
 | design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token        |
-| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing                        |
+| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header                        |
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog |
 | information   | `modules/information`   | public     | list, tree, table, chart, image, audio, video, notification             |
 | architecture  | `modules/architecture`  | public     | graph, erd, idef, workspace, canvas, webgl                              |
