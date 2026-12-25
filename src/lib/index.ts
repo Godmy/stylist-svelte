@@ -1206,33 +1206,33 @@ export {
 	ZoomControls
 } from '../../modules/interaction/toolbar';
 export {
+	HERO_BANNER_MESSAGE,
+	HeroBanner,
+	HeroSection
+} from '../../modules/layout/hero';
+export {
+	AbstractLanding,
+	Wbd
+} from '../../modules/layout/landing';
+export {
 	AspectRatio,
 	Background,
 	Border,
 	CanvasLayout,
 	CardsLayout,
-	CardsSection,
 	CenteredLayout,
 	ClassNamesManager,
-	ComparisonSection,
 	Container,
 	ContainerQuery,
-	DefinitionSection,
 	Divider,
-	FeatureItems,
 	FlowLayout,
 	FrameworkBlock,
 	GraphLayout,
 	Grid,
 	GridManager,
-	HeroBanner,
-	HeroSection,
-	LAYOUT_HERO_BANNER_MESSAGE,
 	LAYOUT_NAV_BAR_MESSAGE,
 	LAYOUT_PAGE_HEADER_MESSAGE,
 	LAYOUT_SITE_NAVIGATION_DRAWER_MESSAGE,
-	Landing,
-	LandingTemplate,
 	MatrixLayout,
 	NavBar,
 	ObjectManagerBackground,
@@ -1242,15 +1242,11 @@ export {
 	PageShell,
 	PyramidLayout,
 	RadialLayout,
-	ResultSection,
 	SIDEBAR_COLLAPSED_WIDTH,
 	ScaleLayout,
-	SectionHeading,
 	SiteNavigationDrawer,
 	SplitLayout,
 	Stack,
-	StepList,
-	StepsSection,
 	TimelineLayout,
 	countScaleLayoutSummary,
 	resolveGraphLayoutLevels,
@@ -1312,6 +1308,16 @@ export {
 	resolveNavigationGraphLayout,
 	resolveNavigationHref
 } from '../../modules/layout/navigation';
+export {
+	CardsSection,
+	ComparisonSection,
+	DefinitionSection,
+	FeatureItems,
+	ResultSection,
+	SectionHeading,
+	StepList,
+	StepsSection
+} from '../../modules/layout/section';
 export {
 	CardClose,
 	CardOpen,
@@ -2117,13 +2123,13 @@ export type {
 } from '../../modules/interaction/search';
 export type { ToggleGroupItemStateProps } from '../../modules/interaction/tab';
 export type {
+	LandingNav,
+	LandingSection
+} from '../../modules/layout/landing';
+export type {
 	AnyProperty,
 	ClassValue,
 	GraphPortSizeMapDimensions,
-	LandingCard,
-	LandingNav,
-	LandingSection,
-	LandingStep,
 	LayoutFrameworkBlock,
 	LayoutFrameworkCard,
 	LayoutFrameworkLink,
@@ -2137,6 +2143,10 @@ export type {
 	SiteMenuGroup,
 	SiteMenuItem
 } from '../../modules/layout/menu';
+export type {
+	SectionCard,
+	SectionStep
+} from '../../modules/layout/section';
 export type {
 	TokenControlDefinition,
 	TokenControlDefinitionData,
@@ -3026,6 +3036,14 @@ export type {
 	RecipeZoomControls
 } from '../../modules/interaction/toolbar';
 export type {
+	RecipeHeroBanner,
+	RecipeHeroSection
+} from '../../modules/layout/hero';
+export type {
+	RecipeAbstractLanding,
+	RecipeWbd
+} from '../../modules/layout/landing';
+export type {
 	BehaviorClickable,
 	BehaviorComponentState,
 	BehaviorDraggable,
@@ -3044,22 +3062,14 @@ export type {
 	RecipeBorder,
 	RecipeCanvasLayout,
 	RecipeCardsLayout,
-	RecipeCardsSection,
 	RecipeCenteredLayout,
-	RecipeComparisonSection,
 	RecipeContainer,
 	RecipeContainerQuery,
-	RecipeDefinitionSection,
 	RecipeDivider,
-	RecipeFeatureItems,
 	RecipeFlowLayout,
 	RecipeFrameworkBlock,
 	RecipeGraphLayout,
 	RecipeGrid,
-	RecipeHeroBanner,
-	RecipeHeroSection,
-	RecipeLanding,
-	RecipeLandingTemplate,
 	RecipeMatrixLayout,
 	RecipeNavBar,
 	RecipeOverlayLayout,
@@ -3067,14 +3077,10 @@ export type {
 	RecipePageShell,
 	RecipePyramidLayout,
 	RecipeRadialLayout,
-	RecipeResultSection,
 	RecipeScaleLayout,
-	RecipeSectionHeading,
 	RecipeSiteNavigationDrawer,
 	RecipeSplitLayout,
 	RecipeStack,
-	RecipeStepList,
-	RecipeStepsSection,
 	RecipeTimelineLayout,
 	SlotBadge,
 	SlotComposite,
@@ -3126,6 +3132,16 @@ export type {
 	RecipeTopAppBar,
 	RecipeWorkspaceMenu
 } from '../../modules/layout/navigation';
+export type {
+	RecipeCardsSection,
+	RecipeComparisonSection,
+	RecipeDefinitionSection,
+	RecipeFeatureItems,
+	RecipeResultSection,
+	RecipeSectionHeading,
+	RecipeStepList,
+	RecipeStepsSection
+} from '../../modules/layout/section';
 export type {
 	RecipeCardClose,
 	RecipeCardOpen,

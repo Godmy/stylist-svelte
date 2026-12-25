@@ -14,7 +14,7 @@
 	},
 	"layout": {
 		"path": "modules/layout",
-		"domains": ["layout", "navigation", "menu"],
+		"domains": ["layout", "navigation", "menu", "hero", "section", "landing"],
 		"sourceRoot": "."
 	},
 	"interaction": {
@@ -61,7 +61,7 @@
 	"customer": {
 		"path": "modules/customer",
 		"private": true,
-		"domains": ["chat", "user", "social", "landing"],
+		"domains": ["chat", "user", "social"],
 		"sourceRoot": "."
 	},
 	"auth": {

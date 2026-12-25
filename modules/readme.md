@@ -5,11 +5,11 @@
 | Owner                  | Physical path                    | Domains                                                                                                                                                                  |
 | ---------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | design-system          | `modules/design-system`          | theme, typography, localization, svg, mathml, html, design-token                                                                                                         |
-| layout                 | `modules/layout`                 | layout, navigation, menu                                                                                                                                                 |
+| layout                 | `modules/layout`                 | layout, navigation, menu, hero, section, landing                                                                                                                         |
 | interaction            | `modules/interaction`            | animation, button, control, input, form, calendar, file, search, dialog                                                                                                  |
 | information            | `modules/information`            | list, tree, table, chart, image, audio, video, notification                                                                                                              |
 | business (private)     | `modules/business`               | Nested repository container                                                                                                                                              |
-| customer (private)     | `modules/customer`               | chat, ai, user, social, landing (+ nested auth)                                                                                                                          |
+| customer (private)     | `modules/customer`               | chat, ai, user, social (+ nested auth)                                                                                                                                   |
 | auth (private)         | `modules/customer/auth`          | auth                                                                                                                                                                     |
 | architecture           | `modules/architecture`           | graph, erd, idef, workspace, canvas, webgl                                                                                                                               |
 | science                | `modules/science`                | chemistry, marketing, brand-management, copywriting, storytelling, content-management, sales-funnels, media-planning, semiotics, visual-design, ux, education, analytics |
@@ -32,7 +32,7 @@ Business groups nested Git submodules `wbd`, `travel`, `booking`, `admin`, `span
 
 Nested repositories retain their own registry keys. Module selection uses these keys, for example `travel` or `geo`; the `business` container has no direct domains.
 
-Customer owns chat/ai/user/social/landing and embeds the `auth` repository
+Customer owns chat/ai/user/social and embeds the `auth` repository
 (`stylist-svelte-auth`), registered in customer's `.gitmodules`. Auth has its
 own registry key with `domainRoot: true` and remains private in module selection.
 Management owns management/portfolio. These and global remain private, as do all business children.
