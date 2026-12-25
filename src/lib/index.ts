@@ -1727,6 +1727,11 @@ export {
 	countTypeScale
 } from '../../modules/science/visual-design';
 export {
+	AxisX,
+	AxisY,
+	AxisZ
+} from '../../modules/visualization/axis';
+export {
 	AnalyticsChart,
 	BAR_CHART_COLOR_SCHEME,
 	BarChart,
@@ -1741,29 +1746,17 @@ export {
 	CHART_SCATTER_PLOT_MESSAGE,
 	CanvasChart,
 	Chart,
-	ChartAxisX,
-	ChartAxisY,
-	ChartAxisZ,
-	ChartBackground,
 	ChartCanvas,
-	ChartLegend,
-	ChartLegendBand,
-	ChartLegendBar,
-	ChartName,
-	ChartPolyline,
 	DEFAULT_CANVAS_CHART_PADDING,
 	ExchangeOracleForecast,
 	ExpertAgreementRadar,
 	LINE_CHART_COLOR_SCHEME,
-	LegendItem,
 	LineChart,
 	ManagerAnalyticsChart,
 	ManagerBarChart,
 	ManagerCanvasChart,
 	ManagerChart,
 	ManagerChartCanvas,
-	ManagerChartLegendBand,
-	ManagerChartLegendBar,
 	ManagerExchangeOracleForecast,
 	ManagerExpertAgreementRadar,
 	ManagerLineChart,
@@ -1843,6 +1836,14 @@ export {
 	countScaleLayoutSummary
 } from '../../modules/visualization/indicator';
 export {
+	Legend,
+	LegendBand,
+	LegendBar,
+	LegendItem,
+	ManagerLegendBand,
+	ManagerLegendBar
+} from '../../modules/visualization/legend';
+export {
 	CHART_RISK_IMPACT_MAP_MESSAGE,
 	ManagerRiskImpactMap,
 	RiskImpactMap
@@ -1858,6 +1859,17 @@ export {
 	MatrixLayout,
 	transformMatrixLayoutRows
 } from '../../modules/visualization/matrix';
+export {
+	Caption,
+	PlotBackground,
+	Polyline
+} from '../../modules/visualization/primitive';
+export {
+	createLinearTicks,
+	resolveLinearPosition,
+	resolvePointExtent,
+	resolvePolarPoint
+} from '../../modules/visualization/scale';
 export {
 	CHART_CRITICAL_PATH_TIMELINE_MESSAGE,
 	CriticalPathTimeline,
@@ -3247,16 +3259,19 @@ export type {
 	RecipeVisualHierarchyAudit
 } from '../../modules/science/visual-design';
 export type {
+	BehaviorAxis,
+	RecipeAxisX,
+	RecipeAxisY,
+	RecipeAxisZ,
+	SlotAxis
+} from '../../modules/visualization/axis';
+export type {
 	AnalyticsChartBarPoint,
 	AnalyticsChartDataPoint,
-	BehaviorChartAxis,
 	BehaviorChartColorable,
-	BehaviorLegendable,
 	BehaviorPointClickable,
 	BehaviorTooltipable,
 	CanvasChartPadding,
-	ChartFunctionPoint,
-	ChartLegendItem,
 	ChartSeries,
 	IChartDataPoint,
 	InformationPieChartSegment,
@@ -3268,27 +3283,16 @@ export type {
 	RecipeBarChart,
 	RecipeCanvasChart,
 	RecipeChart,
-	RecipeChartAxisX,
-	RecipeChartAxisY,
-	RecipeChartAxisZ,
-	RecipeChartBackground,
 	RecipeChartCanvas,
-	RecipeChartLegend,
-	RecipeChartLegendBand,
-	RecipeChartLegendBar,
-	RecipeChartName,
-	RecipeChartPolyline,
 	RecipeExchangeOracleForecast,
 	RecipeExpertAgreementRadar,
-	RecipeLegendItem,
 	RecipeLineChart,
 	RecipeOutlierConstellation,
 	RecipePieChart,
 	RecipeRangeBarsChart,
 	RecipeScatterPlot,
 	RecipeVerticalBarsChart,
-	ScatterPlotDataPoint,
-	SlotChartAxis
+	ScatterPlotDataPoint
 } from '../../modules/visualization/chart';
 export type {
 	RecipeFlowLayout,
@@ -3348,6 +3352,14 @@ export type {
 	RecipeMetricBarsCard,
 	RecipeScaleLayout
 } from '../../modules/visualization/indicator';
+export type {
+	BehaviorLegendable,
+	RecipeLegend,
+	RecipeLegendBand,
+	RecipeLegendBar,
+	RecipeLegendItem,
+	SlotLegendItem
+} from '../../modules/visualization/legend';
 export type { RecipeRiskImpactMap } from '../../modules/visualization/map';
 export type {
 	IHeatmapCell,
@@ -3355,6 +3367,12 @@ export type {
 	RecipeHeatmap,
 	RecipeMatrixLayout
 } from '../../modules/visualization/matrix';
+export type {
+	RecipeCaption,
+	RecipePlotBackground,
+	RecipePolyline,
+	SlotPoint
+} from '../../modules/visualization/primitive';
 export type {
 	RecipeCriticalPathTimeline,
 	RecipeTimelineLayout

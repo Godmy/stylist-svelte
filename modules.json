@@ -1,20 +1,21 @@
 {
 	"design-system": {
 		"path": "modules/design-system",
-		"domains": [
-			"theme",
-			"typography",
-			"localization",
-			"svg",
-			"mathml",
-			"html",
-			"design-token"
-		],
+		"domains": ["theme", "typography", "localization", "svg", "mathml", "html", "design-token"],
 		"sourceRoot": "."
 	},
 	"layout": {
 		"path": "modules/layout",
-		"domains": ["layout", "navigation", "menu", "hero", "section", "landing", "container", "header"],
+		"domains": [
+			"layout",
+			"navigation",
+			"menu",
+			"hero",
+			"section",
+			"landing",
+			"container",
+			"header"
+		],
 		"sourceRoot": "."
 	},
 	"interaction": {
@@ -53,7 +54,20 @@
 	},
 	"visualization": {
 		"path": "modules/visualization",
-		"domains": ["chart", "graph", "diagram", "map", "timeline", "hierarchy", "matrix", "indicator"],
+		"domains": [
+			"primitive",
+			"axis",
+			"scale",
+			"legend",
+			"chart",
+			"graph",
+			"diagram",
+			"map",
+			"timeline",
+			"hierarchy",
+			"matrix",
+			"indicator"
+		],
 		"sourceRoot": "."
 	},
 	"business": {
@@ -184,7 +198,16 @@
 	"management": {
 		"path": "modules/management",
 		"private": true,
-		"domains": ["portfolio", "scrum", "kanban", "okr", "relevance-tree", "skalar", "sputnik", "planning"],
+		"domains": [
+			"portfolio",
+			"scrum",
+			"kanban",
+			"okr",
+			"relevance-tree",
+			"skalar",
+			"sputnik",
+			"planning"
+		],
 		"sourceRoot": "."
 	},
 	"task-processor": {

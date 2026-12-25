@@ -124,7 +124,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header                        |
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog |
 | information   | `modules/information`   | public     | list, tree, table, image, audio, video, notification             |
-| visualization | `modules/visualization` | public     | chart, graph, diagram, map, timeline, hierarchy, matrix, indicator |
+| visualization | `modules/visualization` | public     | primitive, axis, scale, legend, chart, graph, diagram, map, timeline, hierarchy, matrix, indicator |
 | architecture  | `modules/architecture`  | public     | erd, idef, workspace, canvas, webgl                              |
 | sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                      |
 | customer      | `modules/customer`      | private    | chat, ai, user, social (+ nested `auth`)                                |
