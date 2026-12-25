@@ -1057,7 +1057,6 @@ export {
 	withTime
 } from '../../modules/interaction/calendar';
 export {
-	AccessibilityToolbar,
 	ActionSegmentedControl,
 	AutocompleteDropdown,
 	CONTROL_INTERFACE_MESSAGE,
@@ -1065,9 +1064,7 @@ export {
 	Chip,
 	Combobox,
 	ControlManager,
-	IconToolbar,
 	MultiSelect,
-	PresetAccessibilityToolbar,
 	PresetCombobox,
 	PresetMultiSelect,
 	PresetSelector,
@@ -1076,7 +1073,6 @@ export {
 	RangeSlider,
 	SELECTION_MODE,
 	Selector,
-	ShortcutsPanel,
 	SliderWithInput,
 	Stepper,
 	Switch,
@@ -1087,7 +1083,6 @@ export {
 	Tick,
 	ToggleGroupItem,
 	ToggleGroupRoot,
-	ZoomControls,
 	ZoomManager
 } from '../../modules/interaction/control';
 export {
@@ -1307,6 +1302,13 @@ export {
 	SearchToggle,
 	createAsyncSearchState
 } from '../../modules/interaction/search';
+export { ShortcutsPanel } from '../../modules/interaction/settings';
+export {
+	AccessibilityToolbar,
+	IconToolbar,
+	PresetAccessibilityToolbar,
+	ZoomControls
+} from '../../modules/interaction/toolbar';
 export {
 	CardClose,
 	CardOpen,
@@ -2898,21 +2900,18 @@ export type {
 } from '../../modules/interaction/calendar';
 export type {
 	BehaviorSelectable,
-	RecipeAccessibilityToolbar,
 	RecipeActionSegmentedControl,
 	RecipeAutocompleteDropdown,
 	RecipeCheckbox,
 	RecipeChip,
 	RecipeCombobox,
 	RecipeFocusState,
-	RecipeIconToolbar,
 	RecipeMultiSelect,
 	RecipeRadio,
 	RecipeRangeInput,
 	RecipeRangeSlider,
 	RecipeSelectionState,
 	RecipeSelector,
-	RecipeShortcutsPanel,
 	RecipeSliderWithInput,
 	RecipeStepper,
 	RecipeSwitch,
@@ -2920,7 +2919,6 @@ export type {
 	RecipeTick,
 	RecipeToggleGroupItem,
 	RecipeToggleGroupRoot,
-	RecipeZoomControls,
 	SlotAutocompleteDropdownOption,
 	SlotComboboxItem,
 	SlotComboboxStyleClasses,
@@ -3116,6 +3114,12 @@ export type {
 	RecipeSearchToggle,
 	SlotSearchSkin
 } from '../../modules/interaction/search';
+export type { RecipeShortcutsPanel } from '../../modules/interaction/settings';
+export type {
+	RecipeAccessibilityToolbar,
+	RecipeIconToolbar,
+	RecipeZoomControls
+} from '../../modules/interaction/toolbar';
 export type {
 	RecipeCardClose,
 	RecipeCardOpen,
