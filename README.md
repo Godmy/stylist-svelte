@@ -123,8 +123,9 @@ the sandbox landing and its **How it works** page explain them with examples.
 | design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token        |
 | layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header                        |
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog |
-| information   | `modules/information`   | public     | list, tree, table, chart, image, audio, video, notification             |
-| architecture  | `modules/architecture`  | public     | graph, erd, idef, workspace, canvas, webgl                              |
+| information   | `modules/information`   | public     | list, tree, table, image, audio, video, notification             |
+| visualization | `modules/visualization` | public     | chart, graph, diagram, map, timeline, hierarchy, matrix, indicator |
+| architecture  | `modules/architecture`  | public     | erd, idef, workspace, canvas, webgl                              |
 | sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                      |
 | customer      | `modules/customer`      | private    | chat, ai, user, social (+ nested `auth`)                                |
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                               |
@@ -178,7 +179,7 @@ git clone https://github.com/Godmy/stylist-svelte.git
 cd stylist-svelte
 git submodule update --init --recursive \
   modules/design-system modules/interaction modules/information \
-  modules/architecture modules/sandbox
+  modules/visualization modules/architecture modules/sandbox
 node scripts/prepare-module-sources.mjs --public   # validate physical domains
 cp standalone/yarn.lock yarn.lock                  # only in a standalone clone
 yarn install --immutable

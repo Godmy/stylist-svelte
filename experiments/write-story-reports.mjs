@@ -13,7 +13,7 @@ const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 const modulesDir = join(root, 'modules');
 const outDir = join(root, 'docs/reports/story-migration');
 const LEVELS = ['atom', 'molecule', 'organism', 'template', 'page'];
-const PUBLIC = ['architecture', 'design-system', 'information', 'interaction', 'layout', 'sandbox'];
+const PUBLIC = ['architecture', 'design-system', 'information', 'interaction', 'layout', 'sandbox', 'visualization'];
 const PRIVATE = ['business', 'customer', 'global', 'management', 'prototype'];
 
 function* walk(dir) {

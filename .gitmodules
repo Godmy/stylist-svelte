@@ -57,3 +57,6 @@ update = none
 [submodule "modules/science"]
 	path = modules/science
 	url = https://github.com/Godmy/stylist-svelte-science.git
+[submodule "modules/visualization"]
+	path = modules/visualization
+	url = https://github.com/Godmy/stylist-svelte-visualization.git

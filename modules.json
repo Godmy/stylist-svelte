@@ -42,7 +42,6 @@
 			"list",
 			"tree",
 			"table",
-			"chart",
 			"image",
 			"audio",
 			"video",
@@ -50,6 +49,11 @@
 			"content",
 			"dashboard"
 		],
+		"sourceRoot": "."
+	},
+	"visualization": {
+		"path": "modules/visualization",
+		"domains": ["chart", "graph", "diagram", "map", "timeline", "hierarchy", "matrix", "indicator"],
 		"sourceRoot": "."
 	},
 	"business": {
@@ -72,7 +76,7 @@
 	},
 	"architecture": {
 		"path": "modules/architecture",
-		"domains": ["graph", "erd", "idef", "workspace", "canvas", "webgl"],
+		"domains": ["erd", "idef", "workspace", "canvas", "webgl"],
 		"sourceRoot": "."
 	},
 	"science": {
