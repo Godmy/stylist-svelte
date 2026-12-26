@@ -828,21 +828,22 @@ export {
 } from '../../modules/interaction/animation';
 export {
 	AnimatedButton,
-	ArrowButton,
 	BUTTON_INTERFACE_MESSAGE,
 	Button,
 	ButtonComposed,
 	CONTROL_BUTTON_ICON,
 	CloseButton,
 	CopyButton,
-	FillButton,
+	FloatingActionButton,
 	FollowButton,
-	GlowButton,
 	IconButton,
 	MorphButton,
+	PageButton,
+	SUBMIT_BUTTON_MESSAGE,
 	SelectionButton,
 	ShineButton,
 	SplitButton,
+	SubmitButton,
 	TOKEN_BUTTON_LOADER_CLASSES,
 	ToolButton,
 	WhatsappButton,
@@ -1054,12 +1055,9 @@ export {
 export {
 	Carousel,
 	PAGER_INTERFACE_MESSAGE,
-	PageButton,
 	PageEllipsis,
 	Pagination,
-	PresetPageButton,
 	createCarouselState,
-	createPageButtonState,
 	createPageEllipsisState,
 	createPaginationState
 } from '../../modules/interaction/pager';
@@ -1177,7 +1175,6 @@ export {
 export {
 	Activity,
 	BottomSheet,
-	FloatingActionButton,
 	Fragment,
 	NAVIGATION_INTERFACE_MESSAGE,
 	NavigationComposite,
@@ -2837,7 +2834,6 @@ export type {
 export type {
 	ButtonPreset,
 	RecipeAnimatedButton,
-	RecipeArrowButton,
 	RecipeButton,
 	RecipeButtonComposed,
 	RecipeButtonElement,
@@ -2845,14 +2841,15 @@ export type {
 	RecipeClickable,
 	RecipeCloseButton,
 	RecipeCopyButton,
-	RecipeFillButton,
+	RecipeFloatingActionButton,
 	RecipeFollowButton,
-	RecipeGlowButton,
 	RecipeIconButton,
 	RecipeMorphButton,
+	RecipePageButton,
 	RecipeSelectionButton,
 	RecipeShineButton,
 	RecipeSplitButton,
+	RecipeSubmitButton,
 	RecipeToolButton,
 	RecipeWhatsappButton,
 	SlotButtonAttributesBase,
@@ -3025,7 +3022,6 @@ export type {
 } from '../../modules/interaction/input';
 export type {
 	RecipeCarousel,
-	RecipePageButton,
 	RecipePageEllipsis,
 	RecipePagination
 } from '../../modules/interaction/pager';
@@ -3147,7 +3143,6 @@ export type {
 	NavItem,
 	RecipeActivity,
 	RecipeBottomSheet,
-	RecipeFloatingActionButton,
 	RecipeFragment,
 	RecipeNavigationDrawer,
 	RecipeNavigationGraph,
