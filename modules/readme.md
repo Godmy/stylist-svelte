@@ -4,7 +4,7 @@
 
 | Owner                  | Physical path                   | Domains                                                                                                                                                                  |
 | ---------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| design-system          | `modules/design-system`         | theme, typography, localization, svg, mathml, html, design-token                                                                                                         |
+| design-system          | `modules/design-system`         | theme, typography, localization, svg, mathml, html, design-token, color                                                                                                  |
 | layout                 | `modules/layout`                | layout, navigation, menu, hero, section, landing, container, header                                                                                                      |
 | interaction            | `modules/interaction`           | animation, button, control, input, form, calendar, file, search, dialog                                                                                                  |
 | information            | `modules/information`           | list, tree, table, compare, image, audio, video, notification, content, dashboard                                                                                        |

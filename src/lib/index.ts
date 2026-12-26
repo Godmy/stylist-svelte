@@ -168,6 +168,45 @@ export {
 	WorkspaceToolbar
 } from '../../modules/architecture/workspace';
 export {
+	COLOR_CIRCLE_MESSAGE,
+	COLOR_HATCH_PATH,
+	COLOR_KEY_ASSOCIATION,
+	COLOR_KEY_TABLE_MESSAGE,
+	COLOR_MIX_MESSAGE,
+	COLOR_SCALE,
+	COLOR_SCALE_MESSAGE,
+	COLOR_SCALE_VIEW_MESSAGE,
+	COLOR_SIGN_PATH,
+	COLOR_SPECTRUM_BAND_MESSAGE,
+	ColorCircle,
+	ColorHatch,
+	ColorKeyTable,
+	ColorMixAdditive,
+	ColorMixFigure,
+	ColorMixSubtractive,
+	ColorScale,
+	ColorSign,
+	SpectrumBand,
+	TOKEN_COLOR_KEY,
+	TOKEN_COLOR_KEY_AUTHOR,
+	TOKEN_COLOR_SCALE_ACHROMATIC,
+	TOKEN_COLOR_SCALE_LAYER,
+	TOKEN_COLOR_SCALE_STEP,
+	TOKEN_SPECTRUM_MARK,
+	createColorMixture,
+	createColorRingSegment,
+	createSpectrumGradient,
+	mergeColorAdditive,
+	mergeColorSubtractive,
+	resolveColorComplement,
+	resolveColorContrast,
+	transformHexToRgb,
+	transformLinearToSrgb,
+	transformRgbToHex,
+	transformSrgbToLinear,
+	transformWavelengthToHex
+} from '../../modules/design-system/color';
+export {
 	CENTERED_LAYOUT_AXIS,
 	COLORS_SCALES_AMBER,
 	COLORS_SCALES_BLUE,
@@ -2013,6 +2052,17 @@ export type {
 	TokenTrajectory
 } from '../../modules/architecture/workspace';
 export type {
+	ColorKey,
+	ColorKeyAuthor,
+	ColorMixture,
+	ColorRgb,
+	ColorScaleAchromatic,
+	ColorScaleEntry,
+	ColorScaleLayer,
+	ColorScaleStep,
+	ColorTriple
+} from '../../modules/design-system/color';
+export type {
 	CenteredLayoutAxis,
 	ContainerQueryType,
 	DesignTokenUsage,
@@ -2466,6 +2516,17 @@ export type {
 	SlotNodeConnection,
 	SlotWorkspaceNode
 } from '../../modules/architecture/workspace';
+export type {
+	RecipeColorCircle,
+	RecipeColorHatch,
+	RecipeColorKeyTable,
+	RecipeColorMixAdditive,
+	RecipeColorMixFigure,
+	RecipeColorMixSubtractive,
+	RecipeColorScale,
+	RecipeColorSign,
+	RecipeSpectrumBand
+} from '../../modules/design-system/color';
 export type { ContractDesignTokenStyleRule } from '../../modules/design-system/design-token';
 export type {
 	ContractHtmlComponent,

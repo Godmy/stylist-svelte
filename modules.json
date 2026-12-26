@@ -1,7 +1,7 @@
 {
 	"design-system": {
 		"path": "modules/design-system",
-		"domains": ["theme", "typography", "localization", "svg", "mathml", "html", "design-token"],
+		"domains": ["theme", "typography", "localization", "svg", "mathml", "html", "design-token", "color"],
 		"sourceRoot": "."
 	},
 	"layout": {
