@@ -9,7 +9,7 @@
 | interaction            | `modules/interaction`           | animation, button, control, input, form, calendar, file, search, dialog                                                                                                  |
 | information            | `modules/information`           | list, tree, table, compare, image, audio, video, notification, content, dashboard                                                                                        |
 | business (private)     | `modules/business`              | Nested repository container                                                                                                                                              |
-| customer (private)     | `modules/customer`              | avatar, account, profile, rating, review, comment, chat, user, social (+ nested auth)                                                                                    |
+| customer (private)     | `modules/customer`              | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested auth)                                                                           |
 | auth (private)         | `modules/customer/auth`         | auth                                                                                                                                                                     |
 | visualization          | `modules/visualization`         | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator                                                   |
 | architecture           | `modules/architecture`          | erd, database, dictionary, idef, workspace, canvas, webgl                                                                                                                |
@@ -33,7 +33,7 @@ Business groups nested Git submodules `wbd`, `travel`, `booking`, `admin`, `span
 
 Nested repositories retain their own registry keys. Module selection uses these keys, for example `travel` or `geo`; the `business` container has no direct domains.
 
-Customer owns avatar/account/profile/rating/review/comment/chat/user/social and embeds the `auth` repository
+Customer owns avatar/account/profile/rating/review/comment/message/chat/user/social and embeds the `auth` repository
 (`stylist-svelte-auth`), registered in customer's `.gitmodules`. Auth has its
 own registry key with `domainRoot: true` and remains private in module selection.
 Management owns management/portfolio. These and global remain private, as do all business children.

@@ -96,6 +96,7 @@
 		"!dist/review/**",
 		"!dist/comment/**",
 		"!dist/user/**",
+		"!dist/message/**",
 		"!dist/chat/**",
 		"!dist/ai/**",
 		"!dist/tea-commerce/**",

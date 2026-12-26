@@ -90,6 +90,7 @@
 			"rating",
 			"review",
 			"comment",
+			"message",
 			"chat",
 			"user",
 			"social"
