@@ -1065,6 +1065,7 @@ export {
 } from '../../modules/interaction/pager';
 export {
 	AutoComplete,
+	DomainSearch,
 	ObjectManagerSearchBar,
 	SEARCH_ICON_NAME,
 	SEARCH_INTERFACE_MESSAGE,
@@ -2192,6 +2193,7 @@ export type {
 export type { InputStructuredTextBlock } from '../../modules/interaction/input';
 export type {
 	AutoCompleteOption,
+	DomainSearchEntry,
 	SearchResultItem,
 	SearchSuggestionItem
 } from '../../modules/interaction/search';
@@ -3030,6 +3032,7 @@ export type {
 export type {
 	ContractAsyncSearch,
 	RecipeAutoComplete,
+	RecipeDomainSearch,
 	RecipeSearchBar,
 	RecipeSearchField,
 	RecipeSearchForm,
