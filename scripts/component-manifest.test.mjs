@@ -46,7 +46,12 @@ const { expandComponentTree } = await import(dataUrl(decoderSource));
 const decoderUrl = dataUrl(decoderSource);
 const descriptorSource = compile(
 	await readFile(new URL('function/resolve/component-descriptor/index.ts', root), 'utf8')
-).replace('$stylist/domain/function/transform/expand-component-tree', decoderUrl);
+)
+	.replace('$stylist/domain/function/transform/expand-component-tree', decoderUrl)
+	.replace(
+		'$stylist/domain/data/json/domain-component-import-diagnostics/index.json',
+		dataUrl('export default { rows: [] };')
+	);
 const descriptorUrl = dataUrl(descriptorSource);
 const { resolveComponentDescriptor } = await import(descriptorUrl);
 const countSource = compile(
