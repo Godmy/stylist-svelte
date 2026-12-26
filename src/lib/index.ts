@@ -736,7 +736,6 @@ export {
 	DataTableShell,
 	FilterBar,
 	FilterPills,
-	FilterText,
 	ObjectManagerTable,
 	ObjectManagerTableControls,
 	PresetCellHeader,
@@ -746,7 +745,6 @@ export {
 	TABLE_COLUMN_MANAGER_MESSAGE,
 	TABLE_DATA_TABLE_MESSAGE,
 	TABLE_DATA_TABLE_SHELL_MESSAGE,
-	TABLE_FILTER_TEXT_MESSAGE,
 	TABLE_ROW_EXPANDABLE_MESSAGE,
 	TOKEN_SORT_DIRECTION,
 	Table,
@@ -1078,7 +1076,8 @@ export {
 	SearchResults,
 	SearchSuggestion,
 	SearchToggle,
-	createAsyncSearchState
+	createAsyncSearchState,
+	matchesSearchQuery
 } from '../../modules/interaction/search';
 export { ShortcutsPanel } from '../../modules/interaction/settings';
 export {
@@ -2768,7 +2767,6 @@ export type {
 	RecipeDataTableShell,
 	RecipeFilterBar,
 	RecipeFilterPills,
-	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
 	RecipeTable,
