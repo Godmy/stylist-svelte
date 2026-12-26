@@ -635,6 +635,11 @@ export {
 	formatAudioTime
 } from '../../modules/information/audio';
 export {
+	COMPARE_COMPARISON_TABLE_MESSAGE,
+	ComparisonCard,
+	ComparisonTable
+} from '../../modules/information/compare';
+export {
 	ARTICLE_BLOCK_OPTIONS,
 	ArticleBlockEditor,
 	ArticleReader,
@@ -727,8 +732,6 @@ export {
 	CellText,
 	Column,
 	ColumnManager,
-	ComparisonCard,
-	ComparisonTable,
 	DataTable,
 	DataTableShell,
 	FilterBar,
@@ -741,7 +744,6 @@ export {
 	RowExpandable,
 	TABLE_ALIGNMENT_CLASSES,
 	TABLE_COLUMN_MANAGER_MESSAGE,
-	TABLE_COMPARISON_TABLE_MESSAGE,
 	TABLE_DATA_TABLE_MESSAGE,
 	TABLE_DATA_TABLE_SHELL_MESSAGE,
 	TABLE_FILTER_TEXT_MESSAGE,
@@ -2061,6 +2063,12 @@ export type {
 } from '../../modules/design-system/theme';
 export type { TypeTranscriberStatus } from '../../modules/information/audio';
 export type {
+	ComparisonCardColumn,
+	ComparisonCardItem,
+	ComparisonTableFeature,
+	ComparisonTableProduct
+} from '../../modules/information/compare';
+export type {
 	ArticleBlock,
 	ArticleBlockProblem,
 	ArticleComparisonColumn,
@@ -2091,10 +2099,6 @@ export type {
 export type {
 	CellType,
 	ColumnSchema,
-	ComparisonCardColumn,
-	ComparisonCardItem,
-	ComparisonTableFeature,
-	ComparisonTableProduct,
 	FilterSchema,
 	FilterType,
 	TableSchema,
@@ -2639,6 +2643,10 @@ export type {
 	SlotTranscriptionResult
 } from '../../modules/information/audio';
 export type {
+	RecipeComparisonCard,
+	RecipeComparisonTable
+} from '../../modules/information/compare';
+export type {
 	BehaviorArticleBlockEditor,
 	BehaviorArticleReader,
 	RecipeArticleBlockEditor,
@@ -2695,8 +2703,6 @@ export type {
 	RecipeCellText,
 	RecipeColumn,
 	RecipeColumnManager,
-	RecipeComparisonCard,
-	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
 	RecipeFilterBar,
