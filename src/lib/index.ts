@@ -1729,7 +1729,11 @@ export {
 export {
 	AxisX,
 	AxisY,
-	AxisZ
+	AxisZ,
+	createLinearTicks,
+	resolveLinearPosition,
+	resolvePointExtent,
+	resolvePolarPoint
 } from '../../modules/visualization/axis';
 export {
 	AnalyticsChart,
@@ -1874,12 +1878,6 @@ export {
 	Polyline,
 	TOKEN_SERIES_COLORS
 } from '../../modules/visualization/primitive';
-export {
-	createLinearTicks,
-	resolveLinearPosition,
-	resolvePointExtent,
-	resolvePolarPoint
-} from '../../modules/visualization/scale';
 export {
 	SET_VENN_MESSAGE,
 	Venn,
