@@ -1207,6 +1207,41 @@ export {
 	StepsSection
 } from '../../modules/layout/section';
 export {
+	GUIDE_INTERFACE_MESSAGE,
+	SamoAdoptionRoadmap,
+	SamoChangeFlow,
+	SamoExtensionWalkthrough,
+	SamoGuideHero,
+	SamoLocalDev,
+	SamoPlatformStack,
+	SamoRiskBoard,
+	SamoUmbrellaMap,
+	StylistGuide,
+	resolveGuideTranslationPack
+} from '../../modules/sandbox/guide';
+export {
+	CtaButtons,
+	FeatureGrid,
+	SAMO_CHAPTER_LABEL,
+	SAMO_CONTROL_MESSAGE,
+	SAMO_INTERFACE_MESSAGE,
+	SamoArchitectureCompare,
+	SamoAssemblyPipeline,
+	SamoMcp,
+	SamoMethodology,
+	SamoMorphologyBox,
+	SamoNestedMethods,
+	SamoOverview,
+	SamoPractice,
+	SamoSolidGrid,
+	StylistHero,
+	StylistMission,
+	StylistSamo,
+	checkLoopbackHost,
+	resolveSamoTranslationPack,
+	scrollToChapter
+} from '../../modules/sandbox/samo';
+export {
 	CardClose,
 	CardOpen,
 	CardShell,
@@ -2187,6 +2222,32 @@ export type {
 	SectionStep
 } from '../../modules/layout/section';
 export type {
+	SamoChapter,
+	SamoDevScenario,
+	SamoExtensionStep,
+	SamoFlowStep,
+	SamoModuleEntry,
+	SamoRisk,
+	SamoRoadmapStage,
+	SamoSnippet
+} from '../../modules/sandbox/guide';
+export type {
+	AiModelInfo,
+	FeatureGridItem,
+	SamoAddress,
+	SamoCluster,
+	SamoCoordinate,
+	SamoMethod,
+	SamoMethodLevel,
+	SamoMorphologyCell,
+	SamoMorphologyRow,
+	SamoPracticeCase,
+	SamoPrinciple,
+	SamoRule,
+	SamoStep,
+	SamoTokenLoad
+} from '../../modules/sandbox/samo';
+export type {
 	TokenControlDefinition,
 	TokenControlDefinitionData,
 	TokenControlOption,
@@ -3106,6 +3167,33 @@ export type {
 	RecipeStepList,
 	RecipeStepsSection
 } from '../../modules/layout/section';
+export type {
+	RecipeSamoAdoptionRoadmap,
+	RecipeSamoChangeFlow,
+	RecipeSamoExtensionWalkthrough,
+	RecipeSamoGuideHero,
+	RecipeSamoLocalDev,
+	RecipeSamoPlatformStack,
+	RecipeSamoRiskBoard,
+	RecipeSamoUmbrellaMap,
+	RecipeStylistGuide
+} from '../../modules/sandbox/guide';
+export type {
+	RecipeCtaButtons,
+	RecipeFeatureGrid,
+	RecipeSamoArchitectureCompare,
+	RecipeSamoAssemblyPipeline,
+	RecipeSamoMcp,
+	RecipeSamoMethodology,
+	RecipeSamoMorphologyBox,
+	RecipeSamoNestedMethods,
+	RecipeSamoOverview,
+	RecipeSamoPractice,
+	RecipeSamoSolidGrid,
+	RecipeStylistHero,
+	RecipeStylistMission,
+	RecipeStylistSamo
+} from '../../modules/sandbox/samo';
 export type {
 	RecipeCardClose,
 	RecipeCardOpen,

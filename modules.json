@@ -130,7 +130,7 @@
 	},
 	"sandbox": {
 		"path": "modules/sandbox",
-		"domains": ["domain", "token", "server", "development"],
+		"domains": ["domain", "guide", "samo", "token", "server", "development"],
 		"sourceRoot": "."
 	},
 	"tools": {
