@@ -1175,13 +1175,15 @@ export {
 	resolveInputAttributes
 } from '../../modules/interaction/input';
 export {
+	AllPages,
 	Carousel,
 	PAGER_INTERFACE_MESSAGE,
 	PageEllipsis,
 	Pagination,
 	createCarouselState,
 	createPageEllipsisState,
-	createPaginationState
+	createPaginationState,
+	resolvePageRows
 } from '../../modules/interaction/pager';
 export {
 	AutoComplete,
@@ -1219,6 +1221,8 @@ export {
 	AccessibilityToolbar,
 	GeneralToolbar,
 	IconToolbar,
+	PRESENTER_TOOLBAR_MESSAGE,
+	PresenterToolbar,
 	PresetAccessibilityToolbar,
 	ZoomControls
 } from '../../modules/interaction/toolbar';
@@ -3208,6 +3212,7 @@ export type {
 	SlotInputWithValidation
 } from '../../modules/interaction/input';
 export type {
+	RecipeAllPages,
 	RecipeCarousel,
 	RecipePageEllipsis,
 	RecipePagination
@@ -3245,6 +3250,7 @@ export type {
 	RecipeAccessibilityToolbar,
 	RecipeGeneralToolbar,
 	RecipeIconToolbar,
+	RecipePresenterToolbar,
 	RecipeZoomControls
 } from '../../modules/interaction/toolbar';
 export type {
