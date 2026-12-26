@@ -255,12 +255,6 @@
 		"domains": ["demo", "prototype-shop"],
 		"sourceRoot": "."
 	},
-	"presentation": {
-		"path": "modules/prototype/presentation",
-		"domainRoot": true,
-		"private": true,
-		"domains": ["presentation"]
-	},
 	"scratch": {
 		"path": "modules/prototype/scratch",
 		"domainRoot": true,
@@ -316,6 +310,12 @@
 		"domainRoot": true,
 		"private": true,
 		"domains": ["blog"]
+	},
+	"presentation": {
+		"path": "modules/network/presentation",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["presentation"]
 	},
 	"cool-air": {
 		"path": "modules/business/cool-air",

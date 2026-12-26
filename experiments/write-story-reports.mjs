@@ -14,7 +14,7 @@ const modulesDir = join(root, 'modules');
 const outDir = join(root, 'docs/reports/story-migration');
 const LEVELS = ['atom', 'molecule', 'organism', 'template', 'page'];
 const PUBLIC = ['architecture', 'design-system', 'information', 'interaction', 'layout', 'sandbox', 'visualization'];
-const PRIVATE = ['business', 'customer', 'global', 'management', 'prototype'];
+const PRIVATE = ['business', 'customer', 'global', 'management', 'network', 'prototype'];
 
 function* walk(dir) {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {

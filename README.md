@@ -131,14 +131,14 @@ the sandbox landing and its **How it works** page explain them with examples.
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                              |
 | global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                     |
 | business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                                                            |
-| prototype     | `modules/prototype`     | private    | container for nested presentation, scratch                                                                             |
+| prototype     | `modules/prototype`     | private    | container for nested scratch, motion, blender                                                                          |
 
 ¹ `server` is never published, whichever module owns it.
 
 Some domains are Git repositories of their own, registered in the owning
 module's `.gitmodules`: `theme`, `svg`, `typography` and `mathml` in
 design-system; `auth` in customer; `server` in sandbox; `geo` in global; `travel`, `wbd`, `spanish`,
-`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) and `scratch` in prototype. Sandbox also embeds `tools` (repository
+`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) in network; `scratch` in prototype. Sandbox also embeds `tools` (repository
 stylist-svelte-tools); its private domain root is `modules/sandbox/tools/src/lib`.
 It is excluded from browser root exports and the public npm package.
 `travel` and `sakartvelo` are also separate
