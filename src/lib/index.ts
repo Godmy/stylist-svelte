@@ -49,6 +49,25 @@ export {
 	canvasColor
 } from '../../modules/architecture/canvas';
 export {
+	DATABASE_EXAMPLE,
+	DATABASE_EXPLORER_MESSAGE,
+	DATABASE_TABLE_LIST_PANEL_MESSAGE,
+	DatabaseExplorer,
+	DatabaseTables,
+	TableListPanel
+} from '../../modules/architecture/database';
+export {
+	Catalog,
+	Concept,
+	Conception,
+	DICTIONARY_CATALOG_MESSAGE,
+	DICTIONARY_CONCEPTION_MESSAGE,
+	DICTIONARY_CONCEPT_MESSAGE,
+	buildCatalogTree,
+	filterCatalogTree,
+	prettyJson
+} from '../../modules/architecture/dictionary';
+export {
 	DEFAULT_SCHEMA_TEXT,
 	EDIT_CANDIDATE_SCHEMA_TEXT,
 	ERD_SCHEMA_GRAVITY_MESSAGE,
@@ -702,12 +721,8 @@ export {
 	ColumnManager,
 	ComparisonCard,
 	ComparisonTable,
-	DATABASE_EXAMPLE,
-	DATABASE_EXPLORER_MESSAGE,
 	DataTable,
 	DataTableShell,
-	DatabaseExplorer,
-	DatabaseTables,
 	FilterBar,
 	FilterPills,
 	FilterText,
@@ -723,32 +738,21 @@ export {
 	TABLE_DATA_TABLE_SHELL_MESSAGE,
 	TABLE_FILTER_TEXT_MESSAGE,
 	TABLE_ROW_EXPANDABLE_MESSAGE,
-	TABLE_TABLE_LIST_PANEL_MESSAGE,
 	TOKEN_SORT_DIRECTION,
 	Table,
-	TableListPanel,
 	createColumn,
 	createColumnVisibility,
 	createTable
 } from '../../modules/information/table';
 export {
-	Catalog,
-	Concept,
-	Conception,
-	TREE_CATALOG_MESSAGE,
-	TREE_CONCEPTION_MESSAGE,
-	TREE_CONCEPT_MESSAGE,
 	TREE_TREE_COMPONENT_MESSAGE,
 	TreeComponent,
 	TreeComposite,
-	buildCatalogTree,
 	createTreeExpansionState,
 	createTreeNodeState,
 	createTreeState,
-	filterCatalogTree,
 	handleTreeKeydown,
 	isTreeInteraction,
-	prettyJson,
 	treeText
 } from '../../modules/information/tree';
 export {
@@ -1912,6 +1916,16 @@ export type {
 	SharedCanvasTool,
 	SharedCanvasToolDefinition
 } from '../../modules/architecture/canvas';
+export type { DatabaseTable } from '../../modules/architecture/database';
+export type {
+	CatalogField,
+	CatalogTreeNode,
+	ConceptDefinition,
+	ConceptProperty,
+	ConceptRecord,
+	ConceptText,
+	ConceptionSource
+} from '../../modules/architecture/dictionary';
 export type {
 	SchemaDependencyRoute,
 	SchemaDocument,
@@ -2071,22 +2085,12 @@ export type {
 	ComparisonCardItem,
 	ComparisonTableFeature,
 	ComparisonTableProduct,
-	DatabaseTable,
 	FilterSchema,
 	FilterType,
 	TableSchema,
 	TokenSortDirection
 } from '../../modules/information/table';
-export type {
-	CatalogField,
-	CatalogTreeNode,
-	ConceptDefinition,
-	ConceptProperty,
-	ConceptRecord,
-	ConceptText,
-	ConceptionSource,
-	TreeNode
-} from '../../modules/information/tree';
+export type { TreeNode } from '../../modules/information/tree';
 export type {
 	CarouselImage,
 	EasingFunction,
@@ -2281,6 +2285,16 @@ export type {
 	SlotDrawingSurfaceExposeMethodsEvent,
 	SlotSharedCanvasObjectBounds
 } from '../../modules/architecture/canvas';
+export type {
+	RecipeDatabaseExplorer,
+	RecipeDatabaseTables,
+	RecipeTableListPanel
+} from '../../modules/architecture/database';
+export type {
+	RecipeCatalog,
+	RecipeConcept,
+	RecipeConception
+} from '../../modules/architecture/dictionary';
 export type {
 	RecipeErdDependency,
 	RecipeErdTable,
@@ -2671,15 +2685,12 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
-	RecipeDatabaseExplorer,
-	RecipeDatabaseTables,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
 	RecipeTable,
-	RecipeTableListPanel,
 	SlotColumnConfig,
 	SlotDataTable,
 	SlotDataTableShell,
@@ -2688,9 +2699,6 @@ export type {
 export type {
 	BehaviorTreeNode,
 	ContractTreeController,
-	RecipeCatalog,
-	RecipeConcept,
-	RecipeConception,
 	RecipeTree,
 	RecipeTreeComponent,
 	SlotTreeContent,

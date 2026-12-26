@@ -93,7 +93,7 @@
 	},
 	"architecture": {
 		"path": "modules/architecture",
-		"domains": ["erd", "idef", "workspace", "canvas", "webgl"],
+		"domains": ["erd", "database", "dictionary", "idef", "workspace", "canvas", "webgl"],
 		"sourceRoot": "."
 	},
 	"science": {
