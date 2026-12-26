@@ -499,7 +499,9 @@ export {
 	SVG_FLAG_MESSAGE,
 	SVG_SVG_SHORTS_MESSAGE,
 	Svg,
+	SvgArrowMarker,
 	SvgCircle,
+	SvgConnection,
 	SvgGroup,
 	SvgLine,
 	SvgPath,
@@ -520,7 +522,13 @@ export {
 	normalizeIconName,
 	resolveFlagSvg,
 	resolveIconSvg,
+	resolveSegmentMidpoint,
 	resolveSize,
+	serializeArcPath,
+	serializeBezierPath,
+	serializeStepPath,
+	serializeStraightPath,
+	serializeTrajectoryPath,
 	svgShortDemo
 } from '../../modules/design-system/svg';
 export {
@@ -2035,7 +2043,9 @@ export type {
 	SvgPlaybackSnapshot,
 	SvgTimelineTrack,
 	TokenIconName,
-	TokenIconSize
+	TokenIconSize,
+	TokenSvgArrowShape,
+	TokenSvgTrajectory
 } from '../../modules/design-system/svg';
 export type {
 	ComputeIntersectAll,
@@ -2560,7 +2570,9 @@ export type {
 	RecipeFlag,
 	RecipeIcon,
 	RecipeSvg,
+	RecipeSvgArrowMarker,
 	RecipeSvgCircle,
+	RecipeSvgConnection,
 	RecipeSvgGroup,
 	RecipeSvgLine,
 	RecipeSvgPath,
@@ -2571,7 +2583,9 @@ export type {
 	RecipeSvgText,
 	RecipeSvgTimeline,
 	SlotIcon,
+	SlotSvgBezierBend,
 	SlotSvgName,
+	SlotSvgSegment,
 	SlotSvgTimeline
 } from '../../modules/design-system/svg';
 export type {
