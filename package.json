@@ -89,6 +89,7 @@
 		"!dist/cool-air/**",
 		"!dist/auth/**",
 		"!dist/avatar/**",
+		"!dist/account/**",
 		"!dist/profile/**",
 		"!dist/rating/**",
 		"!dist/review/**",
