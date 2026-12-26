@@ -146,6 +146,7 @@
 	"peerDependencies": {
 		"maplibre-gl": "^6.13.0",
 		"marked": "^17.0.0",
+		"mediabunny": "^1.66.8",
 		"svelte": "^5.0.0",
 		"three": "^0.180.0"
 	},
@@ -154,6 +155,9 @@
 			"optional": true
 		},
 		"marked": {
+			"optional": true
+		},
+		"mediabunny": {
 			"optional": true
 		},
 		"three": {
@@ -173,6 +177,7 @@
 		"lightningcss": "^1.33.0",
 		"maplibre-gl": "6.13.0",
 		"marked": "^17.0.0",
+		"mediabunny": "^1.66.8",
 		"prettier": "^3.9.6",
 		"prettier-plugin-svelte": "^4.1.1",
 		"publint": "^0.3.15",

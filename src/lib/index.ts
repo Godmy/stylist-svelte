@@ -764,10 +764,33 @@ export {
 	treeText
 } from '../../modules/information/tree';
 export {
+	ManagerVideoAudioMixer,
+	ManagerVideoExport,
+	ManagerVideoPreview,
+	VIDEO_PROJECT_DEMO,
+	VIDEO_PROJECT_EMPTY,
+	VIDEO_VIDEO_EDITOR_MESSAGE,
 	VIDEO_VIDEO_PLAYER_MESSAGE,
 	VIDEO_VIDEO_SCENE_MESSAGE,
+	VideoClipStrip,
+	VideoEditor,
 	VideoPlayer,
-	VideoScene
+	VideoPreview,
+	VideoScene,
+	asyncVideoSource,
+	drawVideoFrame,
+	isVideoProject,
+	resolveFitRect,
+	resolveVideoDuration,
+	resolveVideoGain,
+	resolveVideoLayers,
+	resolveVideoPlacements,
+	transformVideoClipMove,
+	transformVideoClipRemove,
+	transformVideoClipSplit,
+	transformVideoClipTransition,
+	transformVideoClipTrim,
+	transformVideoSourceAppend
 } from '../../modules/information/video';
 export {
 	ANIMATION_INTERFACE_MESSAGE,
@@ -2138,6 +2161,17 @@ export type {
 } from '../../modules/information/table';
 export type { TreeNode } from '../../modules/information/tree';
 export type {
+	DrawRect,
+	MediaFit,
+	VideoClip,
+	VideoLayer,
+	VideoPlacement,
+	VideoProject,
+	VideoSource,
+	VideoTransition,
+	VideoTransitionKind
+} from '../../modules/information/video';
+export type {
 	CarouselImage,
 	EasingFunction,
 	InteractionFeedback,
@@ -2783,7 +2817,11 @@ export type {
 	SlotTreeNode
 } from '../../modules/information/tree';
 export type {
+	ContractVideoFrame,
+	RecipeVideoClipStrip,
+	RecipeVideoEditor,
 	RecipeVideoPlayer,
+	RecipeVideoPreview,
 	RecipeVideoScene
 } from '../../modules/information/video';
 export type {
