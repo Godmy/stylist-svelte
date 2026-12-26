@@ -118,20 +118,20 @@ the sandbox landing and its **How it works** page explain them with examples.
 
 ### Modules
 
-| Module        | Path                    | Visibility | Domains                                                                 |
-| ------------- | ----------------------- | ---------- | ----------------------------------------------------------------------- |
-| design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token        |
-| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header                        |
-| interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog |
-| information   | `modules/information`   | public     | list, tree, table, image, audio, video, notification             |
+| Module        | Path                    | Visibility | Domains                                                                                                                       |
+| ------------- | ----------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token                                                              |
+| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header                                                           |
+| interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog                                                       |
+| information   | `modules/information`   | public     | list, tree, table, image, audio, video, notification                                                                          |
 | visualization | `modules/visualization` | public     | primitive, axis, scale, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator |
-| architecture  | `modules/architecture`  | public     | erd, idef, workspace, canvas, webgl                              |
-| sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                      |
-| customer      | `modules/customer`      | private    | chat, ai, user, social (+ nested `auth`)                                |
-| management    | `modules/management`    | private    | management, marketing, portfolio, science                               |
-| global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                      |
-| business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm             |
-| prototype     | `modules/prototype`     | private    | container for nested presentation, scratch                              |
+| architecture  | `modules/architecture`  | public     | erd, idef, workspace, canvas, webgl                                                                                           |
+| sandbox       | `modules/sandbox`       | public¹    | domain, token, development, server                                                                                            |
+| customer      | `modules/customer`      | private    | avatar, profile, rating, review, comment, chat, user, social (+ nested `auth`)                                                |
+| management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                                     |
+| global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                            |
+| business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                                                                   |
+| prototype     | `modules/prototype`     | private    | container for nested presentation, scratch                                                                                    |
 
 ¹ `server` is never published, whichever module owns it.
 

@@ -83,7 +83,7 @@
 	"customer": {
 		"path": "modules/customer",
 		"private": true,
-		"domains": ["chat", "user", "social"],
+		"domains": ["avatar", "profile", "rating", "review", "comment", "chat", "user", "social"],
 		"sourceRoot": "."
 	},
 	"auth": {

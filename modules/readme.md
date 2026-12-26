@@ -5,14 +5,14 @@
 | Owner                  | Physical path                    | Domains                                                                                                                                                                  |
 | ---------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | design-system          | `modules/design-system`          | theme, typography, localization, svg, mathml, html, design-token                                                                                                         |
-| layout                 | `modules/layout`                 | layout, navigation, menu, hero, section, landing, container, header                                                                                                                         |
+| layout                 | `modules/layout`                 | layout, navigation, menu, hero, section, landing, container, header                                                                                                      |
 | interaction            | `modules/interaction`            | animation, button, control, input, form, calendar, file, search, dialog                                                                                                  |
-| information            | `modules/information`            | list, tree, table, image, audio, video, notification                                                                                                              |
+| information            | `modules/information`            | list, tree, table, image, audio, video, notification                                                                                                                     |
 | business (private)     | `modules/business`               | Nested repository container                                                                                                                                              |
-| customer (private)     | `modules/customer`               | chat, ai, user, social (+ nested auth)                                                                                                                                   |
+| customer (private)     | `modules/customer`               | avatar, profile, rating, review, comment, chat, user, social (+ nested auth)                                                                                             |
 | auth (private)         | `modules/customer/auth`          | auth                                                                                                                                                                     |
-| visualization          | `modules/visualization`          | primitive, axis, scale, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator |
-| architecture           | `modules/architecture`           | erd, idef, workspace, canvas, webgl                                                                                                                               |
+| visualization          | `modules/visualization`          | primitive, axis, scale, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator                                            |
+| architecture           | `modules/architecture`           | erd, idef, workspace, canvas, webgl                                                                                                                                      |
 | science                | `modules/science`                | chemistry, marketing, brand-management, copywriting, storytelling, content-management, sales-funnels, media-planning, semiotics, visual-design, ux, education, analytics |
 | sandbox                | `modules/sandbox`                | domain, token, server, development                                                                                                                                       |
 | tools (private)        | `modules/sandbox/tools/src/lib`  | tools                                                                                                                                                                    |
@@ -33,7 +33,7 @@ Business groups nested Git submodules `wbd`, `travel`, `booking`, `admin`, `span
 
 Nested repositories retain their own registry keys. Module selection uses these keys, for example `travel` or `geo`; the `business` container has no direct domains.
 
-Customer owns chat/ai/user/social and embeds the `auth` repository
+Customer owns avatar/profile/rating/review/comment/chat/user/social and embeds the `auth` repository
 (`stylist-svelte-auth`), registered in customer's `.gitmodules`. Auth has its
 own registry key with `domainRoot: true` and remains private in module selection.
 Management owns management/portfolio. These and global remain private, as do all business children.
