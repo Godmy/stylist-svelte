@@ -10,6 +10,7 @@ import {
 	stagedPackageAliases
 } from './assemble-package-source.mjs';
 import { checkPackageSource } from './check-package-source.mjs';
+import { indexLibrary } from './index-library.mjs';
 import { MODULES_ENV, excludedPackageDomains, moduleSources } from './prepare-module-sources.mjs';
 import config from '../svelte.config.js';
 
@@ -87,6 +88,7 @@ async function packageModules() {
 	console.log(`Package (${full ? 'full' : 'public'}): ${join(packageDir, 'dist')}`);
 	if (outDir) await writeLocalPackage();
 }
+indexLibrary(root);
 await packageModules();
 if (process.argv.includes('--watch')) {
 	let timer;

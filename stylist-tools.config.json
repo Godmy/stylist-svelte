@@ -1,0 +1,4 @@
+{
+	"workspace": "..",
+	"coordination": "../../.local/coordination.sqlite"
+}
