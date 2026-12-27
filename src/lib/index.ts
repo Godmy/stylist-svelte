@@ -806,6 +806,14 @@ export {
 	formatAudioTime
 } from '../../modules/information/audio';
 export {
+	BREADCRUMB_INTERFACE_MESSAGE,
+	BreadcrumbDropdown,
+	BreadcrumbLink,
+	BreadcrumbSeparator,
+	Breadcrumbs,
+	BreadcrumbsManager
+} from '../../modules/information/breadcrumb';
+export {
 	COMPARE_COMPARISON_TABLE_MESSAGE,
 	ComparisonCard,
 	ComparisonTable
@@ -871,7 +879,10 @@ export {
 	LIST_ITEM_MARKER_TYPE,
 	LIST_SORTABLE_LIST_MESSAGE,
 	ListItemMarker,
-	SortableList
+	ListTextNumber,
+	SortableList,
+	TextNumber,
+	TitleNumber
 } from '../../modules/information/list';
 export {
 	Alert,
@@ -1123,11 +1134,6 @@ export {
 	Accordion,
 	AccordionGroup,
 	AccordionLayout,
-	BreadcrumbDropdown,
-	BreadcrumbLink,
-	BreadcrumbSeparator,
-	Breadcrumbs,
-	BreadcrumbsManager,
 	ComponentInfoCard,
 	ConfirmationDialog,
 	DIALOG_INTERFACE_MESSAGE,
@@ -2994,6 +3000,15 @@ export type {
 	SlotTranscriptionResult
 } from '../../modules/information/audio';
 export type {
+	BreadcrumbDropdownItem,
+	BreadcrumbItem,
+	RecipeBreadcrumbDropdown,
+	RecipeBreadcrumbLink,
+	RecipeBreadcrumbSeparator,
+	RecipeBreadcrumbs,
+	RecipeBreadcrumbsContainer
+} from '../../modules/information/breadcrumb';
+export type {
 	RecipeComparisonCard,
 	RecipeComparisonTable
 } from '../../modules/information/compare';
@@ -3030,9 +3045,13 @@ export type {
 	RecipeDragAndDrop,
 	RecipeDragAndDropList,
 	RecipeListItemMarker,
+	RecipeListTextNumber,
 	RecipeSortableList,
+	RecipeTextNumber,
+	RecipeTitleNumber,
 	SlotDragAndDropListItem,
-	SlotSortableListItem
+	SlotSortableListItem,
+	SlotTextNumber
 } from '../../modules/information/list';
 export type {
 	RecipeAlert,
@@ -3207,16 +3226,9 @@ export type {
 	SlotToggleInput
 } from '../../modules/interaction/control';
 export type {
-	BreadcrumbDropdownItem,
-	BreadcrumbItem,
 	RecipeAccordion,
 	RecipeAccordionGroup,
 	RecipeAccordionLayout,
-	RecipeBreadcrumbDropdown,
-	RecipeBreadcrumbLink,
-	RecipeBreadcrumbSeparator,
-	RecipeBreadcrumbs,
-	RecipeBreadcrumbsContainer,
 	RecipeComponentInfoCard,
 	RecipeConfirmationDialog,
 	RecipeDialog,
@@ -3356,7 +3368,8 @@ export type {
 	RecipeGeneralToolbar,
 	RecipeIconToolbar,
 	RecipePresenterToolbar,
-	RecipeZoomControls
+	RecipeZoomControls,
+	SlotToolbarItem
 } from '../../modules/interaction/toolbar';
 export type {
 	RecipeAspectRatio,
