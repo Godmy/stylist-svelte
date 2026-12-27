@@ -74,6 +74,22 @@
 		],
 		"sourceRoot": "."
 	},
+	"multimedia": {
+		"path": "modules/multimedia",
+		"private": true,
+		"domains": [
+			"footage",
+			"montage",
+			"monitor",
+			"effect",
+			"titling",
+			"grading",
+			"mixer",
+			"delivery",
+			"studio"
+		],
+		"sourceRoot": "."
+	},
 	"business": {
 		"path": "modules/business",
 		"private": true,

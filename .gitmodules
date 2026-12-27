@@ -60,3 +60,7 @@ update = none
 [submodule "modules/visualization"]
 	path = modules/visualization
 	url = https://github.com/Godmy/stylist-svelte-visualization.git
+[submodule "modules/multimedia"]
+	path = modules/multimedia
+	url = https://github.com/Godmy/stylist-svelte-multimedia.git
+	update = none
