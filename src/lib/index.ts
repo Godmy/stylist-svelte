@@ -65,6 +65,7 @@ export {
 	DICTIONARY_CONCEPT_MESSAGE,
 	buildCatalogTree,
 	filterCatalogTree,
+	moveCatalogNode,
 	prettyJson
 } from '../../modules/architecture/dictionary';
 export {
@@ -108,22 +109,6 @@ export {
 	IdefOutputs,
 	IdefPortLabel
 } from '../../modules/architecture/idef';
-export {
-	ConcentricCirclesScene,
-	GlCanvas,
-	HyperspaceScene,
-	InterferenceFieldScene,
-	SceneLauncher,
-	ShaderField,
-	TOKEN_ARCHITECTURE_SHADER_FRAGMENT,
-	TOKEN_ARCHITECTURE_SHADER_VERTEX,
-	TurtleDissolveScene,
-	WEBGL_SCENE_LAUNCHER_MESSAGE,
-	WEBGL_SHADER_FIELD_MESSAGE,
-	compileShader,
-	createProgram,
-	shaderTint
-} from '../../modules/architecture/webgl';
 export {
 	DEFAULT_WORKSPACE_CANVAS,
 	GraphNodeCard,
@@ -2650,15 +2635,6 @@ export type {
 	RecipeIdefPortLabel,
 	SlotIdef
 } from '../../modules/architecture/idef';
-export type {
-	RecipeConcentricCirclesScene,
-	RecipeGlCanvas,
-	RecipeHyperspaceScene,
-	RecipeInterferenceFieldScene,
-	RecipeSceneLauncher,
-	RecipeShaderField,
-	RecipeTurtleDissolveScene
-} from '../../modules/architecture/webgl';
 export type {
 	GraphNodeDraft,
 	GraphPortDimensions,

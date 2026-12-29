@@ -125,7 +125,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog                                                |
 | information   | `modules/information`   | public     | list, tree, table, compare, breadcrumb, image, audio, video, notification, content, dashboard                          |
 | visualization | `modules/visualization` | public     | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator |
-| architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas, webgl                                                              |
+| architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas                                                                     |
 | sandbox       | `modules/sandbox`       | public¹    | domain, guide, samo, token, development, server                                                                        |
 | multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio                                           |
 | customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested `auth`)                       |
@@ -139,7 +139,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 Some domains are Git repositories of their own, registered in the owning
 module's `.gitmodules`: `theme`, `svg`, `typography` and `mathml` in
 design-system; `auth` in customer; `server` in sandbox; `geo` in global; `travel`, `wbd`, `spanish`,
-`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) in network; `scratch` in prototype. Sandbox also embeds `tools` (repository
+`sakartvelo` and `farm` in business; `presentation` (repository stylist-svelte-presentation) in network; `scratch` in prototype; `webgl` in multimedia. Sandbox also embeds `tools` (repository
 stylist-svelte-tools); its private domain root is `modules/sandbox/tools/src/lib`.
 It is excluded from browser root exports and the public npm package.
 `travel` and `sakartvelo` are also separate

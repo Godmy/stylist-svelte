@@ -122,7 +122,7 @@
 	},
 	"architecture": {
 		"path": "modules/architecture",
-		"domains": ["erd", "database", "dictionary", "idef", "workspace", "canvas", "webgl"],
+		"domains": ["erd", "database", "dictionary", "idef", "workspace", "canvas"],
 		"sourceRoot": "."
 	},
 	"science": {
@@ -190,6 +190,12 @@
 		"private": true,
 		"domains": ["weather"],
 		"packageName": "stylist-svelte-weather"
+	},
+	"webgl": {
+		"path": "modules/multimedia/webgl",
+		"domainRoot": true,
+		"private": true,
+		"domains": ["webgl"]
 	},
 	"treejs": {
 		"path": "modules/architecture/treejs",
