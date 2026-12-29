@@ -1,7 +1,16 @@
 {
 	"design-system": {
 		"path": "modules/design-system",
-		"domains": ["theme", "typography", "localization", "svg", "mathml", "html", "design-token", "color"],
+		"domains": [
+			"theme",
+			"typography",
+			"localization",
+			"svg",
+			"mathml",
+			"html",
+			"design-token",
+			"color"
+		],
 		"sourceRoot": "."
 	},
 	"layout": {
@@ -232,10 +241,23 @@
 		"domains": ["yoga"]
 	},
 	"school": {
-		"path": "modules/business/school",
-		"domainRoot": true,
+		"path": "modules/school",
+		"sourceRoot": ".",
 		"private": true,
-		"domains": ["school"]
+		"domains": [
+			"school",
+			"quiz",
+			"homework",
+			"tutor",
+			"course",
+			"diary",
+			"exercise",
+			"notebook",
+			"portal",
+			"subject",
+			"textbook",
+			"timetable"
+		]
 	},
 	"management": {
 		"path": "modules/management",
