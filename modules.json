@@ -87,7 +87,11 @@
 			"grading",
 			"mixer",
 			"delivery",
-			"studio"
+			"studio",
+			"camera",
+			"world",
+			"mesh",
+			"shader"
 		],
 		"sourceRoot": "."
 	},
