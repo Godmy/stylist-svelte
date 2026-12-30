@@ -127,7 +127,7 @@ the sandbox landing and its **How it works** page explain them with examples.
 | visualization | `modules/visualization` | public     | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, hierarchy, matrix, mind-map, flow, set, indicator |
 | architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas                                                                     |
 | sandbox       | `modules/sandbox`       | public¹    | domain, guide, samo, token, development, server                                                                        |
-| multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader             |
+| multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader, hypercube   |
 | customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested `auth`)                       |
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                              |
 | global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                     |

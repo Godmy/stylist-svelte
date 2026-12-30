@@ -100,7 +100,8 @@
 			"camera",
 			"world",
 			"mesh",
-			"shader"
+			"shader",
+			"hypercube"
 		],
 		"sourceRoot": "."
 	},
