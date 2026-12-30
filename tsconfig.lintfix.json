@@ -32,8 +32,6 @@
 		"modules/visualization/graph/interface/recipe/graph-edge/index.ts",
 		"modules/visualization/graph/interface/recipe/graph-node/index.ts",
 		"modules/visualization/graph/interface/recipe/graph/index.ts",
-		"modules/visualization/graph/interface/recipe/graphviz-directed-edge/index.ts",
-		"modules/visualization/graph/interface/recipe/ontology-edge-component/index.ts",
 		"modules/visualization/graph/interface/recipe/scene-camera-control/index.ts",
 		"modules/visualization/graph/interface/recipe/scene/index.ts",
 		"modules/visualization/graph/interface/recipe/zwicky-scene/index.ts",
