@@ -161,7 +161,7 @@
 	},
 	"sandbox": {
 		"path": "modules/sandbox",
-		"domains": ["domain", "guide", "samo", "token", "server", "development"],
+		"domains": ["domain", "guide", "samo", "token", "server", "development", "audit"],
 		"sourceRoot": "."
 	},
 	"tools": {

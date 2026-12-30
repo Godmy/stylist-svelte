@@ -1429,6 +1429,14 @@ export {
 	StepsSection
 } from '../../modules/layout/section';
 export {
+	AUDIT_INTERFACE_MESSAGE,
+	DomainClusterBalance,
+	FileMetricGrid,
+	ImportInspection,
+	StoryRunner,
+	resolveAuditTranslationPack
+} from '../../modules/sandbox/audit';
+export {
 	GUIDE_INTERFACE_MESSAGE,
 	SamoAdoptionRoadmap,
 	SamoChangeFlow,
@@ -2509,6 +2517,14 @@ export type {
 	SectionStep
 } from '../../modules/layout/section';
 export type {
+	ComponentImportRow,
+	ComponentImportSummary,
+	DomainFileClusterMetric,
+	DomainFileComponentMetric,
+	DomainFileJointMetric,
+	DomainFileMetric
+} from '../../modules/sandbox/audit';
+export type {
 	SamoChapter,
 	SamoDevScenario,
 	SamoExtensionStep,
@@ -3505,6 +3521,12 @@ export type {
 	RecipeStepList,
 	RecipeStepsSection
 } from '../../modules/layout/section';
+export type {
+	RecipeDomainClusterBalance,
+	RecipeFileMetricGrid,
+	RecipeImportInspection,
+	RecipeStoryRunner
+} from '../../modules/sandbox/audit';
 export type {
 	RecipeSamoAdoptionRoadmap,
 	RecipeSamoChangeFlow,
