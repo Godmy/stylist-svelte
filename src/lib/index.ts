@@ -1356,12 +1356,21 @@ export {
 	CardsLayout,
 	ClassNamesManager,
 	Divider,
+	FlowLayout,
 	FrameworkBlock,
+	GraphLayout,
+	MatrixLayout,
 	ObjectManagerBackground,
 	ObjectManagerGesture,
 	PageShell,
+	PyramidLayout,
+	RadialLayout,
 	SIDEBAR_COLLAPSED_WIDTH,
-	serializeCanvasLayoutAreas
+	resolveGraphLayoutLevels,
+	resolveRadialLayoutPoints,
+	serializeCanvasLayoutAreas,
+	serializeRadialLayoutPolygon,
+	transformMatrixLayoutRows
 } from '../../modules/layout/layout';
 export {
 	AppHeader,
@@ -2034,14 +2043,10 @@ export {
 	CHART_LEGEND_BAND_DIAGRAM_MESSAGE,
 	CHART_LEGEND_BAR_DIAGRAM_MESSAGE,
 	CHART_WIDEBAND_DELPHI_DIAGRAM_MESSAGE,
-	FlowLayout,
 	LegendBandDiagram,
 	LegendBarDiagram,
 	ManagerWidebandDelphiDiagram,
-	RadialLayout,
-	WidebandDelphiDiagram,
-	resolveRadialLayoutPoints,
-	serializeRadialLayoutPolygon
+	WidebandDelphiDiagram
 } from '../../modules/visualization/diagram';
 export {
 	FLOW_SANKEY_MESSAGE,
@@ -2065,7 +2070,6 @@ export {
 	GraphClusterFilter,
 	GraphDot,
 	GraphEdge,
-	GraphLayout,
 	GraphLegend,
 	GraphNode,
 	GraphScriptManager,
@@ -2095,13 +2099,11 @@ export {
 	ZWICKY_LAYOUT_SCALE,
 	ZwickyScene,
 	createSceneSpaceGraph,
-	resolveGraphLayoutLevels,
 	resolveSceneSpacePosition,
 	resolveSceneSpaceTier,
 	resolveSceneSpaceTrail,
 	resolveSceneSpaceView
 } from '../../modules/visualization/graph';
-export { PyramidLayout } from '../../modules/visualization/hierarchy';
 export {
 	CHART_METRIC_BAR_MESSAGE,
 	ManagerMetricBar,
@@ -2128,9 +2130,7 @@ export {
 	ManagerExpertSpreadMatrix,
 	ManagerHeatmap,
 	ManagerRiskImpactMap,
-	MatrixLayout,
-	RiskImpactMap,
-	transformMatrixLayoutRows
+	RiskImpactMap
 } from '../../modules/visualization/matrix';
 export {
 	MIND_MAP_MESSAGE,
@@ -3449,8 +3449,13 @@ export type {
 	RecipeCanvasLayout,
 	RecipeCardsLayout,
 	RecipeDivider,
+	RecipeFlowLayout,
 	RecipeFrameworkBlock,
+	RecipeGraphLayout,
+	RecipeMatrixLayout,
 	RecipePageShell,
+	RecipePyramidLayout,
+	RecipeRadialLayout,
 	SlotBadge,
 	SlotComposite,
 	SlotDimensionable
@@ -3757,10 +3762,8 @@ export type {
 	RecipeVerticalBarsChart
 } from '../../modules/visualization/chart';
 export type {
-	RecipeFlowLayout,
 	RecipeLegendBandDiagram,
 	RecipeLegendBarDiagram,
-	RecipeRadialLayout,
 	RecipeWidebandDelphiDiagram
 } from '../../modules/visualization/diagram';
 export type {
@@ -3779,7 +3782,6 @@ export type {
 	RecipeGraphClusterFilter,
 	RecipeGraphDot,
 	RecipeGraphEdge,
-	RecipeGraphLayout,
 	RecipeGraphLegend,
 	RecipeGraphNode,
 	RecipeGraphTooltip,
@@ -3818,7 +3820,6 @@ export type {
 	ZwickyScheme,
 	ZwickyText
 } from '../../modules/visualization/graph';
-export type { RecipePyramidLayout } from '../../modules/visualization/hierarchy';
 export type {
 	BehaviorMetricValue,
 	RecipeMetricBar,
@@ -3837,7 +3838,6 @@ export type {
 	IHeatmapCell,
 	RecipeExpertSpreadMatrix,
 	RecipeHeatmap,
-	RecipeMatrixLayout,
 	RecipeRiskImpactMap
 } from '../../modules/visualization/matrix';
 export type {
