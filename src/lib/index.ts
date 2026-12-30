@@ -2045,6 +2045,7 @@ export {
 	GRAPH_NODE_CATEGORY,
 	GRAPH_SCENE_CAMERA_CONTROL_MESSAGE,
 	GRAPH_SCENE_MESSAGE,
+	GRAPH_SCENE_SPACE_MESSAGE,
 	GRAPH_TOOL_MODE,
 	GRAPH_ZWICKY_SCENE_MESSAGE,
 	GraphClusterFilter,
@@ -2064,15 +2065,27 @@ export {
 	OntologyEdgeComponent,
 	OntologyNodeComponent,
 	SCENE_CAMERA_PRESET,
+	SCENE_SPACE_TIER_PART,
 	Scene,
 	SceneCameraControl,
 	SceneObjectManager,
+	SceneSpace,
+	SceneSpaceCard,
+	SceneSpaceList,
+	TOKEN_SCENE_SPACE_LAYOUT,
+	TOKEN_SCENE_SPACE_PART,
+	TOKEN_SCENE_SPACE_TIER,
 	ZWICKY_CLUSTER_COLOR,
 	ZWICKY_CLUSTER_ORDER,
 	ZWICKY_DOMAIN_COLOR,
 	ZWICKY_LAYOUT_SCALE,
 	ZwickyScene,
-	resolveGraphLayoutLevels
+	createSceneSpaceGraph,
+	resolveGraphLayoutLevels,
+	resolveSceneSpacePosition,
+	resolveSceneSpaceTier,
+	resolveSceneSpaceTrail,
+	resolveSceneSpaceView
 } from '../../modules/visualization/graph';
 export { PyramidLayout } from '../../modules/visualization/hierarchy';
 export {
@@ -2596,6 +2609,8 @@ export type {
 	SceneAtomKind,
 	SceneCameraPreset,
 	SceneMaterialKind,
+	SceneSpaceLayout,
+	SceneSpacePart,
 	ZwickyLevel
 } from '../../modules/visualization/graph';
 export type { HeatmapAxisValue } from '../../modules/visualization/matrix';
@@ -3754,6 +3769,9 @@ export type {
 	RecipeOntologyNodeComponent,
 	RecipeScene,
 	RecipeSceneCameraControl,
+	RecipeSceneSpace,
+	RecipeSceneSpaceCard,
+	RecipeSceneSpaceList,
 	RecipeZwickyScene,
 	SceneAtom,
 	SceneAtomGeometry,
@@ -3767,6 +3785,9 @@ export type {
 	SceneGraph,
 	SceneMaterial,
 	SceneMolecule,
+	SceneProjection,
+	SceneSpaceNode,
+	SceneSpaceView,
 	SceneText,
 	SlotFieldHighlighterSelectedField,
 	SlotGraphEdge,
