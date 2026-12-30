@@ -1142,10 +1142,6 @@ export {
 	ZoomManager
 } from '../../modules/interaction/control';
 export {
-	ACCORDION_CONTEXT_DEFAULT,
-	Accordion,
-	AccordionGroup,
-	AccordionLayout,
 	ComponentInfoCard,
 	ConfirmationDialog,
 	DIALOG_INTERFACE_MESSAGE,
@@ -1316,6 +1312,12 @@ export {
 	PresetAccessibilityToolbar,
 	ZoomControls
 } from '../../modules/interaction/toolbar';
+export {
+	ACCORDION_CONTEXT_DEFAULT,
+	Accordion,
+	AccordionGroup,
+	AccordionLayout
+} from '../../modules/layout/accordion';
 export {
 	AspectRatio,
 	CenteredLayout,
@@ -2467,7 +2469,6 @@ export type {
 	Zoom,
 	ZoomStep
 } from '../../modules/interaction/control';
-export type { AccordionContext } from '../../modules/interaction/dialog';
 export type {
 	DataExporterFormat,
 	ExportFormat,
@@ -2492,6 +2493,7 @@ export type {
 	SearchSuggestionItem
 } from '../../modules/interaction/search';
 export type { ToggleGroupItemStateProps } from '../../modules/interaction/tab';
+export type { AccordionContext } from '../../modules/layout/accordion';
 export type { NavBarLink } from '../../modules/layout/header';
 export type {
 	LandingNav,
@@ -3268,9 +3270,6 @@ export type {
 	SlotToggleInput
 } from '../../modules/interaction/control';
 export type {
-	RecipeAccordion,
-	RecipeAccordionGroup,
-	RecipeAccordionLayout,
 	RecipeComponentInfoCard,
 	RecipeConfirmationDialog,
 	RecipeDialog,
@@ -3413,6 +3412,11 @@ export type {
 	RecipeZoomControls,
 	SlotToolbarItem
 } from '../../modules/interaction/toolbar';
+export type {
+	RecipeAccordion,
+	RecipeAccordionGroup,
+	RecipeAccordionLayout
+} from '../../modules/layout/accordion';
 export type {
 	RecipeAspectRatio,
 	RecipeCenteredLayout,

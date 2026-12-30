@@ -23,7 +23,8 @@
 			"section",
 			"landing",
 			"container",
-			"header"
+			"header",
+			"accordion"
 		],
 		"sourceRoot": "."
 	},
