@@ -710,7 +710,6 @@
 		"modules/interaction/toolbar/interface/recipe/accessibility-toolbar/index.ts",
 		"modules/interaction/control/interface/recipe/autocomplete-dropdown/index.ts",
 		"modules/interaction/control/interface/recipe/checkbox/index.ts",
-		"modules/interaction/control/interface/recipe/chip/index.ts",
 		"modules/interaction/control/interface/recipe/combobox/index.ts",
 		"modules/interaction/control/interface/recipe/focus-state/index.ts",
 		"modules/interaction/control/interface/recipe/multi-select/index.ts",
