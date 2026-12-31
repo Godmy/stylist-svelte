@@ -147,6 +147,7 @@
 		"!dist/hypercube/**",
 		"!dist/vitruvian/**",
 		"!dist/stylization/**",
+		"!dist/prop/**",
 		"!dist/tools/**",
 		"!dist/demo/**",
 		"!dist/prototype-shop/**",
