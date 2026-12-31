@@ -146,6 +146,7 @@
 		"!dist/shader/**",
 		"!dist/hypercube/**",
 		"!dist/vitruvian/**",
+		"!dist/figure/**",
 		"!dist/stylization/**",
 		"!dist/prop/**",
 		"!dist/tools/**",
