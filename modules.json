@@ -88,22 +88,22 @@
 		"path": "modules/multimedia",
 		"private": true,
 		"domains": [
+			"studio",
 			"footage",
 			"montage",
-			"monitor",
 			"effect",
 			"titling",
 			"grading",
 			"mixer",
+			"monitor",
 			"delivery",
-			"studio",
-			"camera",
 			"world",
+			"camera",
 			"mesh",
-			"shader",
-			"hypercube",
 			"vitruvian",
-			"stylization"
+			"stylization",
+			"hypercube",
+			"shader"
 		],
 		"sourceRoot": "."
 	},
