@@ -70,7 +70,7 @@ typings and theme tokens. Internal implementations that public components
 depend on stay in the package even when their domain is absent from the root
 export.
 
-It excludes private modules (customer, management, global, business and its
+It excludes private modules (customer, network, management, global, business and its
 children — travel, wbd, spanish, sakartvelo, farm — and geo), the sandbox
 `server` domain, stories, tests, JSON metadata and the full workspace
 entrypoint `src/lib/index.full.ts`. Version 2.0.0 removed the business domains
@@ -128,7 +128,8 @@ the sandbox landing and its **How it works** page explain them with examples.
 | architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas                                                                                           |
 | sandbox       | `modules/sandbox`       | public¹    | domain, guide, samo, token, development, audit, server                                                                                       |
 | multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader, hypercube, vitruvian, stylization |
-| customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested `auth`)                                             |
+| customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, user (+ nested `auth`)                                                                             |
+| network       | `modules/network`       | private    | message, chat, comment, social (+ nested `social-network`, `content-factory`, `blog`, `presentation`)                                        |
 | management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                                                    |
 | global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                                           |
 | business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                                                                                  |

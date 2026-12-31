@@ -10,7 +10,7 @@
 | information            | `modules/information`           | list, tree, table, compare, breadcrumb, image, audio, video, notification, content, dashboard                                                                            |
 | business (private)     | `modules/business`              | Nested repository container                                                                                                                                              |
 | multimedia (private)   | `modules/multimedia`            | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader, hypercube, vitruvian, stylization                             |
-| customer (private)     | `modules/customer`              | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested auth)                                                                           |
+| customer (private)     | `modules/customer`              | avatar, account, profile, rating, review, user (+ nested auth)                                                                                                           |
 | auth (private)         | `modules/customer/auth`         | auth                                                                                                                                                                     |
 | visualization          | `modules/visualization`         | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, matrix, mind-map, flow, set, indicator                                                              |
 | architecture           | `modules/architecture`          | erd, database, dictionary, idef, workspace, canvas                                                                                                                       |
@@ -27,6 +27,7 @@
 | management (private)   | `modules/management`            | management, portfolio                                                                                                                                                    |
 | global (private)       | `modules/global`                | commerce, product                                                                                                                                                        |
 | prototype (private)    | `modules/prototype`             | Nested repository container                                                                                                                                              |
+| network (private)      | `modules/network`               | message, chat, comment, social (+ nested social-network, content-factory, blog, presentation)                                                                            |
 | presentation (private) | `modules/network/presentation`  | presentation                                                                                                                                                             |
 | scratch (private)      | `modules/prototype/scratch`     | scratch                                                                                                                                                                  |
 

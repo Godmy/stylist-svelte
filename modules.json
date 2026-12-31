@@ -121,18 +121,7 @@
 	"customer": {
 		"path": "modules/customer",
 		"private": true,
-		"domains": [
-			"avatar",
-			"account",
-			"profile",
-			"rating",
-			"review",
-			"comment",
-			"message",
-			"chat",
-			"user",
-			"social"
-		],
+		"domains": ["avatar", "account", "profile", "rating", "review", "user"],
 		"sourceRoot": "."
 	},
 	"auth": {
@@ -359,7 +348,7 @@
 	"network": {
 		"path": "modules/network",
 		"private": true,
-		"domains": [],
+		"domains": ["message", "chat", "comment", "social"],
 		"sourceRoot": "."
 	},
 	"social-network": {
