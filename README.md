@@ -118,21 +118,21 @@ the sandbox landing and its **How it works** page explain them with examples.
 
 ### Modules
 
-| Module        | Path                    | Visibility | Domains                                                                                                              |
-| ------------- | ----------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token, color                                              |
-| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header, accordion                                       |
-| interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog                                              |
-| information   | `modules/information`   | public     | list, tree, table, compare, breadcrumb, image, audio, video, notification, content, dashboard                        |
-| visualization | `modules/visualization` | public     | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, matrix, mind-map, flow, set, indicator          |
-| architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas                                                                   |
-| sandbox       | `modules/sandbox`       | public¹    | domain, guide, samo, token, development, audit, server                                                               |
-| multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader, hypercube |
-| customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested `auth`)                     |
-| management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                            |
-| global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                   |
-| business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                                                          |
-| prototype     | `modules/prototype`     | private    | container for nested scratch, motion, blender                                                                        |
+| Module        | Path                    | Visibility | Domains                                                                                                                                      |
+| ------------- | ----------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| design-system | `modules/design-system` | public     | theme, typography, localization, svg, mathml, html, design-token, color                                                                      |
+| layout        | `modules/layout`        | public     | layout, navigation, menu, hero, section, landing, container, header, accordion                                                               |
+| interaction   | `modules/interaction`   | public     | animation, button, control, input, form, calendar, file, search, dialog                                                                      |
+| information   | `modules/information`   | public     | list, tree, table, compare, breadcrumb, image, audio, video, notification, content, dashboard                                                |
+| visualization | `modules/visualization` | public     | primitive, axis, legend, plot, chart, graph, diagram, map, timeline, matrix, mind-map, flow, set, indicator                                  |
+| architecture  | `modules/architecture`  | public     | erd, database, dictionary, idef, workspace, canvas                                                                                           |
+| sandbox       | `modules/sandbox`       | public¹    | domain, guide, samo, token, development, audit, server                                                                                       |
+| multimedia    | `modules/multimedia`    | private    | footage, montage, monitor, effect, titling, grading, mixer, delivery, studio, camera, world, mesh, shader, hypercube, vitruvian, stylization |
+| customer      | `modules/customer`      | private    | avatar, account, profile, rating, review, comment, message, chat, user, social (+ nested `auth`)                                             |
+| management    | `modules/management`    | private    | management, marketing, portfolio, science                                                                                                    |
+| global        | `modules/global`        | private    | commerce, product (+ nested `geo`)                                                                                                           |
+| business      | `modules/business`      | private    | container for nested travel, wbd, spanish, sakartvelo, farm                                                                                  |
+| prototype     | `modules/prototype`     | private    | container for nested scratch, motion, blender                                                                                                |
 
 ¹ `server` is never published, whichever module owns it.
 

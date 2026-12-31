@@ -101,7 +101,9 @@
 			"world",
 			"mesh",
 			"shader",
-			"hypercube"
+			"hypercube",
+			"vitruvian",
+			"stylization"
 		],
 		"sourceRoot": "."
 	},
