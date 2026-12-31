@@ -64,9 +64,13 @@ export {
 	DICTIONARY_CONCEPTION_MESSAGE,
 	DICTIONARY_CONCEPT_MESSAGE,
 	buildCatalogTree,
+	createConceptIconRequestState,
+	createConceptOrderState,
 	filterCatalogTree,
 	moveCatalogNode,
-	prettyJson
+	moveSibling,
+	prettyJson,
+	resolveConceptIconName
 } from '../../modules/architecture/dictionary';
 export {
 	DEFAULT_SCHEMA_TEXT,
