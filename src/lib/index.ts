@@ -1062,6 +1062,7 @@ export {
 	SplitButton,
 	SubmitButton,
 	TOKEN_BUTTON_LOADER_CLASSES,
+	TOKEN_BUTTON_VARIANT,
 	ToolButton,
 	WhatsappButton,
 	copyTextToClipboard,
@@ -2448,7 +2449,9 @@ export type {
 } from '../../modules/interaction/animation';
 export type {
 	ButtonPropsRecord,
-	SplitButtonItem
+	SplitButtonItem,
+	TokenButtonSize,
+	TokenButtonVariant
 } from '../../modules/interaction/button';
 export type {
 	DatePickerValue,
